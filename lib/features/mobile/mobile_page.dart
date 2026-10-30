@@ -12,21 +12,21 @@ class Phone {
 }
 
 const phones = [
-  Phone('سامسونگ گلکسی A56', '۲۵۶ گیگابایت', 117000000, 'a56.png'),
-  Phone('شیائومی ردمی نوت ۱۴', '۲۵۶ گیگابایت', 83000000, 'redmi_note_14.png'),
-  Phone('آیفون ۱۶', '۱۲۸ گیگابایت، نات اکتیو', 222090000, 'iphone_16.png'),
-  Phone('سامسونگ گلکسی S24 FE', '۲۵۶ گیگابایت', 229000000, 's24_fe.png'),
-  Phone('سامسونگ گلکسی S25 FE', '۲۵۶ گیگابایت', 237500000, 's25_fe.png'),
-  Phone('سامسونگ گلکسی S25 اولترا', '۲۵۶ گیگابایت', 386000000, 's25_ultra.png'),
-  Phone('سامسونگ گلکسی S26 اولترا', '۲۵۶ گیگابایت', 550000000, 's26_ultra.png'),
+  Phone('سامسونگ گلکسی A56', '۲۵۶ گیگابایت', 117000000, 'a56.jpg'),
+  Phone('شیائومی ردمی نوت ۱۴', '۲۵۶ گیگابایت', 83000000, 'redmi_note_14.jpg'),
+  Phone('آیفون ۱۶', '۱۲۸ گیگابایت، نات اکتیو', 222090000, 'iphone_16.jpg'),
+  Phone('سامسونگ گلکسی S24 FE', '۲۵۶ گیگابایت', 229000000, 's24_fe.jpg'),
+  Phone('سامسونگ گلکسی S25 FE', '۲۵۶ گیگابایت', 237500000, 's25_fe.jpg'),
+  Phone('سامسونگ گلکسی S25 اولترا', '۲۵۶ گیگابایت', 386000000, 's25_ultra.jpg'),
+  Phone('سامسونگ گلکسی S26 اولترا', '۲۵۶ گیگابایت', 550000000, 's26_ultra.jpg'),
   Phone(
     'شیائومی ردمی نوت ۱۴ پرو',
     '۲۵۶ گیگابایت',
     114000000,
-    'redmi_note_14_pro.png',
+    'redmi_note_14_pro.jpg',
   ),
-  Phone('شیائومی ردمی ۱۵C', '۲۵۶ گیگابایت', 69000000, 'redmi_15c.png'),
-  Phone('شیائومی پوکو C71', '۱۲۸ گیگابایت', 47000000, 'poco_c71.png'),
+  Phone('شیائومی ردمی ۱۵C', '۲۵۶ گیگابایت', 69000000, 'redmi_15c.jpg'),
+  Phone('شیائومی پوکو C71', '۱۲۸ گیگابایت', 47000000, 'poco_c71.jpg'),
 ];
 
 String formatPrice(int n) {
@@ -63,7 +63,7 @@ class MobilePage extends StatelessWidget {
       body: ListView.separated(
         padding: const EdgeInsets.all(24),
         itemCount: phones.length,
-        separatorBuilder: (_, __) => const SizedBox(height: 14),
+        separatorBuilder: (_, __) => const SizedBox(height: 12),
         itemBuilder: (_, i) => _PhoneCard(phone: phones[i]),
       ),
     );
@@ -83,7 +83,6 @@ class _PhoneCard extends StatelessWidget {
         color: card,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: border),
-        boxShadow: cardShadow,
       ),
       child: Row(
         children: [
@@ -94,7 +93,7 @@ class _PhoneCard extends StatelessWidget {
               'assets/images/phones/${phone.image}',
               fit: BoxFit.contain,
               errorBuilder: (context, error, stack) =>
-                  const Icon(Icons.smartphone_rounded, size: 44, color: green),
+                  const Icon(Icons.smartphone_rounded, size: 44, color: muted),
             ),
           ),
           const SizedBox(width: 14),
@@ -121,7 +120,7 @@ class _PhoneCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: green,
+                    color: ink,
                   ),
                 ),
               ],

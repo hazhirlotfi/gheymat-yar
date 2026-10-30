@@ -1,0 +1,102 @@
+import json
+import re
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+OUT = Path("assets/images/phones")
+CREDITS = Path("tools/phone_image_credits.txt")
+API = "https://commons.wikimedia.org/w/api.php"
+UA = "GheymatYarImageFetcher/0.1 (personal dev tool; hazhilotfi@gmail.com)"
+VARIANT_WORDS = {"pro", "plus", "max", "ultra", "fe", "lite", "mini", "edge"}
+
+PHONES = {
+    "a56": "Galaxy A56",
+    "redmi_note_14": "Redmi Note 14",
+    "iphone_16": "iPhone 16",
+    "s24_fe": "Galaxy S24 FE",
+    "s25_fe": "Galaxy S25 FE",
+    "s25_ultra": "Galaxy S25 Ultra",
+    "s26_ultra": "Galaxy S26 Ultra",
+    "redmi_note_14_pro": "Redmi Note 14 Pro",
+    "redmi_15c": "Redmi 15C",
+    "poco_c71": "Poco C71",
+}
+
+
+def words(text):
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read()
+
+
+def search(query):
+    params = {
+        "action": "query",
+        "format": "json",
+        "generator": "search",
+        "gsrnamespace": 6,
+        "gsrsearch": f"{query} filetype:bitmap",
+        "gsrlimit": 20,
+        "prop": "imageinfo",
+        "iiprop": "url|mime|extmetadata",
+        "iiurlwidth": 400,
+    }
+    data = json.loads(fetch(API + "?" + urllib.parse.urlencode(params)))
+    pages = data.get("query", {}).get("pages", {}).values()
+    return sorted(pages, key=lambda p: p.get("index", 0))
+
+
+def matches(title, query):
+    name = title.removeprefix("File:").rsplit(".", 1)[0]
+    t, q = words(name), words(query)
+    return all(w in t for w in q) and not any(
+        w in VARIANT_WORDS and w not in q for w in t
+    )
+
+
+def pick(query):
+    for page in search(query):
+        info = (page.get("imageinfo") or [{}])[0]
+        if info.get("mime") == "image/jpeg" and matches(page["title"], query):
+            return page["title"], info
+    return None
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    CREDITS.parent.mkdir(parents=True, exist_ok=True)
+    for stem, query in PHONES.items():
+        target = OUT / f"{stem}.jpg"
+        if target.exists():
+            print(f"skip  {stem} (already exists)")
+            continue
+        try:
+            found = pick(query)
+            if not found:
+                print(f"miss  {stem} (no match for '{query}')")
+            else:
+                title, info = found
+                target.write_bytes(fetch(info.get("thumburl") or info["url"]))
+                meta = info.get("extmetadata", {})
+                artist = re.sub(
+                    r"<[^>]+>", "", meta.get("Artist", {}).get("value", "?")
+                )
+                lic = meta.get("LicenseShortName", {}).get("value", "?")
+                with CREDITS.open("a", encoding="utf-8") as f:
+                    f.write(
+                        f"{stem}.jpg | {title} | {artist} | {lic} | {info.get('descriptionurl', '')}\n"
+                    )
+                print(f"ok    {stem} <- {title}")
+        except Exception as e:
+            print(f"error {stem}: {e}")
+        time.sleep(1)
+
+
+if __name__ == "__main__":
+    main()
