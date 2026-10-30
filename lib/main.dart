@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
 
+import 'features/mobile/mobile_page.dart';
+
 void main() => runApp(const GheymatYarApp());
 
-const bg = Color(0xFFF7F5E8);
-const card = Color(0xFFFEFDF8);
-const border = Color(0xFFE9E7D9);
-const green = Color(0xFF1F7A4D);
-const ink = Color(0xFF1C1C1C);
-const muted = Color(0xFF6B6B6B);
+const bg = Color(0xFFEEF5F0);
+const card = Color(0xFFFFFFFF);
+const border = Color(0xFFD8E6DD);
+const green = Color(0xFF0B7A3B);
+const ink = Color(0xFF14231B);
+const muted = Color(0xFF5F6F66);
+
+const cardShadow = [
+  BoxShadow(color: Color(0x240B7A3B), blurRadius: 16, offset: Offset(0, 6)),
+];
 
 class GheymatYarApp extends StatelessWidget {
   const GheymatYarApp({super.key});
@@ -40,18 +46,18 @@ class _HomePageState extends State<HomePage> {
   int index = 0;
 
   static const categories = [
-    (Icons.smartphone_outlined, 'موبایل'),
-    (Icons.laptop_outlined, 'لپ‌تاپ'),
-    (Icons.desktop_windows_outlined, 'کامپیوتر'),
-    (Icons.headphones_outlined, 'هدفون'),
-    (Icons.watch_outlined, 'ساعت هوشمند'),
-    (Icons.cable_outlined, 'لوازم جانبی'),
+    (Icons.smartphone_rounded, 'موبایل'),
+    (Icons.laptop_rounded, 'لپ‌تاپ'),
+    (Icons.desktop_windows_rounded, 'کامپیوتر'),
+    (Icons.headphones_rounded, 'هدفون'),
+    (Icons.watch_rounded, 'ساعت هوشمند'),
+    (Icons.cable_rounded, 'لوازم جانبی'),
   ];
 
   static const quick = [
-    (Icons.compare_arrows, 'مقایسه محصولات'),
-    (Icons.favorite_border, 'علاقه‌مندی‌ها'),
-    (Icons.history, 'آخرین جستجوها'),
+    (Icons.compare_arrows_rounded, 'مقایسه محصولات'),
+    (Icons.favorite_rounded, 'علاقه‌مندی‌ها'),
+    (Icons.history_rounded, 'آخرین جستجوها'),
   ];
 
   @override
@@ -79,7 +85,11 @@ class _HomePageState extends State<HomePage> {
               children: [
                 const Text(
                   'دسته‌بندی‌ها',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: ink,
+                  ),
                 ),
                 TextButton(
                   onPressed: () {},
@@ -104,13 +114,29 @@ class _HomePageState extends State<HomePage> {
               physics: const NeverScrollableScrollPhysics(),
               children: [
                 for (final c in categories)
-                  _Tile(icon: c.$1, label: c.$2, size: 26),
+                  _Tile(
+                    icon: c.$1,
+                    label: c.$2,
+                    size: 30,
+                    onTap: c.$2 == 'موبایل'
+                        ? () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const MobilePage(),
+                            ),
+                          )
+                        : null,
+                  ),
               ],
             ),
             const SizedBox(height: 28),
             const Text(
               'دسترسی سریع',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+                color: ink,
+              ),
             ),
             const SizedBox(height: 14),
             Row(
@@ -123,7 +149,7 @@ class _HomePageState extends State<HomePage> {
                       child: _Tile(
                         icon: quick[i].$1,
                         label: quick[i].$2,
-                        size: 20,
+                        size: 22,
                         small: true,
                       ),
                     ),
@@ -138,24 +164,29 @@ class _HomePageState extends State<HomePage> {
         selectedIndex: index,
         onDestinationSelected: (i) => setState(() => index = i),
         backgroundColor: card,
-        indicatorColor: green.withOpacity(0.12),
+        elevation: 8,
+        shadowColor: green,
+        indicatorColor: green.withOpacity(0.14),
         surfaceTintColor: Colors.transparent,
         destinations: const [
           NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home_outlined, color: green),
+            icon: Icon(Icons.home_rounded),
+            selectedIcon: Icon(Icons.home_rounded, color: green),
             label: 'خانه',
           ),
           NavigationDestination(
-            icon: Icon(Icons.grid_view_outlined),
+            icon: Icon(Icons.grid_view_rounded),
+            selectedIcon: Icon(Icons.grid_view_rounded, color: green),
             label: 'دسته‌بندی‌ها',
           ),
           NavigationDestination(
-            icon: Icon(Icons.compare_arrows),
+            icon: Icon(Icons.compare_arrows_rounded),
+            selectedIcon: Icon(Icons.compare_arrows_rounded, color: green),
             label: 'مقایسه',
           ),
           NavigationDestination(
-            icon: Icon(Icons.person_outline),
+            icon: Icon(Icons.person_rounded),
+            selectedIcon: Icon(Icons.person_rounded, color: green),
             label: 'حساب کاربری',
           ),
         ],
@@ -171,7 +202,7 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Icon(Icons.sell_outlined, color: green, size: 30),
+        const Icon(Icons.sell_rounded, color: green, size: 32),
         const SizedBox(width: 8),
         const Text(
           'قیمت‌یار',
@@ -189,8 +220,9 @@ class _Header extends StatelessWidget {
             color: card,
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: border),
+            boxShadow: cardShadow,
           ),
-          child: const Icon(Icons.person_outline, color: ink),
+          child: const Icon(Icons.person_rounded, color: green),
         ),
       ],
     );
@@ -202,21 +234,27 @@ class _SearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      decoration: InputDecoration(
-        hintText: 'نام محصول را جستجو کن...',
-        hintStyle: const TextStyle(color: muted, fontSize: 14),
-        prefixIcon: const Icon(Icons.search, color: green),
-        filled: true,
-        fillColor: card,
-        contentPadding: const EdgeInsets.symmetric(vertical: 20),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: border),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: green),
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: cardShadow,
+      ),
+      child: TextField(
+        decoration: InputDecoration(
+          hintText: 'نام محصول را جستجو کن...',
+          hintStyle: const TextStyle(color: muted, fontSize: 14),
+          prefixIcon: const Icon(Icons.search_rounded, color: green),
+          filled: true,
+          fillColor: card,
+          contentPadding: const EdgeInsets.symmetric(vertical: 20),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(18),
+            borderSide: const BorderSide(color: border),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(18),
+            borderSide: const BorderSide(color: green, width: 1.5),
+          ),
         ),
       ),
     );
@@ -228,36 +266,44 @@ class _Tile extends StatelessWidget {
   final String label;
   final double size;
   final bool small;
+  final VoidCallback? onTap;
 
   const _Tile({
     required this.icon,
     required this.label,
     required this.size,
     this.small = false,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: card,
-      shape: RoundedRectangleBorder(
+    return Container(
+      decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
-        side: const BorderSide(color: border),
+        boxShadow: cardShadow,
       ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(18),
-        onTap: () {},
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: size, color: muted),
-            SizedBox(height: small ? 8 : 12),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: small ? 11 : 12, color: ink),
-            ),
-          ],
+      child: Material(
+        color: card,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: const BorderSide(color: border),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(18),
+          onTap: onTap ?? () {},
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: size, color: green),
+              SizedBox(height: small ? 8 : 12),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: small ? 11 : 12, color: ink),
+              ),
+            ],
+          ),
         ),
       ),
     );
