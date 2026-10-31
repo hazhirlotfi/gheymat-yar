@@ -7,14 +7,11 @@ class Product {
   const Product(this.name, this.variant, this.price, this.image);
 }
 
-String formatPrice(int n) {
+String faDigits(String s) {
   const digits = '۰۱۲۳۴۵۶۷۸۹';
-  final grouped = n.toString().replaceAllMapped(
-    RegExp(r'\B(?=(\d{3})+(?!\d))'),
-    (_) => '٬',
-  );
-  return grouped
-      .split('')
-      .map((c) => digits.contains(c) || c == '٬' ? c : digits[int.parse(c)])
-      .join();
+  return s.replaceAllMapped(RegExp(r'\d'), (m) => digits[int.parse(m[0]!)]);
 }
+
+String formatPrice(int n) => faDigits(
+  n.toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '٬'),
+);

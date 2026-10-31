@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
+import '../currency/currency_page.dart';
 import '../laptop/laptop_page.dart';
 import '../mobile/mobile_page.dart';
 
@@ -18,8 +19,15 @@ Widget _mobilePage(BuildContext context) => const MobilePage();
 
 Widget _laptopPage(BuildContext context) => const LaptopPage();
 
+Widget _currencyPage(BuildContext context) => const CurrencyPage();
+
 const allCategories = [
-  Category(Icons.currency_exchange_rounded, 'ارز', 'دلار، یورو، درهم، لیر'),
+  Category(
+    Icons.currency_exchange_rounded,
+    'ارز و ارز دیجیتال',
+    'دلار، یورو، تتر، بیت‌کوین',
+    page: _currencyPage,
+  ),
   Category(Icons.toll_rounded, 'طلا و سکه', 'طلای ۱۸ عیار، سکه امامی، نیم‌سکه'),
   Category(Icons.directions_car_rounded, 'خودرو', 'داخلی و وارداتی، صفر و کارکرده'),
   Category(
@@ -28,7 +36,6 @@ const allCategories = [
     'سامسونگ، اپل، شیائومی',
     page: _mobilePage,
   ),
-  Category(Icons.currency_bitcoin_rounded, 'ارز دیجیتال', 'بیت‌کوین، اتریوم، تتر'),
   Category(
     Icons.laptop_rounded,
     'لپ‌تاپ',
