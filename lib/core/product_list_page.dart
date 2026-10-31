@@ -27,6 +27,7 @@ class _ProductListPageState extends State<ProductListPage> {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     final q = query.trim().toLowerCase();
     final items = widget.products
         .where(
@@ -40,31 +41,31 @@ class _ProductListPageState extends State<ProductListPage> {
       appBar: AppBar(
         title: Text(
           widget.title,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w700,
-            color: green,
+            color: pal.primary,
           ),
         ),
-        backgroundColor: bg,
+        backgroundColor: pal.bg,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
       ),
       body: ListView.builder(
-        padding: const EdgeInsets.all(24),
+        padding: EdgeInsets.all(24),
         itemCount: items.isEmpty ? 2 : items.length + 1,
         itemBuilder: (context, i) {
           if (i == 0) {
             return Padding(
-              padding: const EdgeInsets.only(bottom: 18),
+              padding: EdgeInsets.only(bottom: 18),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     widget.subtitle,
-                    style: const TextStyle(fontSize: 12, color: muted),
+                    style: TextStyle(fontSize: 12, color: pal.muted),
                   ),
-                  const SizedBox(height: 14),
+                  SizedBox(height: 14),
                   SearchPill(
                     hint: 'جستجو در ${widget.title}...',
                     onChanged: (v) => setState(() => query = v),
@@ -74,18 +75,18 @@ class _ProductListPageState extends State<ProductListPage> {
             );
           }
           if (items.isEmpty) {
-            return const Padding(
+            return Padding(
               padding: EdgeInsets.symmetric(vertical: 40),
               child: Center(
                 child: Text(
                   'موردی پیدا نشد',
-                  style: TextStyle(fontSize: 14, color: muted),
+                  style: TextStyle(fontSize: 14, color: pal.muted),
                 ),
               ),
             );
           }
           return Padding(
-            padding: const EdgeInsets.only(bottom: 12),
+            padding: EdgeInsets.only(bottom: 12),
             child: _ProductCard(product: items[i - 1], imageDir: widget.imageDir),
           );
         },
@@ -102,12 +103,13 @@ class _ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: card,
+        color: pal.card,
         borderRadius: BorderRadius.circular(22),
-        boxShadow: softShadow,
+        boxShadow: pal.shadow,
       ),
       child: Row(
         children: [
@@ -119,34 +121,34 @@ class _ProductCard extends StatelessWidget {
               fit: BoxFit.contain,
               cacheWidth: 216,
               errorBuilder: (context, error, stack) =>
-                  const Icon(Icons.image_rounded, size: 40, color: border),
+                  Icon(Icons.image_rounded, size: 40, color: pal.border),
             ),
           ),
-          const SizedBox(width: 14),
+          SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   product.name,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: ink,
+                    color: pal.ink,
                   ),
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: 4),
                 Text(
                   product.variant,
-                  style: const TextStyle(fontSize: 12, color: muted),
+                  style: TextStyle(fontSize: 12, color: pal.muted),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 Text(
                   '${formatPrice(product.price)} تومان',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: ink,
+                    color: pal.ink,
                   ),
                 ),
               ],

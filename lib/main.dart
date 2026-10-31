@@ -2,27 +2,43 @@ import 'package:flutter/material.dart';
 
 import 'core/theme.dart';
 import 'core/widgets.dart';
+import 'features/account/account_view.dart';
 import 'features/categories/categories_page.dart';
 import 'features/home/home_view.dart';
 
-void main() => runApp(const GheymatYarApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await loadTheme();
+  runApp(const GheymatYarApp());
+}
 
 class GheymatYarApp extends StatelessWidget {
   const GheymatYarApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'قیمت‌یار',
-      theme: ThemeData(
-        fontFamily: 'Vazirmatn',
-        scaffoldBackgroundColor: bg,
-        colorScheme: ColorScheme.fromSeed(seedColor: green),
-      ),
-      builder: (context, child) =>
-          Directionality(textDirection: TextDirection.rtl, child: child!),
-      home: const HomePage(),
+    return ValueListenableBuilder<int>(
+      valueListenable: themeIndex,
+      builder: (context, i, _) {
+        final p = palettes[i];
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'قیمت‌یار',
+          theme: ThemeData(
+            fontFamily: 'Vazirmatn',
+            brightness: p.brightness,
+            scaffoldBackgroundColor: p.bg,
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: p.brand,
+              brightness: p.brightness,
+            ),
+            extensions: [p],
+          ),
+          builder: (context, child) =>
+              Directionality(textDirection: TextDirection.rtl, child: child!),
+          home: const HomePage(),
+        );
+      },
     );
   }
 }
@@ -37,18 +53,25 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   int index = 0;
 
+  Widget get body {
+    switch (index) {
+      case 1:
+        return CategoriesView(onBack: () => setState(() => index = 0));
+      case 3:
+        return const AccountView();
+      default:
+        return HomeView(onSeeAll: () => setState(() => index = 1));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Backdrop(
-        child: index == 1
-            ? CategoriesView(onBack: () => setState(() => index = 0))
-            : HomeView(onSeeAll: () => setState(() => index = 1)),
-      ),
+      body: Backdrop(child: body),
       bottomNavigationBar: _NavBar(
         index: index,
         onSelected: (i) {
-          if (i < 2) setState(() => index = i);
+          if (i != 2) setState(() => index = i);
         },
       ),
     );
@@ -70,6 +93,8 @@ class _NavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
+
     return SafeArea(
       top: false,
       child: Padding(
@@ -77,9 +102,9 @@ class _NavBar extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
-            color: card,
+            color: pal.card,
             borderRadius: BorderRadius.circular(28),
-            boxShadow: softShadow,
+            boxShadow: pal.shadow,
           ),
           child: Row(
             children: [
@@ -115,9 +140,11 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? green : ink;
+    final pal = context.colors;
+    final color = selected ? pal.primary : pal.ink;
+
     return Material(
-      color: selected ? paleGreen : Colors.transparent,
+      color: selected ? pal.soft : Colors.transparent,
       borderRadius: BorderRadius.circular(22),
       child: InkWell(
         borderRadius: BorderRadius.circular(22),

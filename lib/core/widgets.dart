@@ -13,8 +13,8 @@ class Backdrop extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        const Positioned(top: -150, left: -130, child: _Blob(340, 0.9)),
-        const Positioned(bottom: 80, left: -170, child: _Blob(320, 0.55)),
+        Positioned(top: -150, left: -130, child: _Blob(340, 0.9)),
+        Positioned(bottom: 80, left: -170, child: _Blob(320, 0.55)),
         child,
       ],
     );
@@ -29,12 +29,13 @@ class _Blob extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: paleGreen.withValues(alpha: alpha),
+        color: pal.soft.withValues(alpha: alpha),
       ),
     );
   }
@@ -47,6 +48,7 @@ class LogoMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     return SizedBox(
       width: size + 6,
       height: size + 6,
@@ -58,10 +60,10 @@ class LogoMark extends StatelessWidget {
             child: Icon(
               Icons.sell_rounded,
               size: size,
-              color: mutedGreen.withValues(alpha: 0.35),
+              color: pal.accent.withValues(alpha: 0.35),
             ),
           ),
-          Icon(Icons.sell_rounded, size: size, color: green),
+          Icon(Icons.sell_rounded, size: size, color: pal.primary),
         ],
       ),
     );
@@ -82,25 +84,26 @@ class SearchPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     return Container(
       height: 60,
       padding: EdgeInsetsDirectional.only(start: 18, end: filter ? 8 : 18),
       decoration: BoxDecoration(
-        color: card,
+        color: pal.card,
         borderRadius: BorderRadius.circular(30),
-        boxShadow: softShadow,
+        boxShadow: pal.shadow,
       ),
       child: Row(
         children: [
-          const Icon(Icons.search_rounded, color: green, size: 26),
-          const SizedBox(width: 10),
+          Icon(Icons.search_rounded, color: pal.primary, size: 26),
+          SizedBox(width: 10),
           Expanded(
             child: TextField(
               onChanged: onChanged,
-              style: const TextStyle(fontSize: 14, color: ink),
+              style: TextStyle(fontSize: 14, color: pal.ink),
               decoration: InputDecoration(
                 hintText: hint,
-                hintStyle: const TextStyle(color: muted, fontSize: 14),
+                hintStyle: TextStyle(color: pal.muted, fontSize: 14),
                 border: InputBorder.none,
                 isDense: true,
                 contentPadding: EdgeInsets.zero,
@@ -111,11 +114,11 @@ class SearchPill extends StatelessWidget {
             Container(
               width: 44,
               height: 44,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: green,
+                color: pal.brand,
               ),
-              child: const Icon(Icons.tune_rounded, color: Colors.white, size: 22),
+              child: Icon(Icons.tune_rounded, color: pal.onBrand, size: 22),
             ),
         ],
       ),
@@ -130,8 +133,9 @@ class ChangeChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     final c = change;
-    final color = c == null || c == 0 ? muted : (c > 0 ? profit : loss);
+    final color = c == null || c == 0 ? pal.muted : (c > 0 ? pal.profit : pal.loss);
     final icon = c == null || c == 0
         ? null
         : (c > 0 ? Icons.arrow_drop_up_rounded : Icons.arrow_drop_down_rounded);
@@ -142,7 +146,7 @@ class ChangeChip extends StatelessWidget {
         : '${faDigits(c.abs().toStringAsFixed(2)).replaceAll('.', '٫')}٪';
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(10),
@@ -179,32 +183,33 @@ class SegmentedTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     return Container(
-      padding: const EdgeInsets.all(4),
+      padding: EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: card,
+        color: pal.card,
         borderRadius: BorderRadius.circular(22),
-        boxShadow: softShadow,
+        boxShadow: pal.shadow,
       ),
       child: Row(
         children: [
           for (var i = 0; i < labels.length; i++)
             Expanded(
               child: Material(
-                color: i == index ? paleGreen : Colors.transparent,
+                color: i == index ? pal.soft : Colors.transparent,
                 borderRadius: BorderRadius.circular(18),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(18),
                   onTap: () => onChanged(i),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    padding: EdgeInsets.symmetric(vertical: 10),
                     child: Text(
                       labels[i],
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: i == index ? FontWeight.w700 : FontWeight.w500,
-                        color: i == index ? green : muted,
+                        color: i == index ? pal.primary : pal.muted,
                       ),
                     ),
                   ),

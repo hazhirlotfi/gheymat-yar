@@ -19,6 +19,7 @@ class _CurrencyPageState extends State<CurrencyPage> {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     final q = query.trim().toLowerCase();
     final rates = (tab == 0 ? fiatRates : cryptoRates)
         .where((r) => r.name.contains(q) || r.code.toLowerCase().contains(q))
@@ -28,7 +29,7 @@ class _CurrencyPageState extends State<CurrencyPage> {
       body: Backdrop(
         child: SafeArea(
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+            padding: EdgeInsets.fromLTRB(24, 12, 24, 24),
             children: [
               Row(
                 children: [
@@ -39,14 +40,14 @@ class _CurrencyPageState extends State<CurrencyPage> {
                       query = '';
                     }),
                   ),
-                  const Expanded(
+                  Expanded(
                     child: Text(
                       'ارز و ارز دیجیتال',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
-                        color: ink,
+                        color: pal.ink,
                       ),
                     ),
                   ),
@@ -56,119 +57,119 @@ class _CurrencyPageState extends State<CurrencyPage> {
                   ),
                 ],
               ),
-              const SizedBox(height: 20),
+              SizedBox(height: 20),
               if (searching) ...[
                 SearchPill(
                   hint: 'جستجوی ارز...',
                   onChanged: (v) => setState(() => query = v),
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: 20),
               ],
-              const Text(
+              Text(
                 'دنیای ارز، در یک نگاه',
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w700,
-                  color: green,
+                  color: pal.primary,
                 ),
               ),
-              const SizedBox(height: 4),
-              const Text(
+              SizedBox(height: 4),
+              Text(
                 'ارز دلخواهت را انتخاب کن و قیمت‌ها را مقایسه کن.',
-                style: TextStyle(fontSize: 13, color: muted),
+                style: TextStyle(fontSize: 13, color: pal.muted),
               ),
-              const SizedBox(height: 22),
+              SizedBox(height: 22),
               Row(
                 children: [
-                  const Text(
+                  Text(
                     'ارزهای منتخب',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
-                      color: ink,
+                      color: pal.ink,
                     ),
                   ),
-                  const Spacer(),
+                  Spacer(),
                   Container(
-                    padding: const EdgeInsets.symmetric(
+                    padding: EdgeInsets.symmetric(
                       horizontal: 12,
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: paleGreen,
+                      color: pal.soft,
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Text(
                       '${faDigits('${featuredRates.length}')} ارز',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
-                        color: green,
+                        color: pal.primary,
                       ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 14),
+              SizedBox(height: 14),
               for (var i = 0; i < featuredRates.length; i += 2)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
+                  padding: EdgeInsets.only(bottom: 12),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(child: _FeaturedCard(rate: featuredRates[i])),
-                      const SizedBox(width: 12),
+                      SizedBox(width: 12),
                       Expanded(
                         child: i + 1 < featuredRates.length
                             ? _FeaturedCard(rate: featuredRates[i + 1])
-                            : const SizedBox(),
+                            : SizedBox(),
                       ),
                     ],
                   ),
                 ),
-              const SizedBox(height: 14),
+              SizedBox(height: 14),
               Row(
                 children: [
-                  const Text(
+                  Text(
                     'همه نرخ‌ها',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
-                      color: ink,
+                      color: pal.ink,
                     ),
                   ),
-                  const Spacer(),
-                  const Text(
+                  Spacer(),
+                  Text(
                     'نرخ نمونه، ۸ آبان ۱۴۰۵',
-                    style: TextStyle(fontSize: 11, color: muted),
+                    style: TextStyle(fontSize: 11, color: pal.muted),
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               SegmentedTabs(
-                labels: const ['ارز', 'ارز دیجیتال'],
+                labels: ['ارز', 'ارز دیجیتال'],
                 index: tab,
                 onChanged: (i) => setState(() => tab = i),
               ),
-              const SizedBox(height: 14),
+              SizedBox(height: 14),
               if (rates.isEmpty)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.symmetric(vertical: 32),
                   child: Center(
                     child: Text(
                       'موردی پیدا نشد',
-                      style: TextStyle(fontSize: 14, color: muted),
+                      style: TextStyle(fontSize: 14, color: pal.muted),
                     ),
                   ),
                 )
               else
                 for (final r in rates)
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
+                    padding: EdgeInsets.only(bottom: 12),
                     child: _RateRow(rate: r),
                   ),
-              const SizedBox(height: 12),
-              const _InfoCard(),
+              SizedBox(height: 12),
+              _InfoCard(),
             ],
           ),
         ),
@@ -185,17 +186,18 @@ class _CircleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     return GestureDetector(
       onTap: onTap,
       child: Container(
         width: 46,
         height: 46,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: card,
-          boxShadow: softShadow,
+          color: pal.card,
+          boxShadow: pal.shadow,
         ),
-        child: Icon(icon, color: ink, size: 24),
+        child: Icon(icon, color: pal.ink, size: 24),
       ),
     );
   }
@@ -209,23 +211,25 @@ class _Badge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     final icon = rate.icon;
+    final fg = rate.fg ?? pal.primary;
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: rate.bg,
+        color: rate.fg == null ? pal.soft : fg.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(size * 0.3),
       ),
       alignment: Alignment.center,
       child: icon != null
-          ? Icon(icon, size: size * 0.52, color: rate.fg)
+          ? Icon(icon, size: size * 0.52, color: fg)
           : Text(
               rate.label,
               style: TextStyle(
                 fontSize: rate.label.length > 2 ? size * 0.26 : size * 0.45,
                 fontWeight: FontWeight.w700,
-                color: rate.fg,
+                color: fg,
               ),
             ),
     );
@@ -239,38 +243,39 @@ class _FeaturedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: card,
+        color: pal.card,
         borderRadius: BorderRadius.circular(24),
-        boxShadow: softShadow,
+        boxShadow: pal.shadow,
       ),
       child: Column(
         children: [
           _Badge(rate: rate, size: 60),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           Text(
             rate.name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,
-              color: ink,
+              color: pal.ink,
             ),
           ),
-          const SizedBox(height: 2),
+          SizedBox(height: 2),
           Text(
             '${rate.code} • ${rate.kind}',
-            style: const TextStyle(fontSize: 11, color: muted),
+            style: TextStyle(fontSize: 11, color: pal.muted),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+            padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
             decoration: BoxDecoration(
-              color: paleGreen.withValues(alpha: 0.6),
+              color: pal.soft.withValues(alpha: 0.6),
               borderRadius: BorderRadius.circular(16),
             ),
             child: Column(
@@ -280,23 +285,23 @@ class _FeaturedCard extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Text(
+                      Text(
                         'تومان',
-                        style: TextStyle(fontSize: 10, color: muted),
+                        style: TextStyle(fontSize: 10, color: pal.muted),
                       ),
-                      const SizedBox(width: 6),
+                      SizedBox(width: 6),
                       Text(
                         formatPrice(rate.price),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.w700,
-                          color: green,
+                          color: pal.primary,
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 6),
+                SizedBox(height: 6),
                 ChangeChip(rate.change),
               ],
             ),
@@ -314,40 +319,41 @@ class _RateRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: card,
+        color: pal.card,
         borderRadius: BorderRadius.circular(22),
-        boxShadow: softShadow,
+        boxShadow: pal.shadow,
       ),
       child: Row(
         children: [
           _Badge(rate: rate, size: 46),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   rate.name,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: ink,
+                    color: pal.ink,
                   ),
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 2),
                 Text(
                   '${rate.code} • ${rate.kind}',
-                  style: const TextStyle(fontSize: 11, color: muted),
+                  style: TextStyle(fontSize: 11, color: pal.muted),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: 8),
           ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 160),
+            constraints: BoxConstraints(maxWidth: 160),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -355,14 +361,14 @@ class _RateRow extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   child: Text(
                     '${formatPrice(rate.price)} تومان',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: ink,
+                      color: pal.ink,
                     ),
                   ),
                 ),
-                const SizedBox(height: 6),
+                SizedBox(height: 6),
                 ChangeChip(rate.change),
               ],
             ),
@@ -378,21 +384,22 @@ class _InfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: paleGreen.withValues(alpha: 0.6),
+        color: pal.soft.withValues(alpha: 0.6),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: paleGreen),
+        border: Border.all(color: pal.soft),
       ),
-      child: const Row(
+      child: Row(
         children: [
-          Icon(Icons.info_rounded, color: profit, size: 22),
+          Icon(Icons.info_rounded, color: pal.profit, size: 22),
           SizedBox(width: 10),
           Expanded(
             child: Text(
               'برای دیدن جزئیات، وارد صفحه هر ارز شو.',
-              style: TextStyle(fontSize: 12, color: ink),
+              style: TextStyle(fontSize: 12, color: pal.ink),
             ),
           ),
         ],

@@ -16,13 +16,13 @@ class Category {
   const Category(this.icon, this.name, this.hint, {this.page});
 }
 
-Widget _mobilePage(BuildContext context) => const MobilePage();
+Widget _mobilePage(BuildContext context) => MobilePage();
 
-Widget _laptopPage(BuildContext context) => const LaptopPage();
+Widget _laptopPage(BuildContext context) => LaptopPage();
 
-Widget _currencyPage(BuildContext context) => const CurrencyPage();
+Widget _currencyPage(BuildContext context) => CurrencyPage();
 
-Widget _carsPage(BuildContext context) => const CarsPage();
+Widget _carsPage(BuildContext context) => CarsPage();
 
 const allCategories = [
   Category(
@@ -81,6 +81,7 @@ class _CategoriesViewState extends State<CategoriesView> {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     final q = query.trim();
     final items = allCategories
         .where((c) => c.name.contains(q) || c.hint.contains(q))
@@ -88,13 +89,13 @@ class _CategoriesViewState extends State<CategoriesView> {
 
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+        padding: EdgeInsets.fromLTRB(24, 16, 24, 24),
         children: [
           Row(
             children: [
-              const LogoMark(size: 38),
-              const SizedBox(width: 10),
-              const Expanded(
+              LogoMark(size: 38),
+              SizedBox(width: 10),
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -103,13 +104,13 @@ class _CategoriesViewState extends State<CategoriesView> {
                       style: TextStyle(
                         fontSize: 30,
                         fontWeight: FontWeight.w700,
-                        color: green,
+                        color: pal.primary,
                       ),
                     ),
                     SizedBox(height: 2),
                     Text(
                       'بازارهای پرتراکنش و کالاهای روزمره',
-                      style: TextStyle(fontSize: 13, color: muted),
+                      style: TextStyle(fontSize: 13, color: pal.muted),
                     ),
                   ],
                 ),
@@ -119,17 +120,17 @@ class _CategoriesViewState extends State<CategoriesView> {
                 child: Container(
                   width: 48,
                   height: 48,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: card,
-                    boxShadow: softShadow,
+                    color: pal.card,
+                    boxShadow: pal.shadow,
                   ),
-                  child: const Icon(Icons.arrow_forward_rounded, color: green),
+                  child: Icon(Icons.arrow_forward_rounded, color: pal.primary),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 18),
+          SizedBox(height: 18),
           Row(
             children: [
               Expanded(
@@ -138,34 +139,34 @@ class _CategoriesViewState extends State<CategoriesView> {
                   onChanged: (v) => setState(() => query = v),
                 ),
               ),
-              const SizedBox(width: 8),
-              const _CartArt(),
+              SizedBox(width: 8),
+              _CartArt(),
             ],
           ),
-          const SizedBox(height: 22),
+          SizedBox(height: 22),
           if (items.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 40),
               child: Center(
                 child: Text(
                   'موردی پیدا نشد',
-                  style: TextStyle(fontSize: 14, color: muted),
+                  style: TextStyle(fontSize: 14, color: pal.muted),
                 ),
               ),
             )
           else
             GridView(
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
                 mainAxisExtent: 92,
               ),
               shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
+              physics: NeverScrollableScrollPhysics(),
               children: [
                 for (final c in items) _CategoryCard(category: c),
-                if (items.length.isOdd) const _CityArt(),
+                if (items.length.isOdd) _CityArt(),
               ],
             ),
         ],
@@ -181,11 +182,12 @@ class _CategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     return Container(
       decoration: BoxDecoration(
-        color: card,
+        color: pal.card,
         borderRadius: BorderRadius.circular(24),
-        boxShadow: softShadow,
+        boxShadow: pal.shadow,
       ),
       child: Material(
         color: Colors.transparent,
@@ -193,19 +195,19 @@ class _CategoryCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(24),
           onTap: () => openCategory(context, category),
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding: EdgeInsets.all(12),
             child: Row(
               children: [
                 Container(
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(
-                    color: paleGreen,
+                    color: pal.soft,
                     borderRadius: BorderRadius.circular(16),
                   ),
-                  child: Icon(category.icon, size: 28, color: green),
+                  child: Icon(category.icon, size: 28, color: pal.primary),
                 ),
-                const SizedBox(width: 10),
+                SizedBox(width: 10),
                 Expanded(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -215,23 +217,23 @@ class _CategoryCard extends StatelessWidget {
                         category.name,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
-                          color: ink,
+                          color: pal.ink,
                         ),
                       ),
-                      const SizedBox(height: 3),
+                      SizedBox(height: 3),
                       Text(
                         category.hint,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 11, color: muted),
+                        style: TextStyle(fontSize: 11, color: pal.muted),
                       ),
                     ],
                   ),
                 ),
-                const Icon(Icons.chevron_left_rounded, color: muted, size: 20),
+                Icon(Icons.chevron_left_rounded, color: pal.muted, size: 20),
               ],
             ),
           ),
@@ -246,6 +248,7 @@ class _CartArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     return SizedBox(
       width: 86,
       height: 86,
@@ -258,15 +261,15 @@ class _CartArt extends StatelessWidget {
               width: 70,
               height: 16,
               decoration: BoxDecoration(
-                color: mutedGreen.withValues(alpha: 0.25),
+                color: pal.accent.withValues(alpha: 0.25),
                 borderRadius: BorderRadius.circular(20),
               ),
             ),
           ),
-          const Icon(Icons.shopping_cart_rounded, size: 66, color: green),
-          const Positioned(
+          Icon(Icons.shopping_cart_rounded, size: 66, color: pal.primary),
+          Positioned(
             top: 2,
-            child: Icon(Icons.sell_rounded, size: 28, color: ink),
+            child: Icon(Icons.sell_rounded, size: 28, color: pal.ink),
           ),
         ],
       ),
@@ -279,12 +282,13 @@ class _CityArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     return Align(
       alignment: Alignment.bottomCenter,
       child: Icon(
         Icons.location_city_rounded,
         size: 84,
-        color: mutedGreen.withValues(alpha: 0.5),
+        color: pal.accent.withValues(alpha: 0.5),
       ),
     );
   }

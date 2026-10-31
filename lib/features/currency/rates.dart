@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme.dart';
-
 class Rate {
   final String name;
   final String code;
@@ -10,8 +8,7 @@ class Rate {
   final double? change;
   final IconData? icon;
   final String label;
-  final Color bg;
-  final Color fg;
+  final Color? fg;
 
   const Rate(
     this.name,
@@ -21,8 +18,7 @@ class Rate {
     this.change,
     this.icon,
     String? label,
-    this.bg = paleGreen,
-    this.fg = green,
+    this.fg,
   }) : label = label ?? code;
 }
 
@@ -33,7 +29,6 @@ const _usd = Rate(
   271060,
   change: 0.21,
   icon: Icons.attach_money_rounded,
-  fg: profit,
 );
 const _eur = Rate(
   'یورو',
@@ -42,7 +37,6 @@ const _eur = Rate(
   301900,
   change: 0.14,
   icon: Icons.euro_rounded,
-  bg: Color(0xFFEAF2FF),
   fg: Color(0xFF2F63E0),
 );
 const _gbp = Rate(
@@ -85,7 +79,6 @@ const _usdt = Rate(
   272498,
   change: 0.46,
   label: 'T',
-  bg: Color(0xFFE6F8F3),
   fg: Color(0xFF26A17B),
 );
 const _btc = Rate(
@@ -95,7 +88,6 @@ const _btc = Rate(
   21120082500,
   change: -3.19,
   icon: Icons.currency_bitcoin_rounded,
-  bg: Color(0xFFFFF3E0),
   fg: Color(0xFFF7931A),
 );
 const _eth = Rate(
@@ -104,7 +96,6 @@ const _eth = Rate(
   'رمزارز',
   609519830,
   change: -3.08,
-  bg: Color(0xFFEEF0FF),
   fg: Color(0xFF627EEA),
 );
 const _bnb = Rate(
@@ -112,7 +103,6 @@ const _bnb = Rate(
   'BNB',
   'رمزارز',
   190997980,
-  bg: Color(0xFFFFF8E1),
   fg: Color(0xFFC99A0E),
 );
 const _xrp = Rate(
@@ -120,7 +110,6 @@ const _xrp = Rate(
   'XRP',
   'رمزارز',
   340630,
-  bg: Color(0xFFECEFF1),
   fg: Color(0xFF23292F),
 );
 

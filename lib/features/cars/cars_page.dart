@@ -20,6 +20,7 @@ class _CarsPageState extends State<CarsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     final q = query.trim();
     final items = cars
         .where(
@@ -31,69 +32,69 @@ class _CarsPageState extends State<CarsPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           'خودروها',
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w700,
-            color: green,
+            color: pal.primary,
           ),
         ),
-        backgroundColor: bg,
+        backgroundColor: pal.bg,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+        padding: EdgeInsets.fromLTRB(24, 8, 24, 24),
         children: [
-          const Text(
+          Text(
             'خودروهای ایرانی، قیمت بازار و کارخانه',
             style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w700,
-              color: green,
+              color: pal.primary,
             ),
           ),
-          const SizedBox(height: 4),
-          const Text(
+          SizedBox(height: 4),
+          Text(
             'نرخ نمونه، ۸ آبان ۱۴۰۵',
-            style: TextStyle(fontSize: 12, color: muted),
+            style: TextStyle(fontSize: 12, color: pal.muted),
           ),
-          const SizedBox(height: 18),
+          SizedBox(height: 18),
           SearchPill(
             hint: 'جستجوی خودرو (برند، مدل)...',
             onChanged: (v) => setState(() => query = v),
           ),
-          const SizedBox(height: 14),
+          SizedBox(height: 14),
           SegmentedTabs(
             labels: brands,
             index: brand,
             onChanged: (i) => setState(() => brand = i),
           ),
-          const SizedBox(height: 18),
+          SizedBox(height: 18),
           if (items.isEmpty)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(vertical: 40),
               child: Center(
                 child: Text(
                   'موردی پیدا نشد',
-                  style: TextStyle(fontSize: 14, color: muted),
+                  style: TextStyle(fontSize: 14, color: pal.muted),
                 ),
               ),
             )
           else
             for (var i = 0; i < items.length; i += 2)
               Padding(
-                padding: const EdgeInsets.only(bottom: 12),
+                padding: EdgeInsets.only(bottom: 12),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(child: _CarCard(car: items[i])),
-                    const SizedBox(width: 12),
+                    SizedBox(width: 12),
                     Expanded(
                       child: i + 1 < items.length
                           ? _CarCard(car: items[i + 1])
-                          : const SizedBox(),
+                          : SizedBox(),
                     ),
                   ],
                 ),
@@ -111,12 +112,13 @@ class _CarCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: card,
+        color: pal.card,
         borderRadius: BorderRadius.circular(24),
-        boxShadow: softShadow,
+        boxShadow: pal.shadow,
       ),
       child: Column(
         children: [
@@ -129,18 +131,18 @@ class _CarCard extends StatelessWidget {
               cacheWidth: 480,
               errorBuilder: (context, error, stack) => Container(
                 decoration: BoxDecoration(
-                  color: paleGreen,
+                  color: pal.soft,
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.directions_car_rounded,
                   size: 44,
-                  color: mutedGreen,
+                  color: pal.accent,
                 ),
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           SizedBox(
             height: 44,
             child: Center(
@@ -149,47 +151,47 @@ class _CarCard extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: ink,
+                  color: pal.ink,
                 ),
               ),
             ),
           ),
-          Text(car.brand, style: const TextStyle(fontSize: 11, color: muted)),
-          const SizedBox(height: 8),
-          const Text('قیمت بازار', style: TextStyle(fontSize: 10.5, color: muted)),
+          Text(car.brand, style: TextStyle(fontSize: 11, color: pal.muted)),
+          SizedBox(height: 8),
+          Text('قیمت بازار', style: TextStyle(fontSize: 10.5, color: pal.muted)),
           Text(
             '${formatShort(car.market)} تومان',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
-              color: ink,
+              color: pal.ink,
             ),
           ),
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
               'کارخانه: ${formatShort(car.factory)} تومان',
-              style: const TextStyle(fontSize: 11, color: muted),
+              style: TextStyle(fontSize: 11, color: pal.muted),
             ),
           ),
-          const SizedBox(height: 6),
+          SizedBox(height: 6),
           SizedBox(
             height: 22,
             child: car.change == null
                 ? null
                 : Center(child: ChangeChip(car.change)),
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           Material(
-            color: paleGreen,
+            color: pal.soft,
             borderRadius: BorderRadius.circular(16),
             child: InkWell(
               borderRadius: BorderRadius.circular(16),
               onTap: () => _showDetails(context, car),
-              child: const SizedBox(
+              child: SizedBox(
                 height: 40,
                 width: double.infinity,
                 child: Row(
@@ -200,10 +202,10 @@ class _CarCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: green,
+                        color: pal.primary,
                       ),
                     ),
-                    Icon(Icons.chevron_left_rounded, size: 18, color: green),
+                    Icon(Icons.chevron_left_rounded, size: 18, color: pal.primary),
                   ],
                 ),
               ),
@@ -216,10 +218,11 @@ class _CarCard extends StatelessWidget {
 }
 
 void _showDetails(BuildContext context, Car car) {
+  final pal = context.colors;
   showModalBottomSheet(
     context: context,
-    backgroundColor: card,
-    shape: const RoundedRectangleBorder(
+    backgroundColor: pal.card,
+    shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
     ),
     builder: (_) => _CarSheet(car: car),
@@ -233,12 +236,13 @@ class _CarSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     final gap = car.market - car.factory;
     final percent = (gap / car.factory * 100).round();
 
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 14, 24, 24),
+        padding: EdgeInsets.fromLTRB(24, 14, 24, 24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -248,33 +252,33 @@ class _CarSheet extends StatelessWidget {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: border,
+                  color: pal.border,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
             ),
-            const SizedBox(height: 18),
+            SizedBox(height: 18),
             Text(
               car.name,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
-                color: ink,
+                color: pal.ink,
               ),
             ),
-            const SizedBox(height: 2),
-            Text(car.brand, style: const TextStyle(fontSize: 12, color: muted)),
-            const SizedBox(height: 18),
+            SizedBox(height: 2),
+            Text(car.brand, style: TextStyle(fontSize: 12, color: pal.muted)),
+            SizedBox(height: 18),
             _SheetRow('قیمت بازار', '${formatPrice(car.market)} تومان'),
             _SheetRow('قیمت کارخانه', '${formatPrice(car.factory)} تومان'),
             _SheetRow(
               'اختلاف',
               '${formatPrice(gap)} تومان (${faDigits('$percent')}٪ بیشتر از کارخانه)',
             ),
-            const SizedBox(height: 10),
-            const Text(
+            SizedBox(height: 10),
+            Text(
               'قیمت‌ها نمونه و مربوط به ۸ آبان ۱۴۰۵ است.',
-              style: TextStyle(fontSize: 11, color: muted),
+              style: TextStyle(fontSize: 11, color: pal.muted),
             ),
           ],
         ),
@@ -291,21 +295,22 @@ class _SheetRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final pal = context.colors;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: EdgeInsets.symmetric(vertical: 8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: const TextStyle(fontSize: 13, color: muted)),
-          const SizedBox(width: 16),
+          Text(label, style: TextStyle(fontSize: 13, color: pal.muted)),
+          SizedBox(width: 16),
           Expanded(
             child: Text(
               value,
               textAlign: TextAlign.end,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: ink,
+                color: pal.ink,
               ),
             ),
           ),
