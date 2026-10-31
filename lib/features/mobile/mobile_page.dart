@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../main.dart';
+import '../../core/theme.dart';
 
 class Phone {
   final String name;
@@ -52,8 +52,8 @@ class MobilePage extends StatelessWidget {
           'موبایل‌ها',
           style: TextStyle(
             fontSize: 20,
-            fontWeight: FontWeight.w600,
-            color: ink,
+            fontWeight: FontWeight.w700,
+            color: green,
           ),
         ),
         backgroundColor: bg,
@@ -63,7 +63,7 @@ class MobilePage extends StatelessWidget {
       body: ListView.separated(
         padding: const EdgeInsets.all(24),
         itemCount: phones.length,
-        separatorBuilder: (_, __) => const SizedBox(height: 12),
+        separatorBuilder: (_, _) => const SizedBox(height: 14),
         itemBuilder: (_, i) => _PhoneCard(phone: phones[i]),
       ),
     );
@@ -81,8 +81,8 @@ class _PhoneCard extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: card,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: border),
+        borderRadius: BorderRadius.circular(22),
+        boxShadow: softShadow,
       ),
       child: Row(
         children: [
