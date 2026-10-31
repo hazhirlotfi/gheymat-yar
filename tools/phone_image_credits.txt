@@ -5,3 +5,8 @@ s24_fe.jpg | File:Samsung Galaxy S24 FE 2024.jpg | Captainmorlypogi1959 | CC BY-
 s25_ultra.jpg | File:Samsung Galaxy S25 Ultra Titanium Silverblue.jpg | Alvis Jean | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S25_Ultra_Titanium_Silverblue.jpg
 s26_ultra.jpg | File:Galaxy S26 Ultra lavender.jpg | เวียร์ | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Galaxy_S26_Ultra_lavender.jpg
 redmi_15c.jpg | File:Redmi 15C front.jpg | Maksdroider | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Redmi_15C_front.jpg
+phones/redmi_note_14_pro.jpg | File:Redmi Note 14 Pro (2).jpg | 茅野ふたば | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Redmi_Note_14_Pro_(2).jpg
+laptops/macbook_pro_14.jpg | File:Apple MacBook Pro 15" (2017).jpg | iMahesh | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Apple_MacBook_Pro_15%22_(2017).jpg
+laptops/macbook_air_15.jpg | File:MacBook Air keyboard 1.jpg | TheumasNL | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:MacBook_Air_keyboard_1.jpg
+laptops/victus_15.jpg | File:HP Victus 15 gaming laptop side view.jpg | Laziz940 | CC0 | https://commons.wikimedia.org/wiki/File:HP_Victus_15_gaming_laptop_side_view.jpg
+laptops/ideapad_1.jpg | File:Lenovo IdeaPad Y510p 1.jpg | Andre el gigante | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Lenovo_IdeaPad_Y510p_1.jpg

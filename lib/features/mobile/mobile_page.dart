@@ -1,133 +1,36 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme.dart';
-
-class Phone {
-  final String name;
-  final String variant;
-  final int price;
-  final String image;
-
-  const Phone(this.name, this.variant, this.price, this.image);
-}
+import '../../core/product.dart';
+import '../../core/product_list_page.dart';
 
 const phones = [
-  Phone('سامسونگ گلکسی A56', '۲۵۶ گیگابایت', 117000000, 'a56.jpg'),
-  Phone('شیائومی ردمی نوت ۱۴', '۲۵۶ گیگابایت', 83000000, 'redmi_note_14.jpg'),
-  Phone('آیفون ۱۶', '۱۲۸ گیگابایت، نات اکتیو', 222090000, 'iphone_16.jpg'),
-  Phone('سامسونگ گلکسی S24 FE', '۲۵۶ گیگابایت', 229000000, 's24_fe.jpg'),
-  Phone('سامسونگ گلکسی S25 FE', '۲۵۶ گیگابایت', 237500000, 's25_fe.jpg'),
-  Phone('سامسونگ گلکسی S25 اولترا', '۲۵۶ گیگابایت', 386000000, 's25_ultra.jpg'),
-  Phone('سامسونگ گلکسی S26 اولترا', '۲۵۶ گیگابایت', 550000000, 's26_ultra.jpg'),
-  Phone(
+  Product('سامسونگ گلکسی A56', '۲۵۶ گیگابایت', 117000000, 'a56.jpg'),
+  Product('شیائومی ردمی نوت ۱۴', '۲۵۶ گیگابایت', 83000000, 'redmi_note_14.jpg'),
+  Product('آیفون ۱۶', '۱۲۸ گیگابایت، نات اکتیو', 222090000, 'iphone_16.jpg'),
+  Product('سامسونگ گلکسی S24 FE', '۲۵۶ گیگابایت', 229000000, 's24_fe.jpg'),
+  Product('سامسونگ گلکسی S25 FE', '۲۵۶ گیگابایت', 237500000, 's25_fe.jpg'),
+  Product('سامسونگ گلکسی S25 اولترا', '۲۵۶ گیگابایت', 386000000, 's25_ultra.jpg'),
+  Product('سامسونگ گلکسی S26 اولترا', '۲۵۶ گیگابایت', 550000000, 's26_ultra.jpg'),
+  Product(
     'شیائومی ردمی نوت ۱۴ پرو',
     '۲۵۶ گیگابایت',
     114000000,
     'redmi_note_14_pro.jpg',
   ),
-  Phone('شیائومی ردمی ۱۵C', '۲۵۶ گیگابایت', 69000000, 'redmi_15c.jpg'),
-  Phone('شیائومی پوکو C71', '۱۲۸ گیگابایت', 47000000, 'poco_c71.jpg'),
+  Product('شیائومی ردمی ۱۵C', '۲۵۶ گیگابایت', 69000000, 'redmi_15c.jpg'),
+  Product('شیائومی پوکو C71', '۱۲۸ گیگابایت', 47000000, 'poco_c71.jpg'),
 ];
-
-String formatPrice(int n) {
-  const digits = '۰۱۲۳۴۵۶۷۸۹';
-  final grouped = n.toString().replaceAllMapped(
-    RegExp(r'\B(?=(\d{3})+(?!\d))'),
-    (_) => '٬',
-  );
-  return grouped
-      .split('')
-      .map((c) => digits.contains(c) || c == '٬' ? c : digits[int.parse(c)])
-      .join();
-}
 
 class MobilePage extends StatelessWidget {
   const MobilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'موبایل‌ها',
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-            color: green,
-          ),
-        ),
-        backgroundColor: bg,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-      ),
-      body: ListView.separated(
-        padding: const EdgeInsets.all(24),
-        itemCount: phones.length,
-        separatorBuilder: (_, _) => const SizedBox(height: 14),
-        itemBuilder: (_, i) => _PhoneCard(phone: phones[i]),
-      ),
-    );
-  }
-}
-
-class _PhoneCard extends StatelessWidget {
-  final Phone phone;
-
-  const _PhoneCard({required this.phone});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: card,
-        borderRadius: BorderRadius.circular(22),
-        boxShadow: softShadow,
-      ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 72,
-            height: 72,
-            child: Image.asset(
-              'assets/images/phones/${phone.image}',
-              fit: BoxFit.contain,
-              errorBuilder: (context, error, stack) =>
-                  const Icon(Icons.smartphone_rounded, size: 44, color: muted),
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  phone.name,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: ink,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  phone.variant,
-                  style: const TextStyle(fontSize: 12, color: muted),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  '${formatPrice(phone.price)} تومان',
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: ink,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+    return const ProductListPage(
+      title: 'موبایل‌ها',
+      subtitle: 'نمونه قیمت‌ها، ۶ و ۷ آبان ۱۴۰۵',
+      imageDir: 'phones',
+      products: phones,
     );
   }
 }

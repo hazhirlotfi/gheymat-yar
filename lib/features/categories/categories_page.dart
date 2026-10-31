@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
+import '../laptop/laptop_page.dart';
 import '../mobile/mobile_page.dart';
 
 class Category {
@@ -15,6 +16,8 @@ class Category {
 
 Widget _mobilePage(BuildContext context) => const MobilePage();
 
+Widget _laptopPage(BuildContext context) => const LaptopPage();
+
 const allCategories = [
   Category(Icons.currency_exchange_rounded, 'ارز', 'دلار، یورو، درهم، لیر'),
   Category(Icons.toll_rounded, 'طلا و سکه', 'طلای ۱۸ عیار، سکه امامی، نیم‌سکه'),
@@ -26,7 +29,12 @@ const allCategories = [
     page: _mobilePage,
   ),
   Category(Icons.currency_bitcoin_rounded, 'ارز دیجیتال', 'بیت‌کوین، اتریوم، تتر'),
-  Category(Icons.laptop_rounded, 'لپ‌تاپ', 'ایسوس، لنوو، اپل، اچ‌پی'),
+  Category(
+    Icons.laptop_rounded,
+    'لپ‌تاپ',
+    'ایسوس، لنوو، اپل، اچ‌پی',
+    page: _laptopPage,
+  ),
   Category(Icons.apartment_rounded, 'مسکن', 'آپارتمان، زمین، اجاره'),
   Category(Icons.kitchen_rounded, 'لوازم خانگی', 'یخچال، لباسشویی، تلویزیون'),
   Category(Icons.memory_rounded, 'کامپیوتر و قطعات', 'کارت گرافیک، رم، SSD، پردازنده'),

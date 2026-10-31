@@ -5,23 +5,40 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-OUT = Path("assets/images/phones")
+ROOT = Path("assets/images")
 CREDITS = Path("tools/phone_image_credits.txt")
 API = "https://commons.wikimedia.org/w/api.php"
-UA = "GheymatYarImageFetcher/0.1 (personal dev tool; hazhilotfi@gmail.com)"
+UA = "GheymatYarImageFetcher/0.1 (personal dev tool; you@example.com)"
 VARIANT_WORDS = {"pro", "plus", "max", "ultra", "fe", "lite", "mini", "edge"}
 
-PHONES = {
-    "a56": "Galaxy A56",
-    "redmi_note_14": "Redmi Note 14",
-    "iphone_16": "iPhone 16",
-    "s24_fe": "Galaxy S24 FE",
-    "s25_fe": "Galaxy S25 FE",
-    "s25_ultra": "Galaxy S25 Ultra",
-    "s26_ultra": "Galaxy S26 Ultra",
-    "redmi_note_14_pro": "Redmi Note 14 Pro",
-    "redmi_15c": "Redmi 15C",
-    "poco_c71": "Poco C71",
+GROUPS = {
+    "phones": {
+        "a56": "Galaxy A56",
+        "redmi_note_14": "Redmi Note 14",
+        "iphone_16": "iPhone 16",
+        "s24_fe": "Galaxy S24 FE",
+        "s25_fe": "Galaxy S25 FE",
+        "s25_ultra": "Galaxy S25 Ultra",
+        "s26_ultra": "Galaxy S26 Ultra",
+        "redmi_note_14_pro": "Redmi Note 14 Pro",
+        "redmi_15c": "Redmi 15C",
+        "poco_c71": "Poco C71",
+    },
+    "laptops": {
+        "rog_strix_g16": "ROG Strix G16",
+        "rog_strix_g18": "ROG Strix G18",
+        "macbook_pro_14": "MacBook Pro",
+        "macbook_air_15": "MacBook Air",
+        "lenovo_loq": "Lenovo LOQ",
+        "victus_15": "Victus 15",
+        "expertbook": "ExpertBook",
+        "omnibook_5": "OmniBook 5",
+        "vivobook_15": "Vivobook 15",
+        "ideapad_slim_3": "IdeaPad Slim 3",
+        "lenovo_v15": "Lenovo V15",
+        "hp_255": "HP 255",
+        "ideapad_1": "IdeaPad 1",
+    },
 }
 
 
@@ -69,33 +86,31 @@ def pick(query):
 
 
 def main():
-    OUT.mkdir(parents=True, exist_ok=True)
     CREDITS.parent.mkdir(parents=True, exist_ok=True)
-    for stem, query in PHONES.items():
-        target = OUT / f"{stem}.jpg"
-        if target.exists():
-            print(f"skip  {stem} (already exists)")
-            continue
-        try:
-            found = pick(query)
-            if not found:
-                print(f"miss  {stem} (no match for '{query}')")
-            else:
-                title, info = found
-                target.write_bytes(fetch(info.get("thumburl") or info["url"]))
-                meta = info.get("extmetadata", {})
-                artist = re.sub(
-                    r"<[^>]+>", "", meta.get("Artist", {}).get("value", "?")
-                )
-                lic = meta.get("LicenseShortName", {}).get("value", "?")
-                with CREDITS.open("a", encoding="utf-8") as f:
-                    f.write(
-                        f"{stem}.jpg | {title} | {artist} | {lic} | {info.get('descriptionurl', '')}\n"
-                    )
-                print(f"ok    {stem} <- {title}")
-        except Exception as e:
-            print(f"error {stem}: {e}")
-        time.sleep(1)
+    for group, items in GROUPS.items():
+        out = ROOT / group
+        out.mkdir(parents=True, exist_ok=True)
+        for stem, query in items.items():
+            target = out / f"{stem}.jpg"
+            if target.exists():
+                print(f"skip  {group}/{stem} (already exists)")
+                continue
+            try:
+                found = pick(query)
+                if not found:
+                    print(f"miss  {group}/{stem} (no match for '{query}')")
+                else:
+                    title, info = found
+                    target.write_bytes(fetch(info.get("thumburl") or info["url"]))
+                    meta = info.get("extmetadata", {})
+                    artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "?"))
+                    lic = meta.get("LicenseShortName", {}).get("value", "?")
+                    with CREDITS.open("a", encoding="utf-8") as f:
+                        f.write(f"{group}/{stem}.jpg | {title} | {artist} | {lic} | {info.get('descriptionurl', '')}\n")
+                    print(f"ok    {group}/{stem} <- {title}")
+            except Exception as e:
+                print(f"error {group}/{stem}: {e}")
+            time.sleep(1)
 
 
 if __name__ == "__main__":

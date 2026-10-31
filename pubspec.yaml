@@ -20,6 +20,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/phones/
+    - assets/images/laptops/
   fonts:
     - family: Vazirmatn
       fonts:
