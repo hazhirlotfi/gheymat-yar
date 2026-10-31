@@ -113,8 +113,63 @@ const _xrp = Rate(
   fg: Color(0xFF23292F),
 );
 
-const featuredRates = [_eur, _btc, _usd, _usdt];
+const _goldColor = Color(0xFFC99A0E);
+
+const _gold18 = Rate(
+  'طلای ۱۸ عیار',
+  'طلا',
+  'هر گرم',
+  26143870,
+  change: 0,
+  icon: Icons.toll_rounded,
+  fg: _goldColor,
+);
+const _mesghal = Rate(
+  'مثقال طلا',
+  'طلا',
+  'هر مثقال',
+  113250000,
+  icon: Icons.toll_rounded,
+  fg: _goldColor,
+);
+const _emami = Rate(
+  'سکه امامی',
+  'سکه',
+  'تمام‌سکه',
+  266500000,
+  change: 0,
+  icon: Icons.monetization_on_rounded,
+  fg: _goldColor,
+);
+const _bahar = Rate(
+  'سکه بهار آزادی',
+  'سکه',
+  'تمام‌سکه',
+  258000000,
+  icon: Icons.monetization_on_rounded,
+  fg: _goldColor,
+);
+const _nim = Rate(
+  'نیم‌سکه',
+  'سکه',
+  'هر عدد',
+  141000000,
+  icon: Icons.monetization_on_rounded,
+  fg: _goldColor,
+);
+const _rob = Rate(
+  'ربع‌سکه',
+  'سکه',
+  'هر عدد',
+  76500000,
+  icon: Icons.monetization_on_rounded,
+  fg: _goldColor,
+);
+
+const featuredRates = [_eur, _btc, _usd, _usdt, _gold18, _emami];
 
 const fiatRates = [_usd, _eur, _gbp, _aed, _try, _cny, _cad, _chf, _sar, _kwd];
 
 const cryptoRates = [_usdt, _btc, _eth, _bnb, _xrp];
+
+const goldRates = [_gold18, _mesghal, _emami, _bahar, _nim, _rob];

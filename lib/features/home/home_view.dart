@@ -190,6 +190,7 @@ class _CategoryTile extends StatelessWidget {
                 child: Text(
                   label,
                   maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 12,

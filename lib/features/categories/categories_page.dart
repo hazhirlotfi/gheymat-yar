@@ -27,14 +27,13 @@ Widget _carsPage(BuildContext context) => CarsPage();
 const allCategories = [
   Category(
     Icons.currency_exchange_rounded,
-    'ارز و ارز دیجیتال',
-    'دلار، یورو، تتر، بیت‌کوین',
+    'ارز، طلا و رمزارز',
+    'دلار، یورو، طلا، سکه، بیت‌کوین، تتر',
     page: _currencyPage,
   ),
-  Category(Icons.toll_rounded, 'طلا و سکه', 'طلای ۱۸ عیار، سکه امامی، نیم‌سکه'),
   Category(
     Icons.directions_car_rounded,
-    'خودرو',
+    'خودرو و موتورسیکلت',
     'ایران‌خودرو، سایپا، قیمت بازار و کارخانه',
     page: _carsPage,
   ),
@@ -46,19 +45,26 @@ const allCategories = [
   ),
   Category(
     Icons.laptop_rounded,
-    'لپ‌تاپ',
+    'لپ‌تاپ و کامپیوتر',
     'ایسوس، لنوو، اپل، اچ‌پی',
     page: _laptopPage,
   ),
-  Category(Icons.apartment_rounded, 'مسکن', 'آپارتمان، زمین، اجاره'),
   Category(Icons.kitchen_rounded, 'لوازم خانگی', 'یخچال، لباسشویی، تلویزیون'),
-  Category(Icons.memory_rounded, 'کامپیوتر و قطعات', 'کارت گرافیک، رم، SSD، پردازنده'),
-  Category(Icons.cable_rounded, 'لوازم جانبی و قطعات موبایل', 'قاب، شارژر، باتری، ال‌سی‌دی'),
-  Category(Icons.two_wheeler_rounded, 'موتورسیکلت', 'هندا، پالس، اسکوتر'),
-  Category(Icons.sports_esports_rounded, 'کنسول و بازی', 'پلی‌استیشن، ایکس‌باکس، بازی'),
-  Category(Icons.headphones_rounded, 'هدفون و صوتی', 'ایرپاد، هدست، اسپیکر'),
-  Category(Icons.watch_rounded, 'ساعت هوشمند', 'اپل‌واچ، سامسونگ، شیائومی'),
-  Category(Icons.shopping_basket_rounded, 'مواد غذایی', 'برنج، روغن، گوشت، لبنیات'),
+  Category(
+    Icons.devices_other_rounded,
+    'گجت و سرگرمی',
+    'کنسول، ساعت هوشمند، هدفون',
+  ),
+  Category(
+    Icons.cable_rounded,
+    'لوازم جانبی و قطعات موبایل',
+    'قاب، شارژر، باتری، ال‌سی‌دی',
+  ),
+  Category(
+    Icons.shopping_basket_rounded,
+    'مواد غذایی',
+    'برنج، روغن، گوشت، لبنیات',
+  ),
 ];
 
 void openCategory(BuildContext context, Category c) {

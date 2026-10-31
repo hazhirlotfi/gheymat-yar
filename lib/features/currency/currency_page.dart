@@ -21,7 +21,7 @@ class _CurrencyPageState extends State<CurrencyPage> {
   Widget build(BuildContext context) {
     final pal = context.colors;
     final q = query.trim().toLowerCase();
-    final rates = (tab == 0 ? fiatRates : cryptoRates)
+    final rates = [fiatRates, cryptoRates, goldRates][tab]
         .where((r) => r.name.contains(q) || r.code.toLowerCase().contains(q))
         .toList();
 
@@ -42,7 +42,7 @@ class _CurrencyPageState extends State<CurrencyPage> {
                   ),
                   Expanded(
                     child: Text(
-                      'ارز و ارز دیجیتال',
+                      'ارز، طلا و رمزارز',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 17,
@@ -66,7 +66,7 @@ class _CurrencyPageState extends State<CurrencyPage> {
                 SizedBox(height: 20),
               ],
               Text(
-                'دنیای ارز، در یک نگاه',
+                'دنیای ارز و طلا، در یک نگاه',
                 style: TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.w700,
@@ -100,7 +100,7 @@ class _CurrencyPageState extends State<CurrencyPage> {
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Text(
-                      '${faDigits('${featuredRates.length}')} ارز',
+                      '${faDigits('${featuredRates.length}')} مورد',
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
@@ -147,7 +147,7 @@ class _CurrencyPageState extends State<CurrencyPage> {
               ),
               SizedBox(height: 12),
               SegmentedTabs(
-                labels: ['ارز', 'ارز دیجیتال'],
+                labels: ['ارز', 'ارز دیجیتال', 'طلا و سکه'],
                 index: tab,
                 onChanged: (i) => setState(() => tab = i),
               ),
