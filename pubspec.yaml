@@ -21,6 +21,7 @@ flutter:
   assets:
     - assets/images/phones/
     - assets/images/laptops/
+    - assets/images/cars/
   fonts:
     - family: Vazirmatn
       fonts:

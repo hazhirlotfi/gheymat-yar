@@ -145,7 +145,11 @@ class _CurrencyPageState extends State<CurrencyPage> {
                 ],
               ),
               const SizedBox(height: 12),
-              _Tabs(index: tab, onChanged: (i) => setState(() => tab = i)),
+              SegmentedTabs(
+                labels: const ['ارز', 'ارز دیجیتال'],
+                index: tab,
+                onChanged: (i) => setState(() => tab = i),
+              ),
               const SizedBox(height: 14),
               if (rates.isEmpty)
                 const Padding(
@@ -228,46 +232,6 @@ class _Badge extends StatelessWidget {
   }
 }
 
-class _Change extends StatelessWidget {
-  final double? change;
-
-  const _Change(this.change);
-
-  @override
-  Widget build(BuildContext context) {
-    final c = change;
-    final color = c == null || c == 0 ? muted : (c > 0 ? profit : loss);
-    final icon = c == null || c == 0
-        ? null
-        : (c > 0 ? Icons.arrow_drop_up_rounded : Icons.arrow_drop_down_rounded);
-    final text = c == null
-        ? '—'
-        : '${faDigits(c.abs().toStringAsFixed(2)).replaceAll('.', '٫')}٪';
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (icon != null) Icon(icon, size: 18, color: color),
-          Text(
-            text,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: color,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _FeaturedCard extends StatelessWidget {
   final Rate rate;
 
@@ -333,57 +297,10 @@ class _FeaturedCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 6),
-                _Change(rate.change),
+                ChangeChip(rate.change),
               ],
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Tabs extends StatelessWidget {
-  final int index;
-  final ValueChanged<int> onChanged;
-
-  const _Tabs({required this.index, required this.onChanged});
-
-  @override
-  Widget build(BuildContext context) {
-    const labels = ['ارز', 'ارز دیجیتال'];
-    return Container(
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: card,
-        borderRadius: BorderRadius.circular(22),
-        boxShadow: softShadow,
-      ),
-      child: Row(
-        children: [
-          for (var i = 0; i < labels.length; i++)
-            Expanded(
-              child: Material(
-                color: i == index ? paleGreen : Colors.transparent,
-                borderRadius: BorderRadius.circular(18),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(18),
-                  onTap: () => onChanged(i),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: Text(
-                      labels[i],
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: i == index ? FontWeight.w700 : FontWeight.w500,
-                        color: i == index ? green : muted,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
         ],
       ),
     );
@@ -446,7 +363,7 @@ class _RateRow extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 6),
-                _Change(rate.change),
+                ChangeChip(rate.change),
               ],
             ),
           ),

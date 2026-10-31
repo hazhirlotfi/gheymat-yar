@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
+import '../cars/cars_page.dart';
 import '../currency/currency_page.dart';
 import '../laptop/laptop_page.dart';
 import '../mobile/mobile_page.dart';
@@ -21,6 +22,8 @@ Widget _laptopPage(BuildContext context) => const LaptopPage();
 
 Widget _currencyPage(BuildContext context) => const CurrencyPage();
 
+Widget _carsPage(BuildContext context) => const CarsPage();
+
 const allCategories = [
   Category(
     Icons.currency_exchange_rounded,
@@ -29,7 +32,12 @@ const allCategories = [
     page: _currencyPage,
   ),
   Category(Icons.toll_rounded, 'طلا و سکه', 'طلای ۱۸ عیار، سکه امامی، نیم‌سکه'),
-  Category(Icons.directions_car_rounded, 'خودرو', 'داخلی و وارداتی، صفر و کارکرده'),
+  Category(
+    Icons.directions_car_rounded,
+    'خودرو',
+    'ایران‌خودرو، سایپا، قیمت بازار و کارخانه',
+    page: _carsPage,
+  ),
   Category(
     Icons.smartphone_rounded,
     'موبایل',

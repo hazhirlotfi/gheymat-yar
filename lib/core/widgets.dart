@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'product.dart';
 import 'theme.dart';
 
 class Backdrop extends StatelessWidget {
@@ -115,6 +116,100 @@ class SearchPill extends StatelessWidget {
                 color: green,
               ),
               child: const Icon(Icons.tune_rounded, color: Colors.white, size: 22),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class ChangeChip extends StatelessWidget {
+  final double? change;
+
+  const ChangeChip(this.change, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = change;
+    final color = c == null || c == 0 ? muted : (c > 0 ? profit : loss);
+    final icon = c == null || c == 0
+        ? null
+        : (c > 0 ? Icons.arrow_drop_up_rounded : Icons.arrow_drop_down_rounded);
+    final text = c == null
+        ? '—'
+        : c == 0
+        ? 'بدون تغییر'
+        : '${faDigits(c.abs().toStringAsFixed(2)).replaceAll('.', '٫')}٪';
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) Icon(icon, size: 18, color: color),
+          Text(
+            text,
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class SegmentedTabs extends StatelessWidget {
+  final List<String> labels;
+  final int index;
+  final ValueChanged<int> onChanged;
+
+  const SegmentedTabs({
+    super.key,
+    required this.labels,
+    required this.index,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: card,
+        borderRadius: BorderRadius.circular(22),
+        boxShadow: softShadow,
+      ),
+      child: Row(
+        children: [
+          for (var i = 0; i < labels.length; i++)
+            Expanded(
+              child: Material(
+                color: i == index ? paleGreen : Colors.transparent,
+                borderRadius: BorderRadius.circular(18),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(18),
+                  onTap: () => onChanged(i),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Text(
+                      labels[i],
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: i == index ? FontWeight.w700 : FontWeight.w500,
+                        color: i == index ? green : muted,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ),
         ],
       ),

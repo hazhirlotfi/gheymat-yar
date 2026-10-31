@@ -39,6 +39,18 @@ GROUPS = {
         "hp_255": "HP 255",
         "ideapad_1": "IdeaPad 1",
     },
+    "cars": {
+        "peugeot_207": [("Peugeot 207i Iran Khodro", "207"), ("Peugeot 207i", "207")],
+        "dena": [("Iran Khodro Dena", "dena"), ("IKCO Dena", "dena")],
+        "tara": [("Iran Khodro Tara", "tara"), ("IKCO Tara", "tara")],
+        "soren": [("Iran Khodro Soren", "soren"), ("Samand Soren", "soren")],
+        "sahand": [("Saipa Sahand", "sahand")],
+        "saina": [("Saipa Saina", "saina"), ("Saipa Saina Iran", "saina")],
+        "quick": [("Saipa Quick", "saipa quick")],
+        "shahin": [("Saipa Shahin", "shahin")],
+        "atlas": [("Saipa Atlas", "saipa atlas")],
+        "saipa_151": [("Saipa 151", "151"), ("Saipa Pride 151", "151")],
+    },
 }
 
 
@@ -62,27 +74,37 @@ def search(query):
         "gsrlimit": 20,
         "prop": "imageinfo",
         "iiprop": "url|mime|extmetadata",
-        "iiurlwidth": 400,
+        "iiurlwidth": 600,
     }
     data = json.loads(fetch(API + "?" + urllib.parse.urlencode(params)))
     pages = data.get("query", {}).get("pages", {}).values()
     return sorted(pages, key=lambda p: p.get("index", 0))
 
 
-def matches(title, query):
+def matches(title, must, strict):
     name = title.removeprefix("File:").rsplit(".", 1)[0]
-    t, q = words(name), words(query)
-    return all(w in t for w in q) and not any(
-        w in VARIANT_WORDS and w not in q for w in t
-    )
+    t, q = words(name), words(must)
+    if strict:
+        return all(w in t for w in q) and not any(
+            w in VARIANT_WORDS and w not in q for w in t
+        )
+    return all(any(tok.startswith(w) for tok in t) for w in q)
 
 
-def pick(query):
-    for page in search(query):
-        info = (page.get("imageinfo") or [{}])[0]
-        if info.get("mime") == "image/jpeg" and matches(page["title"], query):
-            return page["title"], info
+def pick(candidates, strict):
+    for query, must in candidates:
+        for page in search(query):
+            info = (page.get("imageinfo") or [{}])[0]
+            if info.get("mime") == "image/jpeg" and matches(page["title"], must, strict):
+                return page["title"], info
+        time.sleep(1)
     return None
+
+
+def candidates_of(value):
+    if isinstance(value, str):
+        return [(value, value)]
+    return value
 
 
 def main():
@@ -90,15 +112,15 @@ def main():
     for group, items in GROUPS.items():
         out = ROOT / group
         out.mkdir(parents=True, exist_ok=True)
-        for stem, query in items.items():
+        for stem, value in items.items():
             target = out / f"{stem}.jpg"
             if target.exists():
                 print(f"skip  {group}/{stem} (already exists)")
                 continue
             try:
-                found = pick(query)
+                found = pick(candidates_of(value), strict=group != "cars")
                 if not found:
-                    print(f"miss  {group}/{stem} (no match for '{query}')")
+                    print(f"miss  {group}/{stem}")
                 else:
                     title, info = found
                     target.write_bytes(fetch(info.get("thumburl") or info["url"]))

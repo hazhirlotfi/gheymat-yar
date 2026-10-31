@@ -10,3 +10,11 @@ laptops/macbook_pro_14.jpg | File:Apple MacBook Pro 15" (2017).jpg | iMahesh | C
 laptops/macbook_air_15.jpg | File:MacBook Air keyboard 1.jpg | TheumasNL | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:MacBook_Air_keyboard_1.jpg
 laptops/victus_15.jpg | File:HP Victus 15 gaming laptop side view.jpg | Laziz940 | CC0 | https://commons.wikimedia.org/wiki/File:HP_Victus_15_gaming_laptop_side_view.jpg
 laptops/ideapad_1.jpg | File:Lenovo IdeaPad Y510p 1.jpg | Andre el gigante | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Lenovo_IdeaPad_Y510p_1.jpg
+laptops/rog_strix_g16.jpg | File:ROG Strix G16 2026-08-08 ASUS 03.jpg | P1898 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:ROG_Strix_G16_2026-08-08_ASUS_03.jpg
+laptops/vivobook_15.jpg | File:Asus Vivobook 15.jpg | LeopardWin | CC0 | https://commons.wikimedia.org/wiki/File:Asus_Vivobook_15.jpg
+cars/dena.jpg | File:IKCO Dena 001.jpg | قندون | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:IKCO_Dena_001.jpg
+cars/soren.jpg | File:2012 IKCO Samand Soren silver front.jpg | Throwawayacc222 | CC0 | https://commons.wikimedia.org/wiki/File:2012_IKCO_Samand_Soren_silver_front.jpg
+cars/sahand.jpg | File:Saipa Sahand.jpg | Unknown authorUnknown author | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Saipa_Sahand.jpg
+cars/shahin.jpg | File:Saipa Shahin 01 2023-07-03.jpg | قندون | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Saipa_Shahin_01_2023-07-03.jpg
+cars/atlas.jpg | File:Saipa Atlas 01 2023-09-01.jpg | قندون | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Saipa_Atlas_01_2023-09-01.jpg
+cars/saipa_151.jpg | File:2013 Stockholm Pride - 151.jpg | Frankie Fouganthin | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2013_Stockholm_Pride_-_151.jpg
