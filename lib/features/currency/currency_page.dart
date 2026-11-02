@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../core/product.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
+import 'live_rates.dart';
 import 'rates.dart';
 
 class CurrencyPage extends StatefulWidget {
@@ -16,12 +19,55 @@ class _CurrencyPageState extends State<CurrencyPage> {
   int tab = 0;
   bool searching = false;
   String query = '';
+  LiveSnapshot? live;
+  bool failed = false;
+  Timer? timer;
+
+  @override
+  void initState() {
+    super.initState();
+    load();
+    timer = Timer.periodic(const Duration(seconds: 60), (_) => load());
+  }
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> load() async {
+    try {
+      final snapshot = await fetchRates();
+      if (!mounted) return;
+      setState(() {
+        live = snapshot;
+        failed = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => failed = true);
+    }
+  }
+
+  bool get fresh => live != null && !live!.stale && !failed;
+
+  String get status {
+    final s = live;
+    if (s == null) return 'نرخ نمونه، ۸ آبان ۱۴۰۵';
+    String two(int n) => faDigits(n.toString().padLeft(2, '0'));
+    final time = '${two(s.updatedAt.hour)}:${two(s.updatedAt.minute)}';
+    return fresh
+        ? 'زنده · آخرین به‌روزرسانی $time'
+        : 'قدیمی · آخرین به‌روزرسانی $time';
+  }
 
   @override
   Widget build(BuildContext context) {
     final pal = context.colors;
     final q = query.trim().toLowerCase();
     final rates = [fiatRates, cryptoRates, goldRates][tab]
+        .map((r) => r.applyLive(live?.rates))
         .where((r) => r.name.contains(q) || r.code.toLowerCase().contains(q))
         .toList();
 
@@ -117,11 +163,17 @@ class _CurrencyPageState extends State<CurrencyPage> {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(child: _FeaturedCard(rate: featuredRates[i])),
+                      Expanded(
+                        child: _FeaturedCard(
+                          rate: featuredRates[i].applyLive(live?.rates),
+                        ),
+                      ),
                       SizedBox(width: 12),
                       Expanded(
                         child: i + 1 < featuredRates.length
-                            ? _FeaturedCard(rate: featuredRates[i + 1])
+                            ? _FeaturedCard(
+                                rate: featuredRates[i + 1].applyLive(live?.rates),
+                              )
                             : SizedBox(),
                       ),
                     ],
@@ -139,8 +191,10 @@ class _CurrencyPageState extends State<CurrencyPage> {
                     ),
                   ),
                   Spacer(),
+                  if (fresh) Icon(Icons.circle, size: 8, color: pal.profit),
+                  if (fresh) SizedBox(width: 4),
                   Text(
-                    'نرخ نمونه، ۸ آبان ۱۴۰۵',
+                    status,
                     style: TextStyle(fontSize: 11, color: pal.muted),
                   ),
                 ],
@@ -151,6 +205,14 @@ class _CurrencyPageState extends State<CurrencyPage> {
                 index: tab,
                 onChanged: (i) => setState(() => tab = i),
               ),
+              if (tab == 1)
+                Padding(
+                  padding: EdgeInsets.only(top: 10),
+                  child: Text(
+                    'نرخ ارز دیجیتال هنوز نمونه است و زنده نیست.',
+                    style: TextStyle(fontSize: 11, color: pal.muted),
+                  ),
+                ),
               SizedBox(height: 14),
               if (rates.isEmpty)
                 Padding(

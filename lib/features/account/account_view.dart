@@ -1,109 +1,122 @@
 import 'package:flutter/material.dart';
 
+import '../../core/config.dart';
+import '../../core/product.dart';
 import '../../core/theme.dart';
+import '../../core/widgets.dart';
+import 'account_pages.dart';
+import 'profile.dart';
+
+class _MenuItem {
+  final IconData icon;
+  final String title;
+  final Widget? trailing;
+  final VoidCallback onTap;
+
+  const _MenuItem({
+    required this.icon,
+    required this.title,
+    required this.onTap,
+    this.trailing,
+  });
+}
 
 class AccountView extends StatelessWidget {
   const AccountView({super.key});
 
+  void _toast(BuildContext context, String message) {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  void _open(BuildContext context, WidgetBuilder page) {
+    Navigator.push(context, MaterialPageRoute(builder: page));
+  }
+
   @override
   Widget build(BuildContext context) {
     final pal = context.colors;
+    void soon() => _toast(context, 'این بخش به‌زودی اضافه می‌شود');
 
     return SafeArea(
       child: ListView(
         padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
         children: [
-          Text(
-            'حساب کاربری',
-            style: TextStyle(
-              fontSize: 30,
-              fontWeight: FontWeight.w700,
-              color: pal.primary,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            'برنامه را به سلیقه خودت شخصی‌سازی کن.',
-            style: TextStyle(fontSize: 13, color: pal.muted),
-          ),
-          const SizedBox(height: 20),
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: pal.card,
-              borderRadius: BorderRadius.circular(24),
-              boxShadow: pal.shadow,
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: pal.soft,
-                  ),
-                  child: Icon(Icons.person_rounded, size: 30, color: pal.primary),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'کاربر مهمان',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                          color: pal.ink,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        'ورود و ثبت‌نام به‌زودی',
-                        style: TextStyle(fontSize: 12, color: pal.muted),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
+          const _BrandRow(),
           const SizedBox(height: 28),
-          Row(
-            children: [
-              Icon(Icons.palette_rounded, color: pal.primary, size: 24),
-              const SizedBox(width: 6),
-              Text(
-                'پوسته برنامه',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: pal.ink,
-                ),
+          const _ProfileHeader(),
+          const SizedBox(height: 28),
+          _MenuGroup(
+            items: [
+              _MenuItem(
+                icon: Icons.person_rounded,
+                title: 'اطلاعات شخصی',
+                onTap: () => _open(context, (_) => const PersonalInfoPage()),
+              ),
+              _MenuItem(
+                icon: Icons.workspace_premium_rounded,
+                title: 'اشتراک من',
+                onTap: soon,
               ),
             ],
           ),
-          const SizedBox(height: 4),
-          Text(
-            'رنگ‌بندی دلخواهت را انتخاب کن؛ انتخاب تو ذخیره می‌شود.',
-            style: TextStyle(fontSize: 12, color: pal.muted),
-          ),
-          const SizedBox(height: 14),
-          ValueListenableBuilder<int>(
-            valueListenable: themeIndex,
-            builder: (context, selected, _) => Column(
-              children: [
-                for (var i = 0; i < palettes.length; i++)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: _ThemeCard(
-                      palette: palettes[i],
-                      selected: i == selected,
-                      onTap: () => setTheme(i),
-                    ),
+          const SizedBox(height: 16),
+          _MenuGroup(
+            items: [
+              _MenuItem(
+                icon: Icons.notifications_rounded,
+                title: 'مدیریت اعلان‌ها',
+                onTap: soon,
+              ),
+              _MenuItem(
+                icon: Icons.palette_rounded,
+                title: 'ظاهر برنامه',
+                trailing: ValueListenableBuilder<int>(
+                  valueListenable: themeIndex,
+                  builder: (context, i, _) => Text(
+                    palettes[i].name,
+                    style: TextStyle(fontSize: 12, color: pal.muted),
                   ),
-              ],
+                ),
+                onTap: () => _open(context, (_) => const ThemePage()),
+              ),
+              _MenuItem(
+                icon: Icons.settings_rounded,
+                title: 'تنظیمات عمومی',
+                onTap: soon,
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          _MenuGroup(
+            items: [
+              _MenuItem(
+                icon: Icons.info_rounded,
+                title: 'درباره ما',
+                onTap: soon,
+              ),
+              _MenuItem(
+                icon: Icons.verified_user_rounded,
+                title: 'حریم خصوصی',
+                onTap: soon,
+              ),
+              _MenuItem(
+                icon: Icons.description_rounded,
+                title: 'قوانین و مقررات',
+                onTap: soon,
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          _LogoutCard(
+            onTap: () => _toast(context, 'هنوز وارد حساب کاربری نشده‌ای'),
+          ),
+          const SizedBox(height: 20),
+          Center(
+            child: Text(
+              'نسخه ${faDigits(appVersion).replaceAll('.', '٫')}',
+              style: TextStyle(fontSize: 12, color: pal.muted),
             ),
           ),
         ],
@@ -112,70 +125,104 @@ class AccountView extends StatelessWidget {
   }
 }
 
-class _ThemeCard extends StatelessWidget {
-  final AppPalette palette;
-  final bool selected;
-  final VoidCallback onTap;
-
-  const _ThemeCard({
-    required this.palette,
-    required this.selected,
-    required this.onTap,
-  });
+class _BrandRow extends StatelessWidget {
+  const _BrandRow();
 
   @override
   Widget build(BuildContext context) {
     final pal = context.colors;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text(
+          'قیمت‌یار',
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w700,
+            color: pal.primary,
+          ),
+        ),
+        const SizedBox(width: 8),
+        const LogoMark(size: 28),
+      ],
+    );
+  }
+}
 
+class _ProfileHeader extends StatelessWidget {
+  const _ProfileHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    final pal = context.colors;
+    return Column(
+      children: [
+        Container(
+          width: 104,
+          height: 104,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: pal.soft,
+            border: Border.all(color: pal.border),
+            boxShadow: pal.shadow,
+          ),
+          child: Icon(Icons.person_rounded, size: 60, color: pal.primary),
+        ),
+        const SizedBox(height: 16),
+        ValueListenableBuilder<Profile>(
+          valueListenable: profile,
+          builder: (context, p, _) {
+            final name = p.name.trim();
+            return Text(
+              name.isEmpty ? 'کاربر قیمت‌یار' : name,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+                color: pal.ink,
+              ),
+            );
+          },
+        ),
+        const SizedBox(height: 4),
+        Text('خوش آمدید!', style: TextStyle(fontSize: 13, color: pal.muted)),
+      ],
+    );
+  }
+}
+
+class _MenuGroup extends StatelessWidget {
+  final List<_MenuItem> items;
+
+  const _MenuGroup({required this.items});
+
+  @override
+  Widget build(BuildContext context) {
+    final pal = context.colors;
     return Container(
       decoration: BoxDecoration(
         color: pal.card,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-          color: selected ? pal.primary : pal.border,
-          width: selected ? 1.5 : 1,
-        ),
+        borderRadius: BorderRadius.circular(24),
         boxShadow: pal.shadow,
       ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(22),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Row(
-              children: [
-                _Preview(palette: palette),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        palette.name,
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: pal.ink,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        palette.description,
-                        style: TextStyle(fontSize: 12, color: pal.muted),
-                      ),
-                    ],
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: Material(
+          color: Colors.transparent,
+          child: Column(
+            children: [
+              for (var i = 0; i < items.length; i++) ...[
+                if (i > 0)
+                  Divider(
+                    height: 1,
+                    thickness: 1,
+                    indent: 16,
+                    endIndent: 16,
+                    color: pal.border,
                   ),
-                ),
-                Icon(
-                  selected
-                      ? Icons.check_circle_rounded
-                      : Icons.radio_button_unchecked_rounded,
-                  color: selected ? pal.primary : pal.muted,
-                ),
+                _MenuRow(item: items[i]),
               ],
-            ),
+            ],
           ),
         ),
       ),
@@ -183,58 +230,92 @@ class _ThemeCard extends StatelessWidget {
   }
 }
 
-class _Preview extends StatelessWidget {
-  final AppPalette palette;
+class _MenuRow extends StatelessWidget {
+  final _MenuItem item;
 
-  const _Preview({required this.palette});
+  const _MenuRow({required this.item});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 64,
-      height: 64,
-      padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: palette.bg,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: palette.border),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 18,
-                height: 18,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: palette.brand,
+    final pal = context.colors;
+    return InkWell(
+      onTap: item.onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: pal.soft,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Icon(item.icon, size: 22, color: pal.primary),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(
+                item.title,
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: pal.ink,
                 ),
               ),
-              const SizedBox(width: 4),
-              Container(
-                width: 18,
-                height: 18,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: palette.accent,
-                ),
-              ),
+            ),
+            if (item.trailing != null) ...[
+              item.trailing!,
+              const SizedBox(width: 6),
             ],
-          ),
-          const SizedBox(height: 6),
-          Container(
-            width: 40,
-            height: 10,
-            decoration: BoxDecoration(
-              color: palette.card,
-              borderRadius: BorderRadius.circular(5),
-              border: Border.all(color: palette.border),
+            Icon(Icons.chevron_left_rounded, size: 22, color: pal.muted),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LogoutCard extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _LogoutCard({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final pal = context.colors;
+    return Container(
+      decoration: BoxDecoration(
+        color: Color.alphaBlend(pal.loss.withValues(alpha: 0.08), pal.card),
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: pal.shadow,
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.logout_rounded, size: 22, color: pal.loss),
+                  const SizedBox(width: 10),
+                  Text(
+                    'خروج از حساب کاربری',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: pal.loss,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-        ],
+        ),
       ),
     );
   }

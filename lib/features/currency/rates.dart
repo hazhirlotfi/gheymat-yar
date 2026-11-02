@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'live_rates.dart';
+
 class Rate {
   final String name;
   final String code;
@@ -9,6 +11,7 @@ class Rate {
   final IconData? icon;
   final String label;
   final Color? fg;
+  final String? liveKey;
 
   const Rate(
     this.name,
@@ -19,7 +22,24 @@ class Rate {
     this.icon,
     String? label,
     this.fg,
+    this.liveKey,
   }) : label = label ?? code;
+
+  Rate applyLive(Map<String, LiveRate>? live) {
+    final l = liveKey == null ? null : live?[liveKey];
+    if (l == null) return this;
+    return Rate(
+      name,
+      code,
+      kind,
+      l.price,
+      change: l.change,
+      icon: icon,
+      label: label,
+      fg: fg,
+      liveKey: liveKey,
+    );
+  }
 }
 
 const _usd = Rate(
@@ -29,6 +49,7 @@ const _usd = Rate(
   271060,
   change: 0.21,
   icon: Icons.attach_money_rounded,
+  liveKey: 'USD',
 );
 const _eur = Rate(
   'یورو',
@@ -38,6 +59,7 @@ const _eur = Rate(
   change: 0.14,
   icon: Icons.euro_rounded,
   fg: Color(0xFF2F63E0),
+  liveKey: 'EUR',
 );
 const _gbp = Rate(
   'پوند انگلیس',
@@ -45,14 +67,23 @@ const _gbp = Rate(
   'ارز رسمی',
   361690,
   icon: Icons.currency_pound_rounded,
+  liveKey: 'GBP',
 );
-const _aed = Rate('درهم امارات', 'AED', 'ارز رسمی', 74289, change: -0.10);
+const _aed = Rate(
+  'درهم امارات',
+  'AED',
+  'ارز رسمی',
+  74289,
+  change: -0.10,
+  liveKey: 'AED',
+);
 const _try = Rate(
   'لیر ترکیه',
   'TRY',
   'ارز رسمی',
   5460,
   icon: Icons.currency_lira_rounded,
+  liveKey: 'TRY',
 );
 const _cny = Rate(
   'یوان چین',
@@ -60,17 +91,37 @@ const _cny = Rate(
   'ارز رسمی',
   40770,
   icon: Icons.currency_yuan_rounded,
+  liveKey: 'CNY',
 );
-const _cad = Rate('دلار کانادا', 'CAD', 'ارز رسمی', 193960);
+const _cad = Rate(
+  'دلار کانادا',
+  'CAD',
+  'ارز رسمی',
+  193960,
+  liveKey: 'CAD',
+);
 const _chf = Rate(
   'فرانک سوئیس',
   'CHF',
   'ارز رسمی',
   327820,
   icon: Icons.currency_franc_rounded,
+  liveKey: 'CHF',
 );
-const _sar = Rate('ریال عربستان', 'SAR', 'ارز رسمی', 72387);
-const _kwd = Rate('دینار کویت', 'KWD', 'ارز رسمی', 873070);
+const _sar = Rate(
+  'ریال عربستان',
+  'SAR',
+  'ارز رسمی',
+  72387,
+  liveKey: 'SAR',
+);
+const _kwd = Rate(
+  'دینار کویت',
+  'KWD',
+  'ارز رسمی',
+  873070,
+  liveKey: 'KWD',
+);
 
 const _usdt = Rate(
   'تتر',
@@ -123,6 +174,7 @@ const _gold18 = Rate(
   change: 0,
   icon: Icons.toll_rounded,
   fg: _goldColor,
+  liveKey: 'GOLD18',
 );
 const _mesghal = Rate(
   'مثقال طلا',
@@ -131,6 +183,7 @@ const _mesghal = Rate(
   113250000,
   icon: Icons.toll_rounded,
   fg: _goldColor,
+  liveKey: 'MESGHAL',
 );
 const _emami = Rate(
   'سکه امامی',
@@ -140,6 +193,7 @@ const _emami = Rate(
   change: 0,
   icon: Icons.monetization_on_rounded,
   fg: _goldColor,
+  liveKey: 'EMAMI',
 );
 const _bahar = Rate(
   'سکه بهار آزادی',
@@ -148,6 +202,7 @@ const _bahar = Rate(
   258000000,
   icon: Icons.monetization_on_rounded,
   fg: _goldColor,
+  liveKey: 'BAHAR',
 );
 const _nim = Rate(
   'نیم‌سکه',
@@ -156,6 +211,7 @@ const _nim = Rate(
   141000000,
   icon: Icons.monetization_on_rounded,
   fg: _goldColor,
+  liveKey: 'NIM',
 );
 const _rob = Rate(
   'ربع‌سکه',
@@ -164,6 +220,7 @@ const _rob = Rate(
   76500000,
   icon: Icons.monetization_on_rounded,
   fg: _goldColor,
+  liveKey: 'ROB',
 );
 
 const featuredRates = [_eur, _btc, _usd, _usdt, _gold18, _emami];
