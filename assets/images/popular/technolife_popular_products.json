@@ -1,0 +1,156 @@
+[
+  {
+    "group": "phones",
+    "name": "گوشی موبايل سامسونگ Galaxy A56 5G ظرفیت 256 گیگابایت رم 8 گیگابایت - ویتنام",
+    "code": "TLP-99485",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-99485_d7d9ce7c-5c49-4ccd-b5ec-50af994a2693.png",
+    "local_image": "assets/images/phones/a56.webp"
+  },
+  {
+    "group": "phones",
+    "name": "قاب گوشی شیائومی Redmi Note 14 مدل سیلیکونی",
+    "code": "TLP-76751",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-76751_971ca0e8-2b64-4ff5-a376-53d25abf1334.png",
+    "local_image": "assets/images/phones/redmi_note_14.webp"
+  },
+  {
+    "group": "phones",
+    "name": "گوشی موبایل اپل مدل iPhone 16 CH/A ظرفیت 128 گیگابایت رم 8 گیگابایت رجیستر شده",
+    "code": "TLP-69610",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-69610_dcb93d6f-a847-4fed-8ab4-d05756d05a8e.png",
+    "local_image": "assets/images/phones/iphone_16.webp"
+  },
+  {
+    "group": "phones",
+    "name": "گوشی موبايل سامسونگ مدل Galaxy S24 FE ظرفیت 256 گیگابایت رم 8 گیگابایت - ویتنام",
+    "code": "TLP-61669",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-61669_c4daf7d8-cfad-4644-a5bf-7217cde6c889.png",
+    "local_image": "assets/images/phones/s24_fe.webp"
+  },
+  {
+    "group": "phones",
+    "name": "گوشی موبايل سامسونگ مدل Galaxy S25 FE ظرفیت 256 گیگابایت رم 8 گیگابایت - ویتنام",
+    "code": "TLP-165916",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-165916_12725e0a-c3cb-4b9d-8aa1-99a0f7879bf6.png",
+    "local_image": "assets/images/phones/s25_fe.webp"
+  },
+  {
+    "group": "phones",
+    "name": "محافظ لنز دوربین گوشی موبایل سامسونگ گلکسی S25 Ultra مدل اولترا رینگی",
+    "code": "TLP-73210",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-73210_51cebae0-4ee0-4ad6-99f0-407e9df33664.png",
+    "local_image": "assets/images/phones/s25_ultra.webp"
+  },
+  {
+    "group": "phones",
+    "name": "گوشی موبایل سامسونگ Galaxy S26 Ultra ظرفیت 256 گیگابایت رم 12 گیگابایت - ویتنام",
+    "code": "TLP-390330",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-390330_e96a4661-571b-47ab-932a-b4ffd3d18fc0.png",
+    "local_image": "assets/images/phones/s26_ultra.webp"
+  },
+  {
+    "group": "phones",
+    "name": "گوشی موبايل شیائومی مدل Redmi Note 14 Pro Plus 5G ظرفیت 512 گیگابایت رم 12 گیگابایت",
+    "code": "TLP-73621",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-73621_7b819557-1ce1-4ca3-86f2-340c1dd7db03.png",
+    "local_image": "assets/images/phones/redmi_note_14_pro.webp"
+  },
+  {
+    "group": "phones",
+    "name": "گوشی موبایل شیائومی Redmi 15C 4G دو سیم کارت ظرفیت 256 گیگابایت رم 8 گیگابایت",
+    "code": "TLP-166010",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-166010_55a9fc23-66cd-4faa-a727-254d8d4ce61b.png",
+    "local_image": "assets/images/phones/redmi_15c.webp"
+  },
+  {
+    "group": "phones",
+    "name": "گوشی موبایل شیائومی مدل Poco C71 ظرفیت 128 گیگابایت رم 4 گیگابایت",
+    "code": "TLP-116578",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-116578_e16ac268-40fc-4028-9479-abca7d0ff378.png",
+    "local_image": "assets/images/phones/poco_c71.webp"
+  },
+  {
+    "group": "laptops",
+    "name": "لپ‌ تاپ ایسوس 16 اینچی مدل ROG Strix G16 G615JMR i7 14650HX 16GB 1TB RTX 5060",
+    "code": "TLP-169781",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-169781_4971db21-4259-4c79-883a-9c4fa916d791.png",
+    "local_image": "assets/images/laptops/rog_strix_g16.webp"
+  },
+  {
+    "group": "laptops",
+    "name": "لپ تاپ اپل 14.2 اینچی مدل MacBook Pro MGDR4 M5 Pro 2026 24GB 1TB",
+    "code": "TLP-447558",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-447558_3931f896-8b3a-443b-81e2-0daf3b4ef6fc.png",
+    "local_image": "assets/images/laptops/macbook_pro_14.webp"
+  },
+  {
+    "group": "laptops",
+    "name": "لپ تاپ ایسوس 18 اینچی مدل ROG Strix G18 G814JIR i9 14900HX 32GB 1TB RTX۴۰۷۰",
+    "code": "TLP-39622",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-39622_062352a4-96bc-4df3-a84b-0628c35e9c36.png",
+    "local_image": "assets/images/laptops/rog_strix_g18.webp"
+  },
+  {
+    "group": "laptops",
+    "name": "محافظ صفحه نمایش حریم شخصی کوتتسی مدل آهن ربایی MB-033 مناسب برای مک بوک اپل MacBook Air 15 inch (A2941(M2)/A3114(M3))",
+    "code": "TLP-442800",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-442800_59af5fc7-5490-403a-b503-b0391e653f0e.png",
+    "local_image": "assets/images/laptops/macbook_air_15.webp"
+  },
+  {
+    "group": "laptops",
+    "name": "لپ تاپ لنوو 15.6 اینچی مدل LOQ i7 13645HX 16GB 512GB RTX4050",
+    "code": "TLP-577919",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-577919_32074664-faaf-4d46-abc3-3d5d0fce6d19.png",
+    "local_image": "assets/images/laptops/lenovo_loq.webp"
+  },
+  {
+    "group": "laptops",
+    "name": "لپ تاپ اچ پی 15.6 اینچی مدل Victus 15 FA2082WM i5 13420H 16GB 512GB RTX4050",
+    "code": "TLP-239877",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-239877_67cfcd12-6dca-47c1-a628-d160cbfb8954.png",
+    "local_image": "assets/images/laptops/victus_15.webp"
+  },
+  {
+    "group": "laptops",
+    "name": "لپ تاپ اچ پی 14 اینچی مدل OmniBook X Flip 14 fm0013dx Ultra 5 226V 16GB 512GB",
+    "code": "TLP-584505",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-584505_d99a454e-6ec4-453a-adf4-4994e4882c49.png",
+    "local_image": "assets/images/laptops/omnibook_5.webp"
+  },
+  {
+    "group": "laptops",
+    "name": "لپ تاپ ایسوس 15.6 اینچی مدل Vivobook 15 X1504VA i7 1355U 16GB 512GB",
+    "code": "TLP-31158",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-31158_a42ca377-44f4-4086-ad19-5034b1ea211a.png",
+    "local_image": "assets/images/laptops/vivobook_15.webp"
+  },
+  {
+    "group": "laptops",
+    "name": "لپ تاپ لنوو 15.3 اینچی مدل IdeaPad Slim 3 i5 13420H 16GB 512GB",
+    "code": "TLP-133524",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-133524_7ff75c6d-6096-4751-96ba-d818e3f0c7af.png",
+    "local_image": "assets/images/laptops/ideapad_slim_3.webp"
+  },
+  {
+    "group": "laptops",
+    "name": "لپ تاپ لنوو 15.6 اینچی مدل V15 G4 i5 13420H 16GB 512GB SSD",
+    "code": "TLP-49420",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-49420_3212ed94-410a-4165-9087-107aed9bbdd5.png",
+    "local_image": "assets/images/laptops/lenovo_v15.webp"
+  },
+  {
+    "group": "laptops",
+    "name": "لپ تاپ اچ پی 15.6 اینچی مدل HP 255R G10 R5 7535U 16GB 512GB",
+    "code": "TLP-314753",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-314753_a8a5a63f-98e8-419a-b123-3efbb99ed7af.png",
+    "local_image": "assets/images/laptops/hp_255.webp"
+  },
+  {
+    "group": "laptops",
+    "name": "لپ تاپ 15.6 اینچی لنوو مدل IdeaPad 1 15IJL7 Celeron N4500 8GB 256GB",
+    "code": "TLP-106793",
+    "image_url": "https://www.technolife.com/image/small_product-TLP-106793_8a93b804-a61b-4091-ad88-1a152e3d9aae.png",
+    "local_image": "assets/images/laptops/ideapad_1.webp"
+  }
+]
