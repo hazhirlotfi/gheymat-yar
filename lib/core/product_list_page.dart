@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'product.dart';
+import 'search_text.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -28,13 +29,8 @@ class _ProductListPageState extends State<ProductListPage> {
   @override
   Widget build(BuildContext context) {
     final pal = context.colors;
-    final q = query.trim().toLowerCase();
     final items = widget.products
-        .where(
-          (p) =>
-              p.name.toLowerCase().contains(q) ||
-              p.variant.toLowerCase().contains(q),
-        )
+        .where((p) => matchesQuery('${p.name} ${p.variant}', query))
         .toList();
 
     return Scaffold(

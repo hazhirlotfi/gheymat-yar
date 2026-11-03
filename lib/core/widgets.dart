@@ -74,12 +74,28 @@ class SearchPill extends StatelessWidget {
   final String hint;
   final bool filter;
   final ValueChanged<String>? onChanged;
+  final TextEditingController? controller;
+  final bool autofocus;
+
+  /// When set, the pill acts as a button (no keyboard) that calls this.
+  final VoidCallback? onTap;
+
+  /// Called when the tune button is pressed (only shown when [filter]).
+  final VoidCallback? onFilterTap;
+
+  /// Number of active filters; shows a badge on the tune button.
+  final int activeFilters;
 
   const SearchPill({
     super.key,
     required this.hint,
     this.filter = false,
     this.onChanged,
+    this.controller,
+    this.autofocus = false,
+    this.onTap,
+    this.onFilterTap,
+    this.activeFilters = 0,
   });
 
   @override
@@ -98,27 +114,74 @@ class SearchPill extends StatelessWidget {
           Icon(Icons.search_rounded, color: pal.primary, size: 26),
           SizedBox(width: 10),
           Expanded(
-            child: TextField(
-              onChanged: onChanged,
-              style: TextStyle(fontSize: 14, color: pal.ink),
-              decoration: InputDecoration(
-                hintText: hint,
-                hintStyle: TextStyle(color: pal.muted, fontSize: 14),
-                border: InputBorder.none,
-                isDense: true,
-                contentPadding: EdgeInsets.zero,
-              ),
-            ),
+            child: onTap != null
+                ? GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: onTap,
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        hint,
+                        style: TextStyle(color: pal.muted, fontSize: 14),
+                      ),
+                    ),
+                  )
+                : TextField(
+                    controller: controller,
+                    autofocus: autofocus,
+                    onChanged: onChanged,
+                    textInputAction: TextInputAction.search,
+                    style: TextStyle(fontSize: 14, color: pal.ink),
+                    cursorColor: pal.primary,
+                    decoration: InputDecoration(
+                      hintText: hint,
+                      hintStyle: TextStyle(color: pal.muted, fontSize: 14),
+                      border: InputBorder.none,
+                      isDense: true,
+                      contentPadding: EdgeInsets.zero,
+                    ),
+                  ),
           ),
           if (filter)
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: pal.brand,
+            GestureDetector(
+              onTap: onFilterTap ?? onTap,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: pal.brand,
+                    ),
+                    child: Icon(Icons.tune_rounded, color: pal.onBrand, size: 22),
+                  ),
+                  if (activeFilters > 0)
+                    Positioned(
+                      top: -2,
+                      right: -2,
+                      child: Container(
+                        width: 18,
+                        height: 18,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: pal.loss,
+                          border: Border.all(color: pal.card, width: 2),
+                        ),
+                        child: Text(
+                          faDigits('$activeFilters'),
+                          style: const TextStyle(
+                            fontSize: 9,
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
               ),
-              child: Icon(Icons.tune_rounded, color: pal.onBrand, size: 22),
             ),
         ],
       ),

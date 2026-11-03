@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/search_text.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../cars/cars_page.dart';
@@ -88,9 +89,8 @@ class _CategoriesViewState extends State<CategoriesView> {
   @override
   Widget build(BuildContext context) {
     final pal = context.colors;
-    final q = query.trim();
     final items = allCategories
-        .where((c) => c.name.contains(q) || c.hint.contains(q))
+        .where((c) => matchesQuery('${c.name} ${c.hint}', query))
         .toList();
 
     return SafeArea(

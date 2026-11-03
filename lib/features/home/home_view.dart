@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../categories/categories_page.dart';
+import '../search/search_page.dart';
 
 class HomeView extends StatelessWidget {
   final VoidCallback onSeeAll;
@@ -38,7 +39,20 @@ class HomeView extends StatelessWidget {
             style: TextStyle(fontSize: 15, color: pal.muted),
           ),
           SizedBox(height: 22),
-          SearchPill(hint: 'نام محصول را جستجو کن...', filter: true),
+          SearchPill(
+            hint: 'نام محصول را جستجو کن...',
+            filter: true,
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SearchPage()),
+            ),
+            onFilterTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => const SearchPage(openFilters: true),
+              ),
+            ),
+          ),
           SizedBox(height: 30),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

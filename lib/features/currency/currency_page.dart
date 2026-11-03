@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../core/product.dart';
+import '../../core/search_text.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import 'live_rates.dart';
@@ -65,10 +66,9 @@ class _CurrencyPageState extends State<CurrencyPage> {
   @override
   Widget build(BuildContext context) {
     final pal = context.colors;
-    final q = query.trim().toLowerCase();
     final rates = [fiatRates, cryptoRates, goldRates][tab]
         .map((r) => r.applyLive(live?.rates))
-        .where((r) => r.name.contains(q) || r.code.toLowerCase().contains(q))
+        .where((r) => matchesQuery('${r.name} ${r.code}', query))
         .toList();
 
     return Scaffold(

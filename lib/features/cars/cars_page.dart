@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/product.dart';
+import '../../core/search_text.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import 'cars.dart';
@@ -21,12 +22,11 @@ class _CarsPageState extends State<CarsPage> {
   @override
   Widget build(BuildContext context) {
     final pal = context.colors;
-    final q = query.trim();
     final items = cars
         .where(
           (c) =>
               (brand == 0 || c.brand == brands[brand]) &&
-              (c.name.contains(q) || c.brand.contains(q)),
+              matchesQuery('${c.name} ${c.brand}', query),
         )
         .toList();
 
