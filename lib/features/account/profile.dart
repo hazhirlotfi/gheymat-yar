@@ -7,6 +7,9 @@ class Profile {
   final String email;
 
   const Profile({this.name = '', this.phone = '', this.email = ''});
+
+  /// A user counts as registered once they have a name and a phone number.
+  bool get isRegistered => name.trim().isNotEmpty && phone.trim().isNotEmpty;
 }
 
 final profile = ValueNotifier<Profile>(const Profile());
@@ -31,3 +34,5 @@ Future<void> saveProfile(Profile value) async {
     await prefs.setString('profile_email', value.email);
   } catch (_) {}
 }
+
+Future<void> clearProfile() => saveProfile(const Profile());

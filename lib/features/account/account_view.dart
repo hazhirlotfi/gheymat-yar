@@ -34,6 +34,31 @@ class AccountView extends StatelessWidget {
     Navigator.push(context, MaterialPageRoute(builder: page));
   }
 
+  Future<void> _logout(BuildContext context) async {
+    if (!profile.value.isRegistered) {
+      _toast(context, 'هنوز وارد حساب کاربری نشده‌ای');
+      return;
+    }
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('خروج از حساب کاربری'),
+        content: const Text('اطلاعات ذخیره‌شده روی این دستگاه پاک می‌شود.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('انصراف'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('خروج'),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) await clearProfile();
+  }
+
   @override
   Widget build(BuildContext context) {
     final pal = context.colors;
@@ -46,7 +71,37 @@ class AccountView extends StatelessWidget {
           const _BrandRow(),
           const SizedBox(height: 28),
           const _ProfileHeader(),
-          const SizedBox(height: 28),
+          const SizedBox(height: 20),
+          ValueListenableBuilder<Profile>(
+            valueListenable: profile,
+            builder: (context, p, _) => p.isRegistered
+                ? const SizedBox.shrink()
+                : Padding(
+                    padding: const EdgeInsets.only(bottom: 20),
+                    child: SizedBox(
+                      height: 54,
+                      child: FilledButton.icon(
+                        onPressed: () =>
+                            _open(context, (_) => const RegisterPage()),
+                        icon: const Icon(Icons.person_add_rounded),
+                        label: const Text(
+                          'ثبت‌نام / ساخت حساب کاربری',
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: pal.brand,
+                          foregroundColor: pal.onBrand,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(22),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+          ),
           _MenuGroup(
             items: [
               _MenuItem(
@@ -109,9 +164,7 @@ class AccountView extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          _LogoutCard(
-            onTap: () => _toast(context, 'هنوز وارد حساب کاربری نشده‌ای'),
-          ),
+          _LogoutCard(onTap: () => _logout(context)),
           const SizedBox(height: 20),
           Center(
             child: Text(
