@@ -1,0 +1,108 @@
+{
+  "updated_at": "2026-11-04T18:30:38+00:00",
+  "stale": false,
+  "rates": {
+    "AED": {
+      "price": 73050,
+      "min": 73050,
+      "max": 73050,
+      "sources": 1,
+      "of": 1,
+      "change": null
+    },
+    "EMAMI": {
+      "price": 264500000,
+      "min": 264500000,
+      "max": 264500000,
+      "sources": 1,
+      "of": 1,
+      "change": null
+    },
+    "EUR": {
+      "price": 301600,
+      "min": 301600,
+      "max": 301600,
+      "sources": 1,
+      "of": 1,
+      "change": null
+    },
+    "GBP": {
+      "price": 361450,
+      "min": 361450,
+      "max": 361450,
+      "sources": 1,
+      "of": 1,
+      "change": null
+    },
+    "GOLD18": {
+      "price": 25975345,
+      "min": 25975345,
+      "max": 25975345,
+      "sources": 1,
+      "of": 1,
+      "change": null
+    },
+    "GRAM": {
+      "price": 38000000,
+      "min": 38000000,
+      "max": 38000000,
+      "sources": 1,
+      "of": 1,
+      "change": null
+    },
+    "MESGHAL": {
+      "price": 112520000,
+      "min": 112520000,
+      "max": 112520000,
+      "sources": 1,
+      "of": 1,
+      "change": null
+    },
+    "NIM": {
+      "price": 140000000,
+      "min": 140000000,
+      "max": 140000000,
+      "sources": 1,
+      "of": 1,
+      "change": null
+    },
+    "OUNCE": {
+      "price": 4064.32,
+      "min": 4064.32,
+      "max": 4064.32,
+      "sources": 1,
+      "of": 1,
+      "change": null
+    },
+    "ROB": {
+      "price": 76000000,
+      "min": 76000000,
+      "max": 76000000,
+      "sources": 1,
+      "of": 1,
+      "change": null
+    },
+    "USD": {
+      "price": 268200,
+      "min": 268200,
+      "max": 268200,
+      "sources": 1,
+      "of": 1,
+      "change": null
+    },
+    "USDT": {
+      "price": 268025,
+      "min": 268025,
+      "max": 268025,
+      "sources": 1,
+      "of": 1,
+      "change": null
+    }
+  },
+  "channels": {
+    "RateRooz": {
+      "age_minutes": 6.7,
+      "used": true
+    }
+  }
+}
