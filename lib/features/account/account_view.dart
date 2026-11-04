@@ -4,6 +4,7 @@ import '../../core/config.dart';
 import '../../core/product.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
+import 'about_page.dart';
 import 'account_pages.dart';
 import 'profile.dart';
 
@@ -148,8 +149,8 @@ class AccountView extends StatelessWidget {
             items: [
               _MenuItem(
                 icon: Icons.info_rounded,
-                title: 'درباره ما',
-                onTap: soon,
+                title: 'درباره قیمت‌یار',
+                onTap: () => _open(context, (_) => const AboutPage()),
               ),
               _MenuItem(
                 icon: Icons.verified_user_rounded,
