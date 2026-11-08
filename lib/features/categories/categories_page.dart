@@ -76,8 +76,9 @@ void openCategory(BuildContext context, Category c) {
 }
 
 /// One rich gradient per category (same order as [allCategories]).
+/// Shared with the home page so both screens use the same colours.
 /// Text on top is always white, so every pair is kept dark enough to read.
-const _decks = <(Color, Color)>[
+const categoryDecks = <(Color, Color)>[
   (Color(0xFF16296B), Color(0xFF2F52B3)), // currency: navy
   (Color(0xFFC93A18), Color(0xFFE8603B)), // cars: coral
   (Color(0xFF0F5E3A), Color(0xFF1F8A4F)), // mobile: emerald
@@ -184,7 +185,7 @@ class _CategoriesViewState extends State<CategoriesView> {
                     delay: Duration(milliseconds: 40 * i),
                     child: _DeckCard(
                       category: c,
-                      colors: _decks[allCategories.indexOf(c) % _decks.length],
+                      colors: categoryDecks[allCategories.indexOf(c) % categoryDecks.length],
                     ),
                   ),
                 ),
