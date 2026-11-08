@@ -1,0 +1,53 @@
+mkdir -p .github/workflows
+cat > .github/workflows/build-apk.yml <<'EOF'
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter --version
+      - run: flutter pub get
+
+      - name: Build release APK
+        env:
+          RATES_URL: ${{ vars.RATES_URL }}
+        run: |
+          ARGS=""
+          if [ -n "$RATES_URL" ]; then ARGS="--dart-define=RATES_URL=$RATES_URL"; fi
+          flutter build apk --release --split-per-abi $ARGS
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: gheymat-yar-apk
+          path: build/app/outputs/flutter-apk/*-release.apk
+
+      - name: Attach to GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/app/outputs/flutter-apk/*-release.apk
+EOF
