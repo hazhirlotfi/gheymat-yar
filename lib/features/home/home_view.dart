@@ -277,6 +277,15 @@ class _PromoBanner extends StatelessWidget {
       decoration: BoxDecoration(
         color: pal.brand,
         borderRadius: BorderRadius.circular(24),
+        boxShadow: [
+          BoxShadow(
+            color: pal.brand.withValues(alpha: 0.35),
+            blurRadius: 18,
+            spreadRadius: -4,
+            offset: const Offset(0, 10),
+          ),
+          ...pal.shadow.take(2),
+        ],
       ),
       child: Row(
         children: [

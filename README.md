@@ -9,16 +9,18 @@ and a themeable UI.
 - Live currency / gold rates (fed by the small Python server in `server/`)
 - Cars, phones and laptops with images and price lists
 - Search with filters across every category
-- Three colour themes, **A**, **B** and **C**, picked under *حساب کاربری ← ظاهر برنامه* (saved on the device)
+- Four colour themes, **A**, **B**, **C** and **D**, picked under *حساب کاربری ← ظاهر برنامه* (saved on the device)
+- Cards with layered shadows for a little depth
 - Light animations: soft page transitions, animated tabs, staggered home tiles
 
 ## Themes
 
 | Name | Look |
 |------|------|
-| **A** | Light, forest green (default) |
+| **A** | Light, forest green |
 | **B** | Light, indigo on misty white |
 | **C** | Light, pine green on cream |
+| **D** | Light, official navy and cool grey (default) |
 
 Themes live in `lib/core/theme.dart` (`palettes` list). To add one, create another
 `AppPalette` and append it to `palettes`.

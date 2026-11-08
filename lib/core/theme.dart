@@ -38,9 +38,29 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.shadowColor,
   });
 
+  /// Layered shadow that gives cards a little physical weight:
+  /// a tight contact shadow, a mid shadow and a wide soft ambient one.
   List<BoxShadow> get shadow => [
-    BoxShadow(color: shadowColor, blurRadius: 20, offset: const Offset(0, 8)),
+    BoxShadow(
+      color: _scaled(shadowColor, 2.4),
+      blurRadius: 2,
+      offset: const Offset(0, 1),
+    ),
+    BoxShadow(
+      color: _scaled(shadowColor, 1.6),
+      blurRadius: 10,
+      offset: const Offset(0, 4),
+    ),
+    BoxShadow(
+      color: shadowColor,
+      blurRadius: 24,
+      spreadRadius: -4,
+      offset: const Offset(0, 12),
+    ),
   ];
+
+  static Color _scaled(Color c, double k) =>
+      c.withValues(alpha: (c.a * k).clamp(0.0, 1.0).toDouble());
 
   @override
   AppPalette copyWith() => this;
@@ -115,7 +135,7 @@ const pineMilk = AppPalette(
 
 const forestGreen = AppPalette(
   name: 'A',
-  description: 'روشن، سبز جنگلی (پیش‌فرض)',
+  description: 'روشن، سبز جنگلی',
   brightness: Brightness.light,
   bg: Color(0xFFFAFBFC),
   card: Color(0xFFFFFFFF),
@@ -132,15 +152,34 @@ const forestGreen = AppPalette(
   shadowColor: Color(0x14174B35),
 );
 
-const palettes = [forestGreen, ghostIndigo, pineMilk];
-const defaultThemeIndex = 0;
+const officialNavy = AppPalette(
+  name: 'D',
+  description: 'روشن، سرمه‌ای رسمی با خاکستری سرد (پیش‌فرض)',
+  brightness: Brightness.light,
+  bg: Color(0xFFF3F5F9),
+  card: Color(0xFFFFFFFF),
+  border: Color(0xFFDCE2EC),
+  brand: Color(0xFF0F2A4A),
+  onBrand: Color(0xFFFFFFFF),
+  primary: Color(0xFF14365F),
+  soft: Color(0xFFE2E9F4),
+  accent: Color(0xFF3F6CA8),
+  ink: Color(0xFF0B1A30),
+  muted: Color(0xFF5E6B7F),
+  profit: Color(0xFF1E7B4D),
+  loss: Color(0xFFB3392F),
+  shadowColor: Color(0x1F14365F),
+);
+
+const palettes = [forestGreen, ghostIndigo, pineMilk, officialNavy];
+const defaultThemeIndex = 3;
 
 final themeIndex = ValueNotifier<int>(defaultThemeIndex);
 
 Future<void> loadTheme() async {
   try {
     final prefs = await SharedPreferences.getInstance();
-    final i = prefs.getInt('theme_v2');
+    final i = prefs.getInt('theme_v3');
     if (i != null && i >= 0 && i < palettes.length) themeIndex.value = i;
   } catch (_) {}
 }
@@ -149,7 +188,7 @@ Future<void> setTheme(int i) async {
   themeIndex.value = i;
   try {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt('theme_v2', i);
+    await prefs.setInt('theme_v3', i);
   } catch (_) {}
 }
 
