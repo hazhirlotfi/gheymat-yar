@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/motion.dart';
 import '../../core/search_text.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
@@ -71,7 +72,7 @@ const allCategories = [
 void openCategory(BuildContext context, Category c) {
   final page = c.page;
   if (page == null) return;
-  Navigator.push(context, MaterialPageRoute(builder: page));
+  Navigator.push(context, softRoute(page));
 }
 
 class CategoriesView extends StatefulWidget {

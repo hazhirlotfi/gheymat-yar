@@ -13,8 +13,16 @@ class Backdrop extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        Positioned(top: -150, left: -130, child: _Blob(340, 0.9)),
-        Positioned(bottom: 80, left: -170, child: _Blob(320, 0.55)),
+        const Positioned(
+          top: -150,
+          left: -130,
+          child: RepaintBoundary(child: _Blob(340, 0.9)),
+        ),
+        const Positioned(
+          bottom: 80,
+          left: -170,
+          child: RepaintBoundary(child: _Blob(320, 0.55)),
+        ),
         child,
       ],
     );

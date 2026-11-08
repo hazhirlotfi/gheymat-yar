@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/motion.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../categories/categories_page.dart';
@@ -21,10 +22,10 @@ class HomeView extends StatelessWidget {
     final pal = context.colors;
     return SafeArea(
       child: ListView(
-        padding: EdgeInsets.fromLTRB(24, 16, 24, 24),
+        padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
         children: [
-          _Header(),
-          SizedBox(height: 28),
+          const _Header(),
+          const SizedBox(height: 28),
           Text(
             'دنبال چی می‌گردی؟',
             style: TextStyle(
@@ -33,27 +34,25 @@ class HomeView extends StatelessWidget {
               color: pal.primary,
             ),
           ),
-          SizedBox(height: 6),
+          const SizedBox(height: 6),
           Text(
             'قیمت‌ها رو سریع پیدا کن و مقایسه کن',
             style: TextStyle(fontSize: 15, color: pal.muted),
           ),
-          SizedBox(height: 22),
+          const SizedBox(height: 22),
           SearchPill(
             hint: 'نام محصول را جستجو کن...',
             filter: true,
             onTap: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => const SearchPage()),
+              softRoute((_) => const SearchPage()),
             ),
             onFilterTap: () => Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (_) => const SearchPage(openFilters: true),
-              ),
+              softRoute((_) => const SearchPage(openFilters: true)),
             ),
           ),
-          SizedBox(height: 30),
+          const SizedBox(height: 30),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -78,7 +77,7 @@ class HomeView extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           GridView.count(
             crossAxisCount: 3,
             mainAxisSpacing: 12,
@@ -87,19 +86,22 @@ class HomeView extends StatelessWidget {
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
             children: [
-              for (final c in allCategories.take(6))
-                _CategoryTile(
-                  icon: c.icon,
-                  label: c.name,
-                  onTap: () => openCategory(context, c),
+              for (final (i, c) in allCategories.take(6).indexed)
+                Reveal(
+                  delay: Duration(milliseconds: 60 + i * 45),
+                  child: _CategoryTile(
+                    icon: c.icon,
+                    label: c.name,
+                    onTap: () => openCategory(context, c),
+                  ),
                 ),
             ],
           ),
-          SizedBox(height: 28),
+          const SizedBox(height: 28),
           Row(
             children: [
               Icon(Icons.bolt_rounded, color: pal.primary, size: 24),
-              SizedBox(width: 4),
+              const SizedBox(width: 4),
               Text(
                 'دسترسی سریع',
                 style: TextStyle(
@@ -110,17 +112,25 @@ class HomeView extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 14),
+          const SizedBox(height: 14),
           Row(
             children: [
               for (var i = 0; i < quick.length; i++) ...[
-                if (i > 0) SizedBox(width: 12),
-                Expanded(child: _QuickTile(icon: quick[i].$1, label: quick[i].$2)),
+                if (i > 0) const SizedBox(width: 12),
+                Expanded(
+                  child: Reveal(
+                    delay: Duration(milliseconds: 360 + i * 60),
+                    child: _QuickTile(icon: quick[i].$1, label: quick[i].$2),
+                  ),
+                ),
               ],
             ],
           ),
-          SizedBox(height: 24),
-          _PromoBanner(),
+          const SizedBox(height: 24),
+          const Reveal(
+            delay: Duration(milliseconds: 520),
+            child: _PromoBanner(),
+          ),
         ],
       ),
     );
@@ -136,7 +146,7 @@ class _Header extends StatelessWidget {
     return Row(
       children: [
         LogoMark(),
-        SizedBox(width: 8),
+        const SizedBox(width: 8),
         Text(
           'قیمت‌یار',
           style: TextStyle(
@@ -198,7 +208,7 @@ class _CategoryTile extends StatelessWidget {
                 ),
                 child: Icon(icon, size: 30, color: pal.primary),
               ),
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 6),
                 child: Text(
@@ -242,7 +252,7 @@ class _QuickTile extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(icon, size: 28, color: pal.primary),
-              SizedBox(height: 6),
+              const SizedBox(height: 6),
               Text(
                 label,
                 textAlign: TextAlign.center,
@@ -271,7 +281,7 @@ class _PromoBanner extends StatelessWidget {
       child: Row(
         children: [
           _ChartArt(),
-          SizedBox(width: 14),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -284,7 +294,7 @@ class _PromoBanner extends StatelessWidget {
                     color: pal.onBrand,
                   ),
                 ),
-                SizedBox(height: 6),
+                const SizedBox(height: 6),
                 Text(
                   'با قیمت‌یار، همیشه بهترین قیمت رو پیدا کن.',
                   style: TextStyle(
@@ -337,9 +347,9 @@ class _ChartArt extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 bar(52, 0.6),
-                SizedBox(width: 6),
+                const SizedBox(width: 6),
                 bar(38, 0.4),
-                SizedBox(width: 6),
+                const SizedBox(width: 6),
                 bar(24, 0.25),
               ],
             ),

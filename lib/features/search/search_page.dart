@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/motion.dart';
 import '../../core/product.dart';
 import '../../core/search_text.dart';
 import '../../core/theme.dart';
@@ -178,7 +179,7 @@ class _SearchPageState extends State<SearchPage> {
       _Section.car => const CarsPage(),
       _Section.rate => const CurrencyPage(),
     };
-    Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+    Navigator.push(context, softRoute((_) => page));
   }
 
   void _resetFilters() => setState(() {

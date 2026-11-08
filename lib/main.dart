@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'core/motion.dart';
 import 'core/theme.dart';
 import 'core/widgets.dart';
 import 'features/account/account_view.dart';
@@ -22,20 +23,11 @@ class GheymatYarApp extends StatelessWidget {
     return ValueListenableBuilder<int>(
       valueListenable: themeIndex,
       builder: (context, i, _) {
-        final p = palettes[i];
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'قیمت‌یار',
-          theme: ThemeData(
-            fontFamily: 'Vazirmatn',
-            brightness: p.brightness,
-            scaffoldBackgroundColor: p.bg,
-            colorScheme: ColorScheme.fromSeed(
-              seedColor: p.brand,
-              brightness: p.brightness,
-            ),
-            extensions: [p],
-          ),
+          theme: themes[i],
+          themeAnimationDuration: const Duration(milliseconds: 260),
           builder: (context, child) =>
               Directionality(textDirection: TextDirection.rtl, child: child!),
           home: const HomePage(),
@@ -69,7 +61,24 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Backdrop(child: body),
+      body: Backdrop(
+        child: AnimatedSwitcher(
+          duration: kPage,
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeIn,
+          transitionBuilder: (child, animation) => FadeTransition(
+            opacity: animation,
+            child: SlideTransition(
+              position: Tween<Offset>(
+                begin: const Offset(0, 0.03),
+                end: Offset.zero,
+              ).animate(animation),
+              child: child,
+            ),
+          ),
+          child: KeyedSubtree(key: ValueKey(index), child: body),
+        ),
+      ),
       bottomNavigationBar: _NavBar(
         index: index,
         onSelected: (i) {
@@ -145,30 +154,42 @@ class _NavItem extends StatelessWidget {
     final pal = context.colors;
     final color = selected ? pal.primary : pal.ink;
 
-    return Material(
-      color: selected ? pal.soft : Colors.transparent,
-      borderRadius: BorderRadius.circular(22),
-      child: InkWell(
+    return AnimatedContainer(
+      duration: kFast,
+      curve: Curves.easeOut,
+      decoration: BoxDecoration(
+        color: selected ? pal.soft : Colors.transparent,
         borderRadius: BorderRadius.circular(22),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 26, color: color),
-              const SizedBox(height: 4),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                  color: color,
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(22),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AnimatedScale(
+                  scale: selected ? 1.12 : 1.0,
+                  duration: kFast,
+                  curve: Curves.easeOutBack,
+                  child: Icon(icon, size: 26, color: color),
                 ),
-              ),
-            ],
+                const SizedBox(height: 4),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                    color: color,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
