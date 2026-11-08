@@ -99,7 +99,7 @@ class _NavBar extends StatelessWidget {
     (Icons.home_rounded, 'خانه'),
     (Icons.grid_view_rounded, 'دسته‌بندی‌ها'),
     (Icons.compare_arrows_rounded, 'مقایسه'),
-    (Icons.person_rounded, 'حساب کاربری'),
+    (Icons.person_rounded, 'پروفایل'),
   ];
 
   @override

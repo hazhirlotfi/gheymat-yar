@@ -9,7 +9,7 @@ and a themeable UI.
 - Live currency / gold rates (fed by the small Python server in `server/`)
 - Cars, phones and laptops with images and price lists
 - Search with filters across every category
-- Four colour themes, **A**, **B**, **C** and **D**, picked under *حساب کاربری ← ظاهر برنامه* (saved on the device)
+- Four colour themes, **A**, **B**, **C** and **D**, picked under *پروفایل ← ظاهر برنامه* (saved on the device)
 - Cards with layered shadows for a little depth
 - Light animations: soft page transitions, animated tabs, staggered home tiles
 

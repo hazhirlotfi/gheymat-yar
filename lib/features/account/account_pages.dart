@@ -303,7 +303,7 @@ class _RegisterPageState extends State<RegisterPage> {
         padding: const EdgeInsets.all(24),
         children: [
           Text(
-            'برای ساخت حساب کاربری، اطلاعات زیر را وارد کن. '
+            'برای ساخت پروفایل، اطلاعات زیر را وارد کن. '
             'فعلاً اطلاعات فقط روی همین دستگاه ذخیره می‌شود.',
             style: TextStyle(fontSize: 12, color: pal.muted, height: 1.7),
           ),
