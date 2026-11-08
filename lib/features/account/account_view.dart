@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/config.dart';
+import '../../core/motion.dart';
 import '../../core/product.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
@@ -32,7 +33,7 @@ class AccountView extends StatelessWidget {
   }
 
   void _open(BuildContext context, WidgetBuilder page) {
-    Navigator.push(context, MaterialPageRoute(builder: page));
+    Navigator.push(context, softRoute(page));
   }
 
   Future<void> _logout(BuildContext context) async {

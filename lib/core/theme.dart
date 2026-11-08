@@ -75,27 +75,8 @@ extension PaletteContext on BuildContext {
   AppPalette get colors => Theme.of(this).extension<AppPalette>()!;
 }
 
-const burgundyNight = AppPalette(
-  name: 'شب شرابی',
-  description: 'تیره، شرابی روی شب',
-  brightness: Brightness.dark,
-  bg: Color(0xFF151515),
-  card: Color(0xFF1F1F1F),
-  border: Color(0xFF2E2E2E),
-  brand: Color(0xFF93032E),
-  onBrand: Color(0xFFFFFFFF),
-  primary: Color(0xFFF06A8D),
-  soft: Color(0xFF3B0A19),
-  accent: Color(0xFF8A3A52),
-  ink: Color(0xFFF4F1F2),
-  muted: Color(0xFFA8A3A5),
-  profit: Color(0xFF4CC38A),
-  loss: Color(0xFFFF6B6B),
-  shadowColor: Color(0x66000000),
-);
-
 const ghostIndigo = AppPalette(
-  name: 'نیلی مه‌آلود',
+  name: 'B',
   description: 'روشن، نیلی روی سفید مه‌آلود',
   brightness: Brightness.light,
   bg: Color(0xFFF7F7FF),
@@ -114,7 +95,7 @@ const ghostIndigo = AppPalette(
 );
 
 const pineMilk = AppPalette(
-  name: 'کاج شیری',
+  name: 'C',
   description: 'روشن، سبز کاجی روی شیری',
   brightness: Brightness.light,
   bg: Color(0xFFFDFFF5),
@@ -133,7 +114,7 @@ const pineMilk = AppPalette(
 );
 
 const forestGreen = AppPalette(
-  name: 'سبز جنگلی',
+  name: 'A',
   description: 'روشن، سبز جنگلی (پیش‌فرض)',
   brightness: Brightness.light,
   bg: Color(0xFFFAFBFC),
@@ -151,15 +132,15 @@ const forestGreen = AppPalette(
   shadowColor: Color(0x14174B35),
 );
 
-const palettes = [burgundyNight, ghostIndigo, pineMilk, forestGreen];
-const defaultThemeIndex = 3;
+const palettes = [forestGreen, ghostIndigo, pineMilk];
+const defaultThemeIndex = 0;
 
 final themeIndex = ValueNotifier<int>(defaultThemeIndex);
 
 Future<void> loadTheme() async {
   try {
     final prefs = await SharedPreferences.getInstance();
-    final i = prefs.getInt('theme');
+    final i = prefs.getInt('theme_v2');
     if (i != null && i >= 0 && i < palettes.length) themeIndex.value = i;
   } catch (_) {}
 }
@@ -168,6 +149,21 @@ Future<void> setTheme(int i) async {
   themeIndex.value = i;
   try {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt('theme', i);
+    await prefs.setInt('theme_v2', i);
   } catch (_) {}
 }
+
+/// One [ThemeData] per palette, built once (ColorScheme.fromSeed is not free).
+final List<ThemeData> themes = [
+  for (final p in palettes)
+    ThemeData(
+      fontFamily: 'Vazirmatn',
+      brightness: p.brightness,
+      scaffoldBackgroundColor: p.bg,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: p.brand,
+        brightness: p.brightness,
+      ),
+      extensions: [p],
+    ),
+];
