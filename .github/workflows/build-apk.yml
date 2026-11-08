@@ -1,5 +1,3 @@
-mkdir -p .github/workflows
-cat > .github/workflows/build-apk.yml <<'EOF'
 name: Build APK
 
 on:
@@ -50,4 +48,3 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: build/app/outputs/flutter-apk/*-release.apk
-EOF
