@@ -75,6 +75,19 @@ void openCategory(BuildContext context, Category c) {
   Navigator.push(context, softRoute(page));
 }
 
+/// One rich gradient per category (same order as [allCategories]).
+/// Text on top is always white, so every pair is kept dark enough to read.
+const _decks = <(Color, Color)>[
+  (Color(0xFF16296B), Color(0xFF2F52B3)), // currency: navy
+  (Color(0xFFC93A18), Color(0xFFE8603B)), // cars: coral
+  (Color(0xFF0F5E3A), Color(0xFF1F8A4F)), // mobile: emerald
+  (Color(0xFF0B1F1A), Color(0xFF1D4A3F)), // laptop: deep green
+  (Color(0xFF4A1D6B), Color(0xFF7B3FA6)), // appliances: plum
+  (Color(0xFF0B5563), Color(0xFF1590A0)), // gadgets: teal
+  (Color(0xFF8A4B08), Color(0xFFB86F10)), // accessories: bronze
+  (Color(0xFF7A1530), Color(0xFFB0283F)), // food: berry
+];
+
 class CategoriesView extends StatefulWidget {
   final VoidCallback onBack;
 
@@ -96,12 +109,12 @@ class _CategoriesViewState extends State<CategoriesView> {
 
     return SafeArea(
       child: ListView(
-        padding: EdgeInsets.fromLTRB(24, 16, 24, 24),
+        padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
         children: [
           Row(
             children: [
-              LogoMark(size: 38),
-              SizedBox(width: 10),
+              const LogoMark(size: 38),
+              const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -114,7 +127,7 @@ class _CategoriesViewState extends State<CategoriesView> {
                         color: pal.primary,
                       ),
                     ),
-                    SizedBox(height: 2),
+                    const SizedBox(height: 2),
                     Text(
                       'بازارهای پرتراکنش و کالاهای روزمره',
                       style: TextStyle(fontSize: 13, color: pal.muted),
@@ -137,7 +150,7 @@ class _CategoriesViewState extends State<CategoriesView> {
               ),
             ],
           ),
-          SizedBox(height: 18),
+          const SizedBox(height: 18),
           Row(
             children: [
               Expanded(
@@ -146,14 +159,14 @@ class _CategoriesViewState extends State<CategoriesView> {
                   onChanged: (v) => setState(() => query = v),
                 ),
               ),
-              SizedBox(width: 8),
-              _CartArt(),
+              const SizedBox(width: 8),
+              const _CartArt(),
             ],
           ),
-          SizedBox(height: 22),
+          const SizedBox(height: 22),
           if (items.isEmpty)
             Padding(
-              padding: EdgeInsets.symmetric(vertical: 40),
+              padding: const EdgeInsets.symmetric(vertical: 40),
               child: Center(
                 child: Text(
                   'موردی پیدا نشد',
@@ -162,89 +175,236 @@ class _CategoriesViewState extends State<CategoriesView> {
               ),
             )
           else
-            GridView(
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
-                mainAxisExtent: 92,
-              ),
-              shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
-              children: [
-                for (final c in items) _CategoryCard(category: c),
-                if (items.length.isOdd) _CityArt(),
-              ],
-            ),
+            ...[
+              for (final (i, c) in items.indexed)
+                Padding(
+                  key: ValueKey(c.name),
+                  padding: const EdgeInsets.only(bottom: 14),
+                  child: Reveal(
+                    delay: Duration(milliseconds: 40 * i),
+                    child: _DeckCard(
+                      category: c,
+                      colors: _decks[allCategories.indexOf(c) % _decks.length],
+                    ),
+                  ),
+                ),
+            ],
         ],
       ),
     );
   }
 }
 
-class _CategoryCard extends StatelessWidget {
+/// Full-width gradient banner: headline, a pill chip and a glassy icon tile
+/// with a large ghost icon behind it. Presses in slightly when touched.
+class _DeckCard extends StatefulWidget {
   final Category category;
+  final (Color, Color) colors;
 
-  const _CategoryCard({required this.category});
+  const _DeckCard({required this.category, required this.colors});
+
+  @override
+  State<_DeckCard> createState() => _DeckCardState();
+}
+
+class _DeckCardState extends State<_DeckCard> {
+  bool _down = false;
+
+  void _press(bool v) {
+    if (_down != v) setState(() => _down = v);
+  }
+
+  void _open() {
+    final c = widget.category;
+    if (c.page != null) {
+      openCategory(context, c);
+      return;
+    }
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+      const SnackBar(content: Text('این بخش به‌زودی اضافه می‌شود')),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final pal = context.colors;
-    return Container(
-      decoration: BoxDecoration(
-        color: pal.card,
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: pal.shadow,
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(24),
-          onTap: () => openCategory(context, category),
-          child: Padding(
-            padding: EdgeInsets.all(12),
-            child: Row(
+    final c = widget.category;
+    final (from, to) = widget.colors;
+    final ready = c.page != null;
+    final white = Colors.white;
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTapDown: (_) => _press(true),
+      onTapUp: (_) => _press(false),
+      onTapCancel: () => _press(false),
+      onTap: _open,
+      child: AnimatedScale(
+        scale: _down ? 0.97 : 1.0,
+        duration: const Duration(milliseconds: 120),
+        curve: Curves.easeOut,
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(26),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.14),
+                blurRadius: 3,
+                offset: const Offset(0, 1.5),
+              ),
+              BoxShadow(
+                color: to.withValues(alpha: 0.38),
+                blurRadius: 20,
+                spreadRadius: -6,
+                offset: const Offset(0, 10),
+              ),
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(26),
+            child: Stack(
               children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    color: pal.soft,
-                    borderRadius: BorderRadius.circular(16),
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topRight,
+                        end: Alignment.bottomLeft,
+                        colors: [from, to],
+                      ),
+                    ),
                   ),
-                  child: Icon(category.icon, size: 28, color: pal.primary),
                 ),
-                SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        category.name,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: pal.ink,
+                // soft light bloom in the corner
+                PositionedDirectional(
+                  start: -50,
+                  top: -80,
+                  child: Container(
+                    width: 220,
+                    height: 220,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(
+                        colors: [
+                          white.withValues(alpha: 0.22),
+                          white.withValues(alpha: 0),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                // large ghost icon, cropped by the card edge
+                PositionedDirectional(
+                  end: -22,
+                  bottom: -28,
+                  child: Transform.rotate(
+                    angle: -0.25,
+                    child: Icon(
+                      c.icon,
+                      size: 128,
+                      color: white.withValues(alpha: 0.10),
+                    ),
+                  ),
+                ),
+                // glass tile with the crisp icon
+                PositionedDirectional(
+                  end: 16,
+                  top: 0,
+                  bottom: 0,
+                  child: Center(
+                    child: Container(
+                      width: 72,
+                      height: 72,
+                      decoration: BoxDecoration(
+                        color: white.withValues(alpha: 0.16),
+                        borderRadius: BorderRadius.circular(22),
+                        border: Border.all(
+                          color: white.withValues(alpha: 0.30),
                         ),
                       ),
-                      SizedBox(height: 3),
-                      Text(
-                        category.hint,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: 11, color: pal.muted),
-                      ),
-                    ],
+                      child: Icon(c.icon, size: 38, color: white),
+                    ),
                   ),
                 ),
-                Icon(Icons.chevron_left_rounded, color: pal.muted, size: 20),
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 104, 16),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 84),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          c.name,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 19,
+                            height: 1.3,
+                            fontWeight: FontWeight.w700,
+                            color: white,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          c.hint,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            color: white.withValues(alpha: 0.85),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        _Chip(ready: ready, color: to),
+                      ],
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _Chip extends StatelessWidget {
+  final bool ready;
+  final Color color;
+
+  const _Chip({required this.ready, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = ready ? color : Colors.white;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      decoration: BoxDecoration(
+        color: ready ? Colors.white : Colors.white.withValues(alpha: 0.22),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            ready ? 'مشاهده قیمت‌ها' : 'به‌زودی',
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w700,
+              color: fg,
+            ),
+          ),
+          const SizedBox(width: 4),
+          Icon(
+            ready ? Icons.arrow_back_rounded : Icons.schedule_rounded,
+            size: 14,
+            color: fg,
+          ),
+        ],
       ),
     );
   }
@@ -279,23 +439,6 @@ class _CartArt extends StatelessWidget {
             child: Icon(Icons.sell_rounded, size: 28, color: pal.ink),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _CityArt extends StatelessWidget {
-  const _CityArt();
-
-  @override
-  Widget build(BuildContext context) {
-    final pal = context.colors;
-    return Align(
-      alignment: Alignment.bottomCenter,
-      child: Icon(
-        Icons.location_city_rounded,
-        size: 84,
-        color: pal.accent.withValues(alpha: 0.5),
       ),
     );
   }
