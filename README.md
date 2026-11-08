@@ -1,17 +1,117 @@
-# gheymat_yar
+# قیمت‌یار · Gheymat Yar
 
-A new Flutter project.
+A Persian (RTL) price-tracking app built with Flutter. It follows live prices for
+**currency & gold**, **cars**, **phones** and **laptops**, with search, filters
+and a themeable UI.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Live currency / gold rates (fed by the small Python server in `server/`)
+- Cars, phones and laptops with images and price lists
+- Search with filters across every category
+- Three colour themes, **A**, **B** and **C**, picked under *حساب کاربری ← ظاهر برنامه* (saved on the device)
+- Light animations: soft page transitions, animated tabs, staggered home tiles
 
-A few resources to get you started if this is your first Flutter project:
+## Themes
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+| Name | Look |
+|------|------|
+| **A** | Light, forest green (default) |
+| **B** | Light, indigo on misty white |
+| **C** | Light, pine green on cream |
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Themes live in `lib/core/theme.dart` (`palettes` list). To add one, create another
+`AppPalette` and append it to `palettes`.
+
+## Project layout
+
+```
+lib/
+  main.dart               app shell, bottom navigation, tab animation
+  core/                   theme, motion (transitions), shared widgets
+  features/               home, categories, currency, cars, mobile, laptop,
+                          search, account
+server/                   Python rates collector + API (serves /rates)
+assets/                   fonts and product images
+.github/workflows/        build-apk.yml (builds the APK on GitHub)
+```
+
+## Run it locally
+
+```bash
+flutter pub get
+flutter run -d web-server --web-port 8080     # or: flutter run (phone/emulator)
+```
+
+If pub.dev is blocked where you are, set the mirror variables **in the same
+terminal** with `source`, not `bash`:
+
+```bash
+export PUB_HOSTED_URL=https://pub.flutter-io.cn
+export FLUTTER_STORAGE_BASE_URL=https://storage.flutter-io.cn
+```
+
+### Live rates server (optional)
+
+`server/` has two ways to serve `GET /rates` (both listen on port 8000):
+
+```bash
+cd server
+pip install -r requirements.txt
+python rates_server.py                    # stdlib server, polls a TGJU service (TGJU_URL, default http://localhost:8787)
+# or, with data collected into rates.json by collector.py:
+uvicorn api:app --host 0.0.0.0 --port 8000
+```
+
+The app reads the address from `RATES_URL` (default `http://localhost:8000/rates`).
+A phone can't reach your computer's `localhost`, so for a real APK point it at a
+server the phone can open:
+
+```bash
+flutter run --dart-define=RATES_URL=https://your-server.example/rates
+```
+
+## Build an APK on GitHub (no local Android setup)
+
+1. Create a new repository on GitHub and push this project to it (the `main` branch).
+   ```bash
+   git init && git add . && git commit -m "first commit"
+   git branch -M main
+   git remote add origin https://github.com/<you>/gheymat_yar.git
+   git push -u origin main
+   ```
+2. Open the repo's **Actions** tab. The *Build APK* workflow starts on every push
+   to `main`. You can also press **Run workflow** to start it by hand.
+3. When it turns green (about 5–10 minutes), open the run and download
+   **gheymat-yar-apk** from the *Artifacts* section at the bottom.
+4. Unzip it. Install the file that matches your phone, usually
+   `app-arm64-v8a-release.apk` (nearly all phones from the last years). If unsure,
+   use `app-armeabi-v7a-release.apk` for old phones.
+5. Allow *Install unknown apps* on the phone when asked, then open the APK.
+
+**Set the rates server for the APK:** repo **Settings → Secrets and variables →
+Actions → Variables → New repository variable**, name `RATES_URL`, value your
+`https://…/rates` address. Without it the app falls back to `localhost` and the
+rates page will show no live data.
+
+**Make a Release with a download link:** tag a version and push it.
+
+```bash
+git tag v1.0.0 && git push origin v1.0.0
+```
+
+The workflow then attaches the APKs to a GitHub Release.
+
+### About signing
+
+The APK is currently signed with Flutter's *debug* key (see
+`android/app/build.gradle.kts`). It installs and runs fine for personal use and
+testing, but it can't be uploaded to Google Play or Cafe Bazaar-style stores as a
+real release. When you publish, create your own keystore and add a
+`signingConfig` for `release`.
+
+## Troubleshooting
+
+- **`authorization failed` from pub.dev**: use the mirror variables above with `source`.
+- **Rates page is empty on the phone**: `RATES_URL` isn't set, or the server isn't reachable from the phone.
+- **Build fails on GitHub**: open the failed step in the Actions log; the `flutter pub get` and `flutter build apk` steps print the exact error.
