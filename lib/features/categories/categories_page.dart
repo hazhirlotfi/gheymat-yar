@@ -15,7 +15,39 @@ class Category {
   final String hint;
   final WidgetBuilder? page;
 
-  const Category(this.icon, this.name, this.hint, {this.page});
+  /// File name (no extension) in assets/images/categories/, or null while the
+  /// category has no photo yet.
+  final String? photo;
+
+  const Category(this.icon, this.name, this.hint, {this.page, this.photo});
+}
+
+/// Photo layer for a category card: a blue-toned, transparent picture that
+/// fades out towards the text side. Without a file it shows [fallback].
+class CategoryPhoto extends StatelessWidget {
+  final String name;
+  final Alignment alignment;
+
+  /// Shown when the photo file doesn't exist yet.
+  final Widget fallback;
+
+  const CategoryPhoto({
+    super.key,
+    required this.name,
+    this.alignment = Alignment.centerLeft,
+    this.fallback = const SizedBox.shrink(),
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(
+      'assets/images/categories/$name.webp',
+      fit: BoxFit.cover,
+      alignment: alignment,
+      cacheWidth: 720,
+      errorBuilder: (context, error, stack) => fallback,
+    );
+  }
 }
 
 Widget _mobilePage(BuildContext context) => MobilePage();
@@ -31,6 +63,7 @@ const allCategories = [
     Icons.currency_exchange_rounded,
     'ارز، طلا و رمزارز',
     'دلار، یورو، طلا، سکه، بیت‌کوین، تتر',
+    photo: 'currency',
     page: _currencyPage,
   ),
   Category(
@@ -38,34 +71,39 @@ const allCategories = [
     'خودرو و موتورسیکلت',
     'ایران‌خودرو، سایپا، قیمت بازار و کارخانه',
     page: _carsPage,
+    photo: 'cars',
   ),
   Category(
     Icons.smartphone_rounded,
     'موبایل',
     'سامسونگ، اپل، شیائومی',
     page: _mobilePage,
+    photo: 'mobile',
   ),
   Category(
     Icons.laptop_rounded,
     'لپ‌تاپ و کامپیوتر',
     'ایسوس، لنوو، اپل، اچ‌پی',
     page: _laptopPage,
+    photo: 'laptop',
   ),
-  Category(Icons.kitchen_rounded, 'لوازم خانگی', 'یخچال، لباسشویی، تلویزیون'),
+  Category(
+    Icons.kitchen_rounded,
+    'لوازم خانگی',
+    'یخچال، لباسشویی، تلویزیون',
+    photo: 'appliances',
+  ),
   Category(
     Icons.devices_other_rounded,
     'گجت و سرگرمی',
     'کنسول، ساعت هوشمند، هدفون',
-  ),
-  Category(
-    Icons.cable_rounded,
-    'لوازم جانبی و قطعات موبایل',
-    'قاب، شارژر، باتری، ال‌سی‌دی',
+    photo: 'gadgets',
   ),
   Category(
     Icons.shopping_basket_rounded,
     'مواد غذایی',
     'برنج، روغن، گوشت، لبنیات',
+    photo: 'food',
   ),
 ];
 
@@ -75,19 +113,19 @@ void openCategory(BuildContext context, Category c) {
   Navigator.push(context, softRoute(page));
 }
 
-/// One gradient per category (same order as [allCategories]), all from
-/// the same blue family so the app stays calm.
+/// Two neighbouring blues, alternating down the list: a calm, even rhythm.
+/// (Same order as [allCategories].)
 /// Shared with the home page so both screens use the same colours.
 /// Text on top is always white, so every pair is kept dark enough to read.
 const categoryDecks = <(Color, Color)>[
-  (Color(0xFF0B1F4D), Color(0xFF1D4FBF)), // deep navy
-  (Color(0xFF1553D6), Color(0xFF2F7BFF)), // azure
-  (Color(0xFF111827), Color(0xFF1F2A44)), // ink
-  (Color(0xFF0A3A8F), Color(0xFF1F6BFF)), // brand
-  (Color(0xFF1E293B), Color(0xFF3B4A66)), // slate
-  (Color(0xFF0C2E6E), Color(0xFF2563EB)), // royal
-  (Color(0xFF172554), Color(0xFF2A4FA8)), // indigo-navy
-  (Color(0xFF0F172A), Color(0xFF1E3A8A)), // midnight
+  (Color(0xFF0A2472), Color(0xFF1D4ED8)), // royal
+  (Color(0xFF0A3A9E), Color(0xFF1F6BFF)), // azure
+  (Color(0xFF0A2472), Color(0xFF1D4ED8)),
+  (Color(0xFF0A3A9E), Color(0xFF1F6BFF)),
+  (Color(0xFF0A2472), Color(0xFF1D4ED8)),
+  (Color(0xFF0A3A9E), Color(0xFF1F6BFF)),
+  (Color(0xFF0A2472), Color(0xFF1D4ED8)),
+  (Color(0xFF0A3A9E), Color(0xFF1F6BFF)),
 ];
 
 class CategoriesView extends StatefulWidget {
@@ -198,7 +236,8 @@ class _CategoriesViewState extends State<CategoriesView> {
 }
 
 /// Full-width gradient banner: headline, a pill chip and a glassy icon tile
-/// with a large ghost icon behind it. Presses in slightly when touched.
+/// with the category photo bleeding in from the side. Presses in slightly
+/// when touched.
 class _DeckCard extends StatefulWidget {
   final Category category;
   final (Color, Color) colors;
@@ -296,19 +335,25 @@ class _DeckCardState extends State<_DeckCard> {
                     ),
                   ),
                 ),
-                // large ghost icon, cropped by the card edge
-                PositionedDirectional(
-                  end: -22,
-                  bottom: -28,
-                  child: Transform.rotate(
-                    angle: -0.25,
-                    child: Icon(
-                      c.icon,
-                      size: 128,
-                      color: white.withValues(alpha: 0.10),
+                if (c.photo != null)
+                  // blue-toned photo bleeding in from the end edge
+                  Positioned.fill(
+                    child: FractionallySizedBox(
+                      alignment: AlignmentDirectional.centerEnd,
+                      widthFactor: 0.6,
+                      child: CategoryPhoto(
+                        name: c.photo!,
+                        fallback: Align(
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: Padding(
+                            padding: const EdgeInsetsDirectional.only(end: 16),
+                            child: _GlassTile(icon: c.icon),
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
+                  )
+                else
                 // glass tile with the crisp icon
                 PositionedDirectional(
                   end: 16,
@@ -330,7 +375,12 @@ class _DeckCardState extends State<_DeckCard> {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(18, 16, 104, 16),
+                  padding: EdgeInsetsDirectional.fromSTEB(
+                    18,
+                    16,
+                    c.photo != null ? 140 : 104,
+                    16,
+                  ),
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(minHeight: 84),
                     child: Column(
@@ -442,6 +492,27 @@ class _CartArt extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Frosted square with the category icon, shown while a category has no photo.
+class _GlassTile extends StatelessWidget {
+  final IconData icon;
+
+  const _GlassTile({required this.icon});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 72,
+      height: 72,
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.30)),
+      ),
+      child: Icon(icon, size: 38, color: Colors.white),
     );
   }
 }

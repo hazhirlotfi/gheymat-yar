@@ -31,6 +31,28 @@ Green and red are used only for price up / down. The palettes live in
 خودکار) is stored on the device. Category cards use blue tints from `categoryDecks`
 in `lib/features/categories/categories_page.dart`.
 
+## Category photos
+
+Each category card can show a blue-toned, transparent photo that fades into the card.
+Set the `photo:` name on the category in `lib/features/categories/categories_page.dart`
+(`allCategories`) and put the file in `assets/images/categories/`. Turn any photo into
+the right style with the helper script (needs Pillow and numpy):
+
+```bash
+python3 tools/make_category_photo.py my_photo.jpg food
+# -> assets/images/categories/food.webp
+```
+
+Or process a whole folder at once (files named `currency`, `appliances`, `gadgets`,
+`food`, ... with any image extension):
+
+```bash
+python3 tools/make_category_photo.py --all my_photos/
+```
+
+Products on a white background are cut out automatically; ordinary photos are blended in.
+Categories without a photo show the plain icon tile.
+
 ## Project layout
 
 ```
