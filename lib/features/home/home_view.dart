@@ -253,22 +253,13 @@ class _Header extends StatelessWidget {
             Container(
               width: 48,
               height: 48,
-              alignment: Alignment.center,
+              padding: const EdgeInsets.all(2),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: pal.card,
                 boxShadow: pal.shadow,
               ),
-              child: registered
-                  ? Text(
-                      String.fromCharCode(name.runes.first),
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w700,
-                        color: pal.primary,
-                      ),
-                    )
-                  : Icon(Icons.person_rounded, color: pal.primary, size: 26),
+              child: const UserAvatar(size: 44),
             ),
           ],
         );

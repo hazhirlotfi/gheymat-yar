@@ -5,6 +5,7 @@ import '../../core/config.dart';
 import '../../core/motion.dart';
 import '../../core/product.dart';
 import '../../core/theme.dart';
+import '../../core/widgets.dart';
 import '../categories/categories_page.dart';
 import 'about_page.dart';
 import 'account_pages.dart';
@@ -345,67 +346,36 @@ class _Cover extends StatelessWidget {
   }
 }
 
-/// Default avatar: gradient disc with a ring that matches the page
-/// background, so it looks cut out of the cover. Shows the first letter of
-/// the name once a profile exists, a person silhouette before that.
+/// Default avatar (the orb image) inside a ring that matches the page
+/// background, so it looks cut out of the cover.
 class _Avatar extends StatelessWidget {
   const _Avatar();
 
   @override
   Widget build(BuildContext context) {
     final pal = context.colors;
-    return ValueListenableBuilder<Profile>(
-      valueListenable: profile,
-      builder: (context, p, _) {
-        final name = p.name.trim();
-        return Container(
-          width: 112,
-          height: 112,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: pal.bg,
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.10),
-                blurRadius: 3,
-                offset: const Offset(0, 1.5),
-              ),
-              BoxShadow(
-                color: pal.brand.withValues(alpha: 0.28),
-                blurRadius: 18,
-                spreadRadius: -4,
-                offset: const Offset(0, 10),
-              ),
-            ],
+    return Container(
+      width: 112,
+      height: 112,
+      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: pal.bg,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.10),
+            blurRadius: 3,
+            offset: const Offset(0, 1.5),
           ),
-          padding: const EdgeInsets.all(5),
-          child: Container(
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(
-                begin: Alignment.topRight,
-                end: Alignment.bottomLeft,
-                colors: [pal.accent, pal.primary],
-              ),
-            ),
-            child: name.isEmpty
-                ? const Icon(
-                    Icons.person_rounded,
-                    size: 62,
-                    color: Colors.white,
-                  )
-                : Text(
-                    String.fromCharCode(name.runes.first),
-                    style: const TextStyle(
-                      fontSize: 44,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
-                  ),
+          BoxShadow(
+            color: const Color(0xFF1E90FF).withValues(alpha: 0.30),
+            blurRadius: 18,
+            spreadRadius: -4,
+            offset: const Offset(0, 10),
           ),
-        );
-      },
+        ],
+      ),
+      child: const UserAvatar(size: 102),
     );
   }
 }

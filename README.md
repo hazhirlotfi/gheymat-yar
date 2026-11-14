@@ -10,6 +10,8 @@ and a themeable UI.
 - Cars, phones and laptops with images and price lists
 - Search with filters across every category
 - Four colour themes, **A**, **B**, **C** and **D**, picked under *پروفایل ← ظاهر برنامه* (saved on the device)
+- Cars: card grid with brand filter and a full details page (features, specs, price panel). Specs are sample data in `lib/features/cars/car_specs.dart`
+- Default orb avatar (`assets/images/avatar.jpg`)
 - Cards with layered shadows for a little depth
 - Light animations: soft page transitions, animated tabs, staggered home tiles
 

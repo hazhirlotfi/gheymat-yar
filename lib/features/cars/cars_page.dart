@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../core/motion.dart';
 import '../../core/product.dart';
 import '../../core/search_text.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
+import 'car_details_page.dart';
+import 'car_photo.dart';
 import 'cars.dart';
 
 class CarsPage extends StatefulWidget {
@@ -14,7 +17,11 @@ class CarsPage extends StatefulWidget {
 }
 
 class _CarsPageState extends State<CarsPage> {
-  static const brands = ['همه', ikco, saipa];
+  static const brands = [
+    ('همه', Icons.apps_rounded, ''),
+    (ikco, Icons.directions_car_filled_rounded, ikco),
+    (saipa, Icons.drive_eta_rounded, saipa),
+  ];
 
   int brand = 0;
   String query = '';
@@ -22,10 +29,11 @@ class _CarsPageState extends State<CarsPage> {
   @override
   Widget build(BuildContext context) {
     final pal = context.colors;
+    final selected = brands[brand].$3;
     final items = cars
         .where(
           (c) =>
-              (brand == 0 || c.brand == brands[brand]) &&
+              (selected.isEmpty || c.brand == selected) &&
               matchesQuery('${c.name} ${c.brand}', query),
         )
         .toList();
@@ -45,36 +53,61 @@ class _CarsPageState extends State<CarsPage> {
         elevation: 0,
       ),
       body: ListView(
-        padding: EdgeInsets.fromLTRB(24, 8, 24, 24),
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
         children: [
           Text(
-            'خودروهای ایرانی، قیمت بازار و کارخانه',
+            'خودروهای ایرانی',
             style: TextStyle(
-              fontSize: 22,
+              fontSize: 24,
               fontWeight: FontWeight.w700,
               color: pal.primary,
             ),
           ),
-          SizedBox(height: 4),
+          const SizedBox(height: 4),
           Text(
-            'نرخ نمونه، ۸ آبان ۱۴۰۵',
+            'قیمت بازار و کارخانه، نرخ نمونه ۸ آبان ۱۴۰۵',
             style: TextStyle(fontSize: 12, color: pal.muted),
           ),
-          SizedBox(height: 18),
+          const SizedBox(height: 18),
           SearchPill(
             hint: 'جستجوی خودرو (برند، مدل)...',
             onChanged: (v) => setState(() => query = v),
           ),
-          SizedBox(height: 14),
-          SegmentedTabs(
-            labels: brands,
-            index: brand,
-            onChanged: (i) => setState(() => brand = i),
+          const SizedBox(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              for (var i = 0; i < brands.length; i++)
+                _BrandBubble(
+                  label: brands[i].$1,
+                  icon: brands[i].$2,
+                  selected: brand == i,
+                  onTap: () => setState(() => brand = i),
+                ),
+            ],
           ),
-          SizedBox(height: 18),
+          const SizedBox(height: 22),
+          Row(
+            children: [
+              Text(
+                'همه خودروها',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: pal.ink,
+                ),
+              ),
+              const Spacer(),
+              Text(
+                '${faDigits('${items.length}')} خودرو',
+                style: TextStyle(fontSize: 12, color: pal.muted),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
           if (items.isEmpty)
             Padding(
-              padding: EdgeInsets.symmetric(vertical: 40),
+              padding: const EdgeInsets.symmetric(vertical: 40),
               child: Center(
                 child: Text(
                   'موردی پیدا نشد',
@@ -83,22 +116,86 @@ class _CarsPageState extends State<CarsPage> {
               ),
             )
           else
-            for (var i = 0; i < items.length; i += 2)
-              Padding(
-                padding: EdgeInsets.only(bottom: 12),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: _CarCard(car: items[i])),
-                    SizedBox(width: 12),
-                    Expanded(
-                      child: i + 1 < items.length
-                          ? _CarCard(car: items[i + 1])
-                          : SizedBox(),
-                    ),
-                  ],
-                ),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              padding: const EdgeInsets.only(bottom: 8),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                mainAxisExtent: 258,
               ),
+              itemCount: items.length,
+              itemBuilder: (context, i) => Reveal(
+                key: ValueKey(items[i].name),
+                delay: Duration(milliseconds: 40 * (i < 6 ? i : 6)),
+                child: _CarCard(car: items[i]),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Round brand filter, in the style of a story bubble.
+class _BrandBubble extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _BrandBubble({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final pal = context.colors;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AnimatedContainer(
+            duration: kFast,
+            curve: Curves.easeOut,
+            width: 62,
+            height: 62,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: selected ? pal.brand : pal.card,
+              boxShadow: selected
+                  ? [
+                      BoxShadow(
+                        color: pal.brand.withValues(alpha: 0.35),
+                        blurRadius: 14,
+                        spreadRadius: -3,
+                        offset: const Offset(0, 8),
+                      ),
+                    ]
+                  : pal.shadow,
+            ),
+            child: Icon(
+              icon,
+              size: 28,
+              color: selected ? pal.onBrand : pal.primary,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+              color: selected ? pal.ink : pal.muted,
+            ),
+          ),
         ],
       ),
     );
@@ -114,207 +211,118 @@ class _CarCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final pal = context.colors;
     return Container(
-      padding: EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: pal.card,
         borderRadius: BorderRadius.circular(24),
         boxShadow: pal.shadow,
       ),
-      child: Column(
-        children: [
-          SizedBox(
-            height: 90,
-            width: double.infinity,
-            child: Image.asset(
-              'assets/images/cars/${car.image}',
-              fit: BoxFit.contain,
-              cacheWidth: 480,
-              errorBuilder: (context, error, stack) => Container(
-                decoration: BoxDecoration(
-                  color: pal.soft,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Icon(
-                  Icons.directions_car_rounded,
-                  size: 44,
-                  color: pal.accent,
-                ),
-              ),
-            ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(24),
+          onTap: () => Navigator.push(
+            context,
+            softRoute((_) => CarDetailsPage(car: car)),
           ),
-          SizedBox(height: 8),
-          SizedBox(
-            height: 44,
-            child: Center(
-              child: Text(
-                car.name,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                  color: pal.ink,
-                ),
-              ),
-            ),
-          ),
-          Text(car.brand, style: TextStyle(fontSize: 11, color: pal.muted)),
-          SizedBox(height: 8),
-          Text('قیمت بازار', style: TextStyle(fontSize: 10.5, color: pal.muted)),
-          Text(
-            '${formatShort(car.market)} تومان',
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-              color: pal.ink,
-            ),
-          ),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              'کارخانه: ${formatShort(car.factory)} تومان',
-              style: TextStyle(fontSize: 11, color: pal.muted),
-            ),
-          ),
-          SizedBox(height: 6),
-          SizedBox(
-            height: 22,
-            child: car.change == null
-                ? null
-                : Center(child: ChangeChip(car.change)),
-          ),
-          SizedBox(height: 10),
-          Material(
-            color: pal.soft,
-            borderRadius: BorderRadius.circular(16),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(16),
-              onTap: () => _showDetails(context, car),
-              child: SizedBox(
-                height: 40,
-                width: double.infinity,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      'مشاهده جزئیات',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: pal.primary,
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  height: 116,
+                  width: double.infinity,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Hero(
+                        tag: 'car-${car.name}',
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(18),
+                          child: CarPhoto(car: car),
+                        ),
                       ),
-                    ),
-                    Icon(Icons.chevron_left_rounded, size: 18, color: pal.primary),
-                  ],
+                      PositionedDirectional(
+                        start: 8,
+                        top: 8,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.black.withValues(alpha: 0.45),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            car.brand,
+                            style: const TextStyle(
+                              fontSize: 10,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
+                const SizedBox(height: 10),
+                Text(
+                  car.name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    height: 1.3,
+                    fontWeight: FontWeight.w700,
+                    color: pal.ink,
+                  ),
+                ),
+                const Spacer(),
+                Text(
+                  'قیمت بازار',
+                  style: TextStyle(fontSize: 10.5, color: pal.muted),
+                ),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Row(
+                    children: [
+                      Text(
+                        formatShort(car.market),
+                        style: TextStyle(
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w700,
+                          color: pal.primary,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        'تومان',
+                        style: TextStyle(fontSize: 10, color: pal.muted),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 4),
+                SizedBox(
+                  height: 22,
+                  child: Row(
+                    children: [
+                      if (car.change != null) ChangeChip(car.change),
+                      const Spacer(),
+                      Icon(
+                        Icons.chevron_left_rounded,
+                        size: 20,
+                        color: pal.muted,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-void _showDetails(BuildContext context, Car car) {
-  final pal = context.colors;
-  showModalBottomSheet(
-    context: context,
-    backgroundColor: pal.card,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-    ),
-    builder: (_) => _CarSheet(car: car),
-  );
-}
-
-class _CarSheet extends StatelessWidget {
-  final Car car;
-
-  const _CarSheet({required this.car});
-
-  @override
-  Widget build(BuildContext context) {
-    final pal = context.colors;
-    final gap = car.market - car.factory;
-    final percent = (gap / car.factory * 100).round();
-
-    return SafeArea(
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(24, 14, 24, 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: pal.border,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
-            SizedBox(height: 18),
-            Text(
-              car.name,
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w700,
-                color: pal.ink,
-              ),
-            ),
-            SizedBox(height: 2),
-            Text(car.brand, style: TextStyle(fontSize: 12, color: pal.muted)),
-            SizedBox(height: 18),
-            _SheetRow('قیمت بازار', '${formatPrice(car.market)} تومان'),
-            _SheetRow('قیمت کارخانه', '${formatPrice(car.factory)} تومان'),
-            _SheetRow(
-              'اختلاف',
-              '${formatPrice(gap)} تومان (${faDigits('$percent')}٪ بیشتر از کارخانه)',
-            ),
-            SizedBox(height: 10),
-            Text(
-              'قیمت‌ها نمونه و مربوط به ۸ آبان ۱۴۰۵ است.',
-              style: TextStyle(fontSize: 11, color: pal.muted),
-            ),
-          ],
         ),
-      ),
-    );
-  }
-}
-
-class _SheetRow extends StatelessWidget {
-  final String label;
-  final String value;
-
-  const _SheetRow(this.label, this.value);
-
-  @override
-  Widget build(BuildContext context) {
-    final pal = context.colors;
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: TextStyle(fontSize: 13, color: pal.muted)),
-          SizedBox(width: 16),
-          Expanded(
-            child: Text(
-              value,
-              textAlign: TextAlign.end,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: pal.ink,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

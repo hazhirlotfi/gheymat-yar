@@ -292,3 +292,31 @@ class SegmentedTabs extends StatelessWidget {
     );
   }
 }
+
+/// The default user avatar (the glowing orb), cropped to a circle.
+/// Falls back to a plain person icon if the image can't be loaded.
+class UserAvatar extends StatelessWidget {
+  final double size;
+
+  const UserAvatar({super.key, required this.size});
+
+  @override
+  Widget build(BuildContext context) {
+    final pal = context.colors;
+    return ClipOval(
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: Image.asset(
+          'assets/images/avatar.jpg',
+          fit: BoxFit.cover,
+          cacheWidth: (size * 3).round(),
+          errorBuilder: (context, error, stack) => ColoredBox(
+            color: pal.primary,
+            child: Icon(Icons.person_rounded, size: size * 0.55, color: Colors.white),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -21,6 +21,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/images/avatar.jpg
     - assets/images/phones/
     - assets/images/laptops/
     - assets/images/computers/
