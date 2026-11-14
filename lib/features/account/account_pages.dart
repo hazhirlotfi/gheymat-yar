@@ -184,7 +184,7 @@ class _FieldRow extends StatelessWidget {
               color: pal.soft,
               borderRadius: BorderRadius.circular(14),
             ),
-            child: Icon(icon, size: 22, color: pal.primary),
+            child: Icon(icon, size: 22, color: pal.brand),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -377,6 +377,17 @@ class _RegisterPageState extends State<RegisterPage> {
 class ThemePage extends StatelessWidget {
   const ThemePage({super.key});
 
+  static const _options = [
+    (ThemeMode.light, Icons.light_mode_rounded, 'روشن', 'پس‌زمینه سفید'),
+    (ThemeMode.dark, Icons.dark_mode_rounded, 'تاریک', 'پس‌زمینه مشکی'),
+    (
+      ThemeMode.system,
+      Icons.brightness_auto_rounded,
+      'خودکار',
+      'هماهنگ با حالت گوشی',
+    ),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final pal = context.colors;
@@ -386,37 +397,33 @@ class ThemePage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
-          Row(
-            children: [
-              Icon(Icons.palette_rounded, color: pal.primary, size: 24),
-              const SizedBox(width: 6),
-              Text(
-                'پوسته برنامه',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: pal.ink,
-                ),
-              ),
-            ],
+          Text(
+            'حالت نمایش',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+              color: pal.ink,
+            ),
           ),
           const SizedBox(height: 4),
           Text(
-            'رنگ‌بندی دلخواهت را انتخاب کن؛ انتخاب تو ذخیره می‌شود.',
+            'انتخاب تو روی همین دستگاه ذخیره می‌شود.',
             style: TextStyle(fontSize: 12, color: pal.muted),
           ),
           const SizedBox(height: 14),
-          ValueListenableBuilder<int>(
-            valueListenable: themeIndex,
-            builder: (context, selected, _) => Column(
+          ValueListenableBuilder<ThemeMode>(
+            valueListenable: themeMode,
+            builder: (context, current, _) => Column(
               children: [
-                for (var i = 0; i < palettes.length; i++)
+                for (final o in _options)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),
-                    child: _ThemeCard(
-                      palette: palettes[i],
-                      selected: i == selected,
-                      onTap: () => setTheme(i),
+                    child: _ModeCard(
+                      icon: o.$2,
+                      title: o.$3,
+                      subtitle: o.$4,
+                      selected: o.$1 == current,
+                      onTap: () => setThemeMode(o.$1),
                     ),
                   ),
               ],
@@ -428,13 +435,17 @@ class ThemePage extends StatelessWidget {
   }
 }
 
-class _ThemeCard extends StatelessWidget {
-  final AppPalette palette;
+class _ModeCard extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String subtitle;
   final bool selected;
   final VoidCallback onTap;
 
-  const _ThemeCard({
-    required this.palette,
+  const _ModeCard({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
     required this.selected,
     required this.onTap,
   });
@@ -448,7 +459,7 @@ class _ThemeCard extends StatelessWidget {
         color: pal.card,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(
-          color: selected ? pal.primary : pal.border,
+          color: selected ? pal.brand : pal.border,
           width: selected ? 1.5 : 1,
         ),
         boxShadow: pal.shadow,
@@ -462,14 +473,22 @@ class _ThemeCard extends StatelessWidget {
             padding: const EdgeInsets.all(14),
             child: Row(
               children: [
-                _Preview(palette: palette),
+                Container(
+                  width: 46,
+                  height: 46,
+                  decoration: BoxDecoration(
+                    color: pal.soft,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Icon(icon, size: 24, color: pal.brand),
+                ),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        palette.name,
+                        title,
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
@@ -478,7 +497,7 @@ class _ThemeCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        palette.description,
+                        subtitle,
                         style: TextStyle(fontSize: 12, color: pal.muted),
                       ),
                     ],
@@ -488,69 +507,12 @@ class _ThemeCard extends StatelessWidget {
                   selected
                       ? Icons.check_circle_rounded
                       : Icons.radio_button_unchecked_rounded,
-                  color: selected ? pal.primary : pal.muted,
+                  color: selected ? pal.brand : pal.muted,
                 ),
               ],
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _Preview extends StatelessWidget {
-  final AppPalette palette;
-
-  const _Preview({required this.palette});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 64,
-      height: 64,
-      padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: palette.bg,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: palette.border),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 18,
-                height: 18,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: palette.brand,
-                ),
-              ),
-              const SizedBox(width: 4),
-              Container(
-                width: 18,
-                height: 18,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: palette.accent,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Container(
-            width: 40,
-            height: 10,
-            decoration: BoxDecoration(
-              color: palette.card,
-              borderRadius: BorderRadius.circular(5),
-              border: Border.all(color: palette.border),
-            ),
-          ),
-        ],
       ),
     );
   }

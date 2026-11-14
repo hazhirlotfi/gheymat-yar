@@ -9,23 +9,27 @@ and a themeable UI.
 - Live currency / gold rates (fed by the small Python server in `server/`)
 - Cars, phones and laptops with images and price lists
 - Search with filters across every category
-- Four colour themes, **A**, **B**, **C** and **D**, picked under *پروفایل ← ظاهر برنامه* (saved on the device)
+- Light and dark mode (or follow the phone), picked under *پروفایل ← ظاهر برنامه* and saved on the device
 - Cars: card grid with brand filter and a full details page (features, specs, price panel). Specs are sample data in `lib/features/cars/car_specs.dart`
 - Default orb avatar (`assets/images/avatar.jpg`)
 - Cards with layered shadows for a little depth
 - Light animations: soft page transitions, animated tabs, staggered home tiles
 
-## Themes
+## Theme
 
-| Name | Look |
-|------|------|
-| **A** | Light, forest green |
-| **B** | Light, indigo on misty white |
-| **C** | Light, pine green on cream |
-| **D** | Light, official navy and cool grey (default) |
+Simple on purpose: a neutral base plus **one** blue accent, the same in both modes.
 
-Themes live in `lib/core/theme.dart` (`palettes` list). To add one, create another
-`AppPalette` and append it to `palettes`.
+| | Light | Dark |
+|---|---|---|
+| Background | `#FFFFFF` | `#000000` |
+| Cards | `#F4F5F7` | `#141416` |
+| Text | `#0A0A0B` | `#F5F5F7` |
+| Accent | `#1F6BFF` | `#1F6BFF` |
+
+Green and red are used only for price up / down. The palettes live in
+`lib/core/theme.dart` (`lightPalette`, `darkPalette`). The mode (روشن / تاریک /
+خودکار) is stored on the device. Category cards use blue tints from `categoryDecks`
+in `lib/features/categories/categories_page.dart`.
 
 ## Project layout
 

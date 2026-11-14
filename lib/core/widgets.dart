@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'product.dart';
 import 'theme.dart';
 
+/// Plain page background (white in light mode, black in dark mode).
 class Backdrop extends StatelessWidget {
   final Widget child;
 
@@ -10,42 +11,7 @@ class Backdrop extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        const Positioned(
-          top: -150,
-          left: -130,
-          child: RepaintBoundary(child: _Blob(340, 0.9)),
-        ),
-        const Positioned(
-          bottom: 80,
-          left: -170,
-          child: RepaintBoundary(child: _Blob(320, 0.55)),
-        ),
-        child,
-      ],
-    );
-  }
-}
-
-class _Blob extends StatelessWidget {
-  final double size;
-  final double alpha;
-
-  const _Blob(this.size, this.alpha);
-
-  @override
-  Widget build(BuildContext context) {
-    final pal = context.colors;
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: pal.soft.withValues(alpha: alpha),
-      ),
-    );
+    return ColoredBox(color: context.colors.bg, child: child);
   }
 }
 
@@ -71,7 +37,7 @@ class LogoMark extends StatelessWidget {
               color: pal.accent.withValues(alpha: 0.35),
             ),
           ),
-          Icon(Icons.sell_rounded, size: size, color: pal.primary),
+          Icon(Icons.sell_rounded, size: size, color: pal.brand),
         ],
       ),
     );
@@ -280,7 +246,7 @@ class SegmentedTabs extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: i == index ? FontWeight.w700 : FontWeight.w500,
-                        color: i == index ? pal.primary : pal.muted,
+                        color: i == index ? pal.brand : pal.muted,
                       ),
                     ),
                   ),

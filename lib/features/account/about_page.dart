@@ -117,7 +117,7 @@ class _BrandHeader extends StatelessWidget {
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
-              color: pal.primary,
+              color: pal.brand,
             ),
           ),
         ),
@@ -144,7 +144,7 @@ class _SectionTitle extends StatelessWidget {
             color: pal.soft,
             borderRadius: BorderRadius.circular(11),
           ),
-          child: Icon(icon, size: 18, color: pal.primary),
+          child: Icon(icon, size: 18, color: pal.brand),
         ),
         const SizedBox(width: 10),
         Text(
@@ -257,7 +257,7 @@ class _ContactSection extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 10),
-                      Icon(Icons.copy_rounded, size: 20, color: pal.primary),
+                      Icon(Icons.copy_rounded, size: 20, color: pal.brand),
                     ],
                   ),
                 ),

@@ -198,7 +198,7 @@ class _SectionTitle extends StatelessWidget {
             child: Text(
               '$action ‹',
               style: TextStyle(
-                color: pal.primary,
+                color: pal.brand,
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
               ),
@@ -747,7 +747,7 @@ class _QuickTile extends StatelessWidget {
                     color: pal.soft,
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(icon, size: 24, color: pal.primary),
+                  child: Icon(icon, size: 24, color: pal.brand),
                 ),
                 const SizedBox(height: 8),
                 Text(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'core/motion.dart';
 import 'core/theme.dart';
@@ -20,16 +21,37 @@ class GheymatYarApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<int>(
-      valueListenable: themeIndex,
-      builder: (context, i, _) {
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: themeMode,
+      builder: (context, mode, _) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'قیمت‌یار',
-          theme: themes[i],
+          theme: lightTheme,
+          darkTheme: darkTheme,
+          themeMode: mode,
           themeAnimationDuration: const Duration(milliseconds: 260),
-          builder: (context, child) =>
-              Directionality(textDirection: TextDirection.rtl, child: child!),
+          builder: (context, child) {
+            final pal = context.colors;
+            final dark = pal.brightness == Brightness.dark;
+            return AnnotatedRegion<SystemUiOverlayStyle>(
+              value: SystemUiOverlayStyle(
+                statusBarColor: Colors.transparent,
+                statusBarIconBrightness: dark
+                    ? Brightness.light
+                    : Brightness.dark,
+                statusBarBrightness: dark ? Brightness.dark : Brightness.light,
+                systemNavigationBarColor: pal.bg,
+                systemNavigationBarIconBrightness: dark
+                    ? Brightness.light
+                    : Brightness.dark,
+              ),
+              child: Directionality(
+                textDirection: TextDirection.rtl,
+                child: child!,
+              ),
+            );
+          },
           home: const HomePage(),
         );
       },
@@ -152,7 +174,7 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pal = context.colors;
-    final color = selected ? pal.primary : pal.ink;
+    final color = selected ? pal.brand : pal.muted;
 
     return AnimatedContainer(
       duration: kFast,

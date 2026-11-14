@@ -123,7 +123,7 @@ class _CarDetailsPageState extends State<CarDetailsPage> {
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
-                                color: pal.primary,
+                                color: pal.brand,
                               ),
                             ),
                           ),
@@ -161,7 +161,7 @@ class _CarDetailsPageState extends State<CarDetailsPage> {
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
-                              color: pal.primary,
+                              color: pal.brand,
                             ),
                           ),
                         ),
@@ -337,7 +337,7 @@ class _FeatureTile extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               boxShadow: pal.shadow.take(2).toList(),
             ),
-            child: Icon(icon, size: 18, color: pal.primary),
+            child: Icon(icon, size: 18, color: pal.brand),
           ),
           const SizedBox(height: 12),
           Text(label, style: TextStyle(fontSize: 10.5, color: pal.muted)),

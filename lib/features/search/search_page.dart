@@ -458,7 +458,7 @@ class _ResultTile extends StatelessWidget {
         color: pal.soft,
         borderRadius: BorderRadius.circular(16),
       ),
-      child: Icon(item.icon, size: 30, color: pal.primary),
+      child: Icon(item.icon, size: 30, color: pal.brand),
     );
 
     return Container(
@@ -553,7 +553,7 @@ class _ResultTile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 10.5,
                       fontWeight: FontWeight.w600,
-                      color: pal.primary,
+                      color: pal.brand,
                     ),
                   ),
                 ),

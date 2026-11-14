@@ -95,114 +95,90 @@ extension PaletteContext on BuildContext {
   AppPalette get colors => Theme.of(this).extension<AppPalette>()!;
 }
 
-const ghostIndigo = AppPalette(
-  name: 'B',
-  description: 'روشن، نیلی روی سفید مه‌آلود',
+/// Light: white background. One blue accent, everything else neutral.
+const lightPalette = AppPalette(
+  name: 'روشن',
+  description: 'پس‌زمینه سفید با تأکید آبی',
   brightness: Brightness.light,
-  bg: Color(0xFFF7F7FF),
-  card: Color(0xFFFFFFFF),
-  border: Color(0xFFE3E3F2),
-  brand: Color(0xFF27187E),
+  bg: Color(0xFFFFFFFF),
+  card: Color(0xFFF4F5F7),
+  border: Color(0xFFE5E7EB),
+  brand: Color(0xFF1F6BFF),
   onBrand: Color(0xFFFFFFFF),
-  primary: Color(0xFF27187E),
-  soft: Color(0xFFE9E7FA),
-  accent: Color(0xFF7A6FC4),
-  ink: Color(0xFF17133A),
-  muted: Color(0xFF6B6A8A),
-  profit: Color(0xFF207443),
-  loss: Color(0xFFB7473D),
-  shadowColor: Color(0x1427187E),
+  primary: Color(0xFF0A0A0B),
+  soft: Color(0xFFE8F0FF),
+  accent: Color(0xFF0B3BB8),
+  ink: Color(0xFF0A0A0B),
+  muted: Color(0xFF6B7280),
+  profit: Color(0xFF16A34A),
+  loss: Color(0xFFEF4444),
+  shadowColor: Color(0x140A0A0B),
 );
 
-const pineMilk = AppPalette(
-  name: 'C',
-  description: 'روشن، سبز کاجی روی شیری',
-  brightness: Brightness.light,
-  bg: Color(0xFFFDFFF5),
-  card: Color(0xFFFFFFFF),
-  border: Color(0xFFE7EBD8),
-  brand: Color(0xFF00311F),
-  onBrand: Color(0xFFFDFFF5),
-  primary: Color(0xFF00311F),
-  soft: Color(0xFFEEF3DF),
-  accent: Color(0xFF4E8068),
-  ink: Color(0xFF0B2A1D),
-  muted: Color(0xFF66786B),
-  profit: Color(0xFF1B8A4F),
-  loss: Color(0xFFB7473D),
-  shadowColor: Color(0x1400311F),
-);
-
-const forestGreen = AppPalette(
-  name: 'A',
-  description: 'روشن، سبز جنگلی',
-  brightness: Brightness.light,
-  bg: Color(0xFFFAFBFC),
-  card: Color(0xFFFFFFFF),
-  border: Color(0xFFE9ECEA),
-  brand: Color(0xFF174B35),
+/// Dark: true black background. Same blue accent as light mode.
+const darkPalette = AppPalette(
+  name: 'تاریک',
+  description: 'پس‌زمینه مشکی با تأکید آبی',
+  brightness: Brightness.dark,
+  bg: Color(0xFF000000),
+  card: Color(0xFF141416),
+  border: Color(0xFF26262A),
+  brand: Color(0xFF1F6BFF),
   onBrand: Color(0xFFFFFFFF),
-  primary: Color(0xFF174B35),
-  soft: Color(0xFFEAF3ED),
-  accent: Color(0xFF75A987),
-  ink: Color(0xFF202923),
-  muted: Color(0xFF737B75),
-  profit: Color(0xFF207443),
-  loss: Color(0xFFB7473D),
-  shadowColor: Color(0x14174B35),
+  primary: Color(0xFFF5F5F7),
+  soft: Color(0xFF0F1D3A),
+  accent: Color(0xFF0B3BB8),
+  ink: Color(0xFFF5F5F7),
+  muted: Color(0xFF9CA3AF),
+  profit: Color(0xFF16A34A),
+  loss: Color(0xFFEF4444),
+  shadowColor: Color(0x00000000),
 );
 
-const officialNavy = AppPalette(
-  name: 'D',
-  description: 'روشن، سرمه‌ای رسمی با خاکستری سرد (پیش‌فرض)',
-  brightness: Brightness.light,
-  bg: Color(0xFFF3F5F9),
-  card: Color(0xFFFFFFFF),
-  border: Color(0xFFDCE2EC),
-  brand: Color(0xFF0F2A4A),
-  onBrand: Color(0xFFFFFFFF),
-  primary: Color(0xFF14365F),
-  soft: Color(0xFFE2E9F4),
-  accent: Color(0xFF3F6CA8),
-  ink: Color(0xFF0B1A30),
-  muted: Color(0xFF5E6B7F),
-  profit: Color(0xFF1E7B4D),
-  loss: Color(0xFFB3392F),
-  shadowColor: Color(0x1F14365F),
-);
+/// Which mode the app uses: follow the phone, or always light / dark.
+final themeMode = ValueNotifier<ThemeMode>(ThemeMode.system);
 
-const palettes = [forestGreen, ghostIndigo, pineMilk, officialNavy];
-const defaultThemeIndex = 3;
-
-final themeIndex = ValueNotifier<int>(defaultThemeIndex);
+String themeModeLabel(ThemeMode m) => switch (m) {
+  ThemeMode.light => 'روشن',
+  ThemeMode.dark => 'تاریک',
+  ThemeMode.system => 'خودکار',
+};
 
 Future<void> loadTheme() async {
   try {
     final prefs = await SharedPreferences.getInstance();
-    final i = prefs.getInt('theme_v3');
-    if (i != null && i >= 0 && i < palettes.length) themeIndex.value = i;
+    final v = prefs.getString('theme_mode');
+    for (final m in ThemeMode.values) {
+      if (m.name == v) themeMode.value = m;
+    }
   } catch (_) {}
 }
 
-Future<void> setTheme(int i) async {
-  themeIndex.value = i;
+Future<void> setThemeMode(ThemeMode m) async {
+  themeMode.value = m;
   try {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt('theme_v3', i);
+    await prefs.setString('theme_mode', m.name);
   } catch (_) {}
 }
 
-/// One [ThemeData] per palette, built once (ColorScheme.fromSeed is not free).
-final List<ThemeData> themes = [
-  for (final p in palettes)
-    ThemeData(
-      fontFamily: 'Vazirmatn',
-      brightness: p.brightness,
-      scaffoldBackgroundColor: p.bg,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: p.brand,
-        brightness: p.brightness,
-      ),
-      extensions: [p],
-    ),
-];
+ThemeData _build(AppPalette p) => ThemeData(
+  fontFamily: 'Vazirmatn',
+  brightness: p.brightness,
+  scaffoldBackgroundColor: p.bg,
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: p.brand,
+    brightness: p.brightness,
+  ).copyWith(
+    primary: p.brand,
+    onPrimary: p.onBrand,
+    surface: p.bg,
+    onSurface: p.ink,
+    surfaceContainerHigh: p.card,
+  ),
+  extensions: [p],
+);
+
+/// Built once (ColorScheme.fromSeed is not free).
+final ThemeData lightTheme = _build(lightPalette);
+final ThemeData darkTheme = _build(darkPalette);

@@ -150,7 +150,7 @@ class _CurrencyPageState extends State<CurrencyPage> {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
-                        color: pal.primary,
+                        color: pal.brand,
                       ),
                     ),
                   ),
@@ -275,7 +275,10 @@ class _Badge extends StatelessWidget {
   Widget build(BuildContext context) {
     final pal = context.colors;
     final icon = rate.icon;
-    final fg = rate.fg ?? pal.primary;
+    var fg = rate.fg ?? pal.brand;
+    if (pal.brightness == Brightness.dark && fg.computeLuminance() < 0.1) {
+      fg = pal.ink;
+    }
     return Container(
       width: size,
       height: size,

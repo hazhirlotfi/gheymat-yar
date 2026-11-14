@@ -75,18 +75,19 @@ void openCategory(BuildContext context, Category c) {
   Navigator.push(context, softRoute(page));
 }
 
-/// One rich gradient per category (same order as [allCategories]).
+/// One gradient per category (same order as [allCategories]), all from
+/// the same blue family so the app stays calm.
 /// Shared with the home page so both screens use the same colours.
 /// Text on top is always white, so every pair is kept dark enough to read.
 const categoryDecks = <(Color, Color)>[
-  (Color(0xFF16296B), Color(0xFF2F52B3)), // currency: navy
-  (Color(0xFFC93A18), Color(0xFFE8603B)), // cars: coral
-  (Color(0xFF0F5E3A), Color(0xFF1F8A4F)), // mobile: emerald
-  (Color(0xFF0B1F1A), Color(0xFF1D4A3F)), // laptop: deep green
-  (Color(0xFF4A1D6B), Color(0xFF7B3FA6)), // appliances: plum
-  (Color(0xFF0B5563), Color(0xFF1590A0)), // gadgets: teal
-  (Color(0xFF8A4B08), Color(0xFFB86F10)), // accessories: bronze
-  (Color(0xFF7A1530), Color(0xFFB0283F)), // food: berry
+  (Color(0xFF0B1F4D), Color(0xFF1D4FBF)), // deep navy
+  (Color(0xFF1553D6), Color(0xFF2F7BFF)), // azure
+  (Color(0xFF111827), Color(0xFF1F2A44)), // ink
+  (Color(0xFF0A3A8F), Color(0xFF1F6BFF)), // brand
+  (Color(0xFF1E293B), Color(0xFF3B4A66)), // slate
+  (Color(0xFF0C2E6E), Color(0xFF2563EB)), // royal
+  (Color(0xFF172554), Color(0xFF2A4FA8)), // indigo-navy
+  (Color(0xFF0F172A), Color(0xFF1E3A8A)), // midnight
 ];
 
 class CategoriesView extends StatefulWidget {
@@ -434,7 +435,7 @@ class _CartArt extends StatelessWidget {
               ),
             ),
           ),
-          Icon(Icons.shopping_cart_rounded, size: 66, color: pal.primary),
+          Icon(Icons.shopping_cart_rounded, size: 66, color: pal.brand),
           Positioned(
             top: 2,
             child: Icon(Icons.sell_rounded, size: 28, color: pal.ink),

@@ -106,26 +106,11 @@ class AccountView extends StatelessWidget {
             icon: Icons.palette_rounded,
             title: 'ظاهر برنامه',
             colors: categoryDecks[4],
-            trailing: ValueListenableBuilder<int>(
-              valueListenable: themeIndex,
-              builder: (context, i, _) => Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 12,
-                    height: 12,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: palettes[i].brand,
-                      border: Border.all(color: pal.border),
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    palettes[i].name,
-                    style: TextStyle(fontSize: 13, color: pal.muted),
-                  ),
-                ],
+            trailing: ValueListenableBuilder<ThemeMode>(
+              valueListenable: themeMode,
+              builder: (context, mode, _) => Text(
+                themeModeLabel(mode),
+                style: TextStyle(fontSize: 13, color: pal.muted),
               ),
             ),
             onTap: () => _open(context, (_) => const ThemePage()),
@@ -487,14 +472,14 @@ class _PillButton extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(icon, size: 18, color: pal.primary),
+                Icon(icon, size: 18, color: pal.brand),
                 const SizedBox(width: 8),
                 Text(
                   label,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: pal.primary,
+                    color: pal.brand,
                   ),
                 ),
               ],
