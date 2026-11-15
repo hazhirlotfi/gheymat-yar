@@ -286,3 +286,55 @@ class UserAvatar extends StatelessWidget {
     );
   }
 }
+
+/// Product photo that is shot on a white background.
+///
+/// Light mode: the photo is multiplied with the surface behind it, so the
+/// white vanishes into the card instead of showing as a white box.
+/// Dark mode: a white rounded tile keeps the photo looking intentional.
+class ProductImage extends StatelessWidget {
+  final String path;
+
+  /// The colour of the surface the photo sits on (card, soft tile...).
+  final Color background;
+  final int cacheWidth;
+  final Widget fallback;
+  final double radius;
+
+  const ProductImage({
+    super.key,
+    required this.path,
+    required this.background,
+    required this.cacheWidth,
+    required this.fallback,
+    this.radius = 14,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final pal = context.colors;
+    if (pal.brightness == Brightness.dark) {
+      return Container(
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(radius),
+        ),
+        child: Image.asset(
+          path,
+          fit: BoxFit.contain,
+          cacheWidth: cacheWidth,
+          errorBuilder: (_, _, _) => fallback,
+        ),
+      );
+    }
+    return Image.asset(
+      path,
+      fit: BoxFit.contain,
+      cacheWidth: cacheWidth,
+      color: background,
+      colorBlendMode: BlendMode.multiply,
+      errorBuilder: (_, _, _) => fallback,
+    );
+  }
+}

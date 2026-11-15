@@ -667,11 +667,11 @@ class _PickCard extends StatelessWidget {
                     color: pal.soft,
                     borderRadius: BorderRadius.circular(18),
                   ),
-                  child: Image.asset(
-                    'assets/images/$imageDir/${product.image}',
-                    fit: BoxFit.contain,
+                  child: ProductImage(
+                    path: 'assets/images/$imageDir/${product.image}',
+                    background: pal.soft,
                     cacheWidth: 300,
-                    errorBuilder: (context, error, stack) => Icon(
+                    fallback: Icon(
                       Icons.image_rounded,
                       size: 40,
                       color: pal.border,

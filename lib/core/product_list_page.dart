@@ -112,12 +112,11 @@ class _ProductCard extends StatelessWidget {
           SizedBox(
             width: 72,
             height: 72,
-            child: Image.asset(
-              'assets/images/$imageDir/${product.image}',
-              fit: BoxFit.contain,
+            child: ProductImage(
+              path: 'assets/images/$imageDir/${product.image}',
+              background: pal.card,
               cacheWidth: 216,
-              errorBuilder: (context, error, stack) =>
-                  Icon(Icons.image_rounded, size: 40, color: pal.border),
+              fallback: Icon(Icons.image_rounded, size: 40, color: pal.border),
             ),
           ),
           SizedBox(width: 14),

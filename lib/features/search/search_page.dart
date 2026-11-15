@@ -481,11 +481,11 @@ class _ResultTile extends StatelessWidget {
                   height: 64,
                   child: item.image == null
                       ? fallback
-                      : Image.asset(
-                          item.image!,
-                          fit: BoxFit.contain,
+                      : ProductImage(
+                          path: item.image!,
+                          background: pal.card,
                           cacheWidth: 192,
-                          errorBuilder: (_, _, _) => fallback,
+                          fallback: fallback,
                         ),
                 ),
                 const SizedBox(width: 14),
