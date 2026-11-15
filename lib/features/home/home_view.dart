@@ -7,6 +7,7 @@ import '../../core/widgets.dart';
 import '../account/profile.dart';
 import '../categories/categories_page.dart';
 import '../currency/currency_page.dart';
+import '../currency/favorites.dart';
 import '../currency/live_rates.dart';
 import '../currency/rates.dart';
 import '../laptop/laptop_page.dart';
@@ -298,13 +299,26 @@ class _MarketCardState extends State<_MarketCard> {
 
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder<Set<String>>(
+      valueListenable: favorites,
+      builder: (context, _, _) => _content(context),
+    );
+  }
+
+  Widget _content(BuildContext context) {
     final pal = context.colors;
     final isLive = live != null && !live!.stale;
-    final items = <(String, Rate)>[
-      ('دلار', fiatRates[0]),
-      ('یورو', fiatRates[1]),
-      ('طلا ۱۸', goldRates[0]),
+    final favs = [
+      for (final id in favorites.value)
+        if (rateById(id) case final r?) r,
     ];
+    final items = favs.isEmpty
+        ? <(String, Rate)>[
+            ('دلار', fiatRates[0]),
+            ('یورو', fiatRates[1]),
+            ('طلا ۱۸', goldRates[0]),
+          ]
+        : [for (final r in favs.take(3)) (r.name, r)];
     final rows = [for (final (t, r) in items) (t, r.applyLive(live?.rates))];
     final end = Color.lerp(pal.brand, pal.accent, 0.4)!;
 
@@ -570,18 +584,8 @@ class _MiniDeck extends StatelessWidget {
                 : _soon(context),
             child: Stack(
               children: [
-                PositionedDirectional(
-                  end: -18,
-                  bottom: -22,
-                  child: Transform.rotate(
-                    angle: -0.25,
-                    child: Icon(
-                      category.icon,
-                      size: 96,
-                      color: Colors.white.withValues(alpha: 0.10),
-                    ),
-                  ),
-                ),
+                if (category.photo != null)
+                  Positioned.fill(child: CategoryPhoto(name: category.photo!)),
                 Padding(
                   padding: const EdgeInsets.all(12),
                   child: Column(

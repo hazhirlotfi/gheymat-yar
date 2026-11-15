@@ -7,12 +7,14 @@ import 'core/widgets.dart';
 import 'features/account/account_view.dart';
 import 'features/account/profile.dart';
 import 'features/categories/categories_page.dart';
+import 'features/currency/favorites.dart';
 import 'features/home/home_view.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await loadTheme();
   await loadProfile();
+  await loadFavorites();
   runApp(const GheymatYarApp());
 }
 

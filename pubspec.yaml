@@ -27,6 +27,7 @@ flutter:
     - assets/images/computers/
     - assets/images/popular/
     - assets/images/cars/
+    - assets/images/categories/
   fonts:
     - family: Vazirmatn
       fonts:

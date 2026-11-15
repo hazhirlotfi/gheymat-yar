@@ -7,6 +7,7 @@ and a themeable UI.
 ## Features
 
 - Live currency / gold rates (fed by the small Python server in `server/`)
+- Currency page: dollar hero card, favourites (star any rate, shown on the home card), sort pills, a details page per rate with a drag-to-read chart, converter and crypto prices in USD, plus the approximate سکه امامی bubble on the gold tab. Chart history and crypto prices are sample data for now
 - Cars, phones and laptops with images and price lists
 - Search with filters across every category
 - Light and dark mode (or follow the phone), picked under *پروفایل ← ظاهر برنامه* and saved on the device
