@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/product.dart';
 import '../../core/theme.dart';
+import '../currency/favorites.dart';
 import 'car_photo.dart';
 import 'car_specs.dart';
 import 'cars.dart';
@@ -251,7 +252,16 @@ class _CarDetailsPageState extends State<CarDetailsPage> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 44),
+                ValueListenableBuilder<Set<String>>(
+                  valueListenable: favorites,
+                  builder: (context, set, _) {
+                    final on = set.contains(widget.car.id);
+                    return _GlassButton(
+                      icon: on ? Icons.star_rounded : Icons.star_outline_rounded,
+                      onTap: () => toggleFavorite(widget.car.id),
+                    );
+                  },
+                ),
               ],
             ),
           ),

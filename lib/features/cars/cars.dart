@@ -14,6 +14,16 @@ class Car {
     this.image, {
     this.change,
   });
+
+  /// Id used in favourites (kept apart from the rate ids).
+  String get id => 'car:$name';
+}
+
+Car? carById(String id) {
+  for (final c in cars) {
+    if (c.id == id) return c;
+  }
+  return null;
 }
 
 const ikco = 'ایران‌خودرو';

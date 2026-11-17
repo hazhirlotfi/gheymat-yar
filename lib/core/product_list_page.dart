@@ -25,6 +25,7 @@ class ProductListPage extends StatefulWidget {
 
 class _ProductListPageState extends State<ProductListPage> {
   String query = '';
+  int sort = 0; // 0 default, 1 cheapest, 2 most expensive
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +33,8 @@ class _ProductListPageState extends State<ProductListPage> {
     final items = widget.products
         .where((p) => matchesQuery('${p.name} ${p.variant}', query))
         .toList();
+    if (sort == 1) items.sort((a, b) => a.price.compareTo(b.price));
+    if (sort == 2) items.sort((a, b) => b.price.compareTo(a.price));
 
     return Scaffold(
       appBar: AppBar(
@@ -65,6 +68,12 @@ class _ProductListPageState extends State<ProductListPage> {
                   SearchPill(
                     hint: 'جستجو در ${widget.title}...',
                     onChanged: (v) => setState(() => query = v),
+                  ),
+                  SizedBox(height: 12),
+                  SortPills(
+                    labels: ['پیش‌فرض', 'ارزان‌ترین', 'گران‌ترین'],
+                    index: sort,
+                    onChanged: (i) => setState(() => sort = i),
                   ),
                 ],
               ),

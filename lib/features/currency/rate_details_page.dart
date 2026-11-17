@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import '../../core/jalali.dart';
 import '../../core/product.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
@@ -37,6 +39,21 @@ class _RateDetailsPageState extends State<RateDetailsPage> {
   double? get usdPrice {
     final usd = fiatRates.first.applyLive(widget.live?.rates);
     return usd.price == 0 ? null : usd.price.toDouble();
+  }
+
+  /// Copies a ready-to-paste price line, e.g. for Telegram.
+  Future<void> _copyPrice() async {
+    final usd = usdPrice;
+    final lines = [
+      '${rate.name}: ${formatPrice(rate.price)} تومان',
+      if (rate.isCrypto && usd != null) '≈ ${formatUsd(rate.price / usd)}',
+      'قیمت‌یار · ${jalaliDate(DateTime.now())}',
+    ];
+    await Clipboard.setData(ClipboardData(text: lines.join('\n')));
+    if (!mounted) return;
+    final m = ScaffoldMessenger.of(context);
+    m.hideCurrentSnackBar();
+    m.showSnackBar(const SnackBar(content: Text('قیمت کپی شد')));
   }
 
   String _trim(double v) {
@@ -87,6 +104,11 @@ class _RateDetailsPageState extends State<RateDetailsPage> {
                       ),
                     ),
                   ),
+                  CircleIconButton(
+                    icon: Icons.content_copy_rounded,
+                    onTap: _copyPrice,
+                  ),
+                  const SizedBox(width: 8),
                   ValueListenableBuilder<Set<String>>(
                     valueListenable: favorites,
                     builder: (context, set, _) {

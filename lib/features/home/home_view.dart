@@ -10,6 +10,8 @@ import '../currency/currency_page.dart';
 import '../currency/favorites.dart';
 import '../currency/live_rates.dart';
 import '../currency/rates.dart';
+import '../cars/cars_page.dart';
+import '../favorites/favorites_view.dart';
 import '../laptop/laptop_page.dart';
 import '../mobile/mobile_page.dart';
 import '../search/search_page.dart';
@@ -32,10 +34,10 @@ class HomeView extends StatelessWidget {
 
   const HomeView({super.key, required this.onSeeAll});
 
-  static const quick = [
-    (Icons.compare_arrows_rounded, 'مقایسه محصولات'),
-    (Icons.favorite_rounded, 'علاقه‌مندی‌ها'),
-    (Icons.history_rounded, 'آخرین جستجوها'),
+  static final quick = <(IconData, String, WidgetBuilder)>[
+    (Icons.star_rounded, 'علاقه‌مندی‌ها', (_) => const FavoritesPage()),
+    (Icons.currency_exchange_rounded, 'ارز و طلا', (_) => const CurrencyPage()),
+    (Icons.directions_car_filled_rounded, 'خودروها', (_) => const CarsPage()),
   ];
 
   @override
@@ -159,7 +161,11 @@ class HomeView extends StatelessWidget {
                   Expanded(
                     child: Reveal(
                       delay: Duration(milliseconds: 360 + i * 60),
-                      child: _QuickTile(icon: quick[i].$1, label: quick[i].$2),
+                      child: _QuickTile(
+                        icon: quick[i].$1,
+                        label: quick[i].$2,
+                        page: quick[i].$3,
+                      ),
                     ),
                   ),
                 ],
@@ -723,7 +729,13 @@ class _QuickTile extends StatelessWidget {
   final IconData icon;
   final String label;
 
-  const _QuickTile({required this.icon, required this.label});
+  final WidgetBuilder page;
+
+  const _QuickTile({
+    required this.icon,
+    required this.label,
+    required this.page,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -738,7 +750,7 @@ class _QuickTile extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(22),
-          onTap: () => _soon(context),
+          onTap: () => Navigator.push(context, softRoute(page)),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 14),
             child: Column(

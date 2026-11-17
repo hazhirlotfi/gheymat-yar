@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'settings.dart';
+
 /// Short, cheap durations used across the app.
 const kFast = Duration(milliseconds: 200);
 const kPage = Duration(milliseconds: 240);
@@ -8,9 +10,10 @@ const kPage = Duration(milliseconds: 240);
 /// Only opacity and a translation are animated, so it stays smooth on
 /// low-end phones (no scaling, no blur, no shader work).
 Route<T> softRoute<T>(WidgetBuilder builder) {
+  final still = reduceMotion.value;
   return PageRouteBuilder<T>(
-    transitionDuration: kPage,
-    reverseTransitionDuration: kFast,
+    transitionDuration: still ? Duration.zero : kPage,
+    reverseTransitionDuration: still ? Duration.zero : kFast,
     pageBuilder: (context, _, _) => builder(context),
     transitionsBuilder: (context, animation, _, child) {
       final curved = CurvedAnimation(
@@ -61,7 +64,9 @@ class _RevealState extends State<Reveal> with SingleTickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    if (widget.delay == Duration.zero) {
+    if (reduceMotion.value) {
+      _c.value = 1;
+    } else if (widget.delay == Duration.zero) {
       _c.forward();
     } else {
       Future.delayed(widget.delay, () {

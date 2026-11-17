@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'core/motion.dart';
+import 'core/settings.dart';
 import 'core/theme.dart';
 import 'core/widgets.dart';
 import 'features/account/account_view.dart';
 import 'features/account/profile.dart';
 import 'features/categories/categories_page.dart';
 import 'features/currency/favorites.dart';
+import 'features/favorites/favorites_view.dart';
 import 'features/home/home_view.dart';
 
 Future<void> main() async {
@@ -15,6 +17,7 @@ Future<void> main() async {
   await loadTheme();
   await loadProfile();
   await loadFavorites();
+  await loadSettings();
   runApp(const GheymatYarApp());
 }
 
@@ -50,7 +53,18 @@ class GheymatYarApp extends StatelessWidget {
               ),
               child: Directionality(
                 textDirection: TextDirection.rtl,
-                child: child!,
+                child: ValueListenableBuilder<double>(
+                  valueListenable: textScale,
+                  builder: (context, scale, _) {
+                    final system = MediaQuery.textScalerOf(context).scale(1);
+                    return MediaQuery(
+                      data: MediaQuery.of(
+                        context,
+                      ).copyWith(textScaler: TextScaler.linear(system * scale)),
+                      child: child!,
+                    );
+                  },
+                ),
               ),
             );
           },
@@ -75,6 +89,8 @@ class _HomePageState extends State<HomePage> {
     switch (index) {
       case 1:
         return CategoriesView(onBack: () => setState(() => index = 0));
+      case 2:
+        return const FavoritesView();
       case 3:
         return const AccountView();
       default:
@@ -106,7 +122,7 @@ class _HomePageState extends State<HomePage> {
       bottomNavigationBar: _NavBar(
         index: index,
         onSelected: (i) {
-          if (i != 2) setState(() => index = i);
+          setState(() => index = i);
         },
       ),
     );
@@ -122,7 +138,7 @@ class _NavBar extends StatelessWidget {
   static const items = [
     (Icons.home_rounded, 'خانه'),
     (Icons.grid_view_rounded, 'دسته‌بندی‌ها'),
-    (Icons.compare_arrows_rounded, 'مقایسه'),
+    (Icons.star_rounded, 'علاقه‌مندی‌ها'),
     (Icons.person_rounded, 'پروفایل'),
   ];
 

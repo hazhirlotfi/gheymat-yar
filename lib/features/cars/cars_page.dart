@@ -25,6 +25,7 @@ class _CarsPageState extends State<CarsPage> {
 
   int brand = 0;
   String query = '';
+  int sort = 0; // 0 default, 1 cheapest, 2 most expensive, 3 biggest bubble
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +38,16 @@ class _CarsPageState extends State<CarsPage> {
               matchesQuery('${c.name} ${c.brand}', query),
         )
         .toList();
+    switch (sort) {
+      case 1:
+        items.sort((a, b) => a.market.compareTo(b.market));
+      case 2:
+        items.sort((a, b) => b.market.compareTo(a.market));
+      case 3:
+        items.sort(
+          (a, b) => (b.market - b.factory).compareTo(a.market - a.factory),
+        );
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -72,6 +83,17 @@ class _CarsPageState extends State<CarsPage> {
           SearchPill(
             hint: 'جستجوی خودرو (برند، مدل)...',
             onChanged: (v) => setState(() => query = v),
+          ),
+          const SizedBox(height: 12),
+          SortPills(
+            labels: const [
+              'پیش‌فرض',
+              'ارزان‌ترین',
+              'گران‌ترین',
+              'بیشترین حباب',
+            ],
+            index: sort,
+            onChanged: (i) => setState(() => sort = i),
           ),
           const SizedBox(height: 20),
           Row(

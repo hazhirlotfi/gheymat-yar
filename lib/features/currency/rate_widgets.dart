@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../core/product.dart';
 import '../../core/theme.dart';
+import '../../core/widgets.dart';
 import 'coin_badge.dart';
+import 'favorites.dart';
 import 'rates.dart';
 
 /// Round icon button used in the currency headers.
@@ -163,4 +165,105 @@ class _SparkPainter extends CustomPainter {
   @override
   bool shouldRepaint(_SparkPainter old) =>
       old.values != values || old.color != color;
+}
+
+/// One rate as a tappable card: badge, name, price, change and a star.
+class RateRow extends StatelessWidget {
+  final Rate rate;
+  final double? usdPrice;
+  final VoidCallback onTap;
+
+  const RateRow({required this.rate, required this.usdPrice, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final pal = context.colors;
+    final usd = usdPrice;
+    return Container(
+      decoration: BoxDecoration(
+        color: pal.card,
+        borderRadius: BorderRadius.circular(22),
+        boxShadow: pal.shadow,
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(22),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 12, 4, 12),
+            child: Row(
+              children: [
+                RateBadge(rate: rate, size: 44),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        rate.name,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: pal.ink,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        '${rate.code} • ${rate.kind}',
+                        style: TextStyle(fontSize: 11, color: pal.muted),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 150),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          '${formatPrice(rate.price)} تومان',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: pal.ink,
+                          ),
+                        ),
+                      ),
+                      if (usd != null && usd > 0)
+                        Text(
+                          '≈ ${formatUsd(rate.price / usd)}',
+                          textDirection: TextDirection.ltr,
+                          style: TextStyle(fontSize: 11, color: pal.muted),
+                        ),
+                      const SizedBox(height: 4),
+                      ChangeChip(rate.change),
+                    ],
+                  ),
+                ),
+                ValueListenableBuilder<Set<String>>(
+                  valueListenable: favorites,
+                  builder: (context, set, _) {
+                    final on = set.contains(rate.id);
+                    return IconButton(
+                      visualDensity: VisualDensity.compact,
+                      onPressed: () => toggleFavorite(rate.id),
+                      icon: Icon(
+                        on ? Icons.star_rounded : Icons.star_outline_rounded,
+                        size: 22,
+                        color: on ? const Color(0xFFE0B13A) : pal.muted,
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

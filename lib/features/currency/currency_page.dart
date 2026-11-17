@@ -2,9 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../core/jalali.dart';
 import '../../core/motion.dart';
 import '../../core/product.dart';
 import '../../core/search_text.dart';
+import '../../core/settings.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import 'favorites.dart';
@@ -37,11 +39,21 @@ class _CurrencyPageState extends State<CurrencyPage> {
   void initState() {
     super.initState();
     load();
-    timer = Timer.periodic(const Duration(seconds: 60), (_) => load());
+    _applyInterval();
+    refreshSeconds.addListener(_applyInterval);
+  }
+
+  /// Follows the auto refresh choice in the settings (0 = off).
+  void _applyInterval() {
+    timer?.cancel();
+    timer = null;
+    final s = refreshSeconds.value;
+    if (s > 0) timer = Timer.periodic(Duration(seconds: s), (_) => load());
   }
 
   @override
   void dispose() {
+    refreshSeconds.removeListener(_applyInterval);
     timer?.cancel();
     super.dispose();
   }
@@ -66,8 +78,12 @@ class _CurrencyPageState extends State<CurrencyPage> {
     final s = live;
     if (s == null) return 'نرخ نمونه، ۸ آبان ۱۴۰۵';
     String two(int n) => faDigits(n.toString().padLeft(2, '0'));
-    final time = '${two(s.updatedAt.hour)}:${two(s.updatedAt.minute)}';
-    return fresh ? 'زنده · $time' : 'قدیمی · $time';
+    final at = s.updatedAt;
+    final now = DateTime.now();
+    final today = at.year == now.year && at.month == now.month && at.day == now.day;
+    final time = '${two(at.hour)}:${two(at.minute)}';
+    final stamp = today ? time : '${jalaliShort(at)} $time';
+    return fresh ? 'زنده · $stamp' : 'قدیمی · $stamp';
   }
 
   void open(Rate r) => Navigator.push(
@@ -134,7 +150,14 @@ class _CurrencyPageState extends State<CurrencyPage> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 8),
+                Center(
+                  child: Text(
+                    jalaliDateWithWeekday(DateTime.now()),
+                    style: TextStyle(fontSize: 12, color: pal.muted),
+                  ),
+                ),
+                const SizedBox(height: 14),
                 if (searching) ...[
                   SearchPill(
                     hint: 'جستجوی ارز، طلا، سکه...',
@@ -236,7 +259,7 @@ class _CurrencyPageState extends State<CurrencyPage> {
                       child: Reveal(
                         key: ValueKey('$tab-${r.id}'),
                         delay: Duration(milliseconds: 35 * (i < 6 ? i : 6)),
-                        child: _RateRow(
+                        child: RateRow(
                           rate: r,
                           usdPrice: r.isCrypto ? usdPrice : null,
                           onTap: () => open(r),
@@ -536,103 +559,3 @@ class _FavCard extends StatelessWidget {
 /// Full number for small prices, short form for the huge crypto ones.
 String formatShortPrice(int price) =>
     price >= 1000000000 ? formatShort(price) : formatPrice(price);
-
-class _RateRow extends StatelessWidget {
-  final Rate rate;
-  final double? usdPrice;
-  final VoidCallback onTap;
-
-  const _RateRow({required this.rate, required this.usdPrice, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final pal = context.colors;
-    final usd = usdPrice;
-    return Container(
-      decoration: BoxDecoration(
-        color: pal.card,
-        borderRadius: BorderRadius.circular(22),
-        boxShadow: pal.shadow,
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(22),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 12, 4, 12),
-            child: Row(
-              children: [
-                RateBadge(rate: rate, size: 44),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        rate.name,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: pal.ink,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        '${rate.code} • ${rate.kind}',
-                        style: TextStyle(fontSize: 11, color: pal.muted),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 150),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          '${formatPrice(rate.price)} تومان',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: pal.ink,
-                          ),
-                        ),
-                      ),
-                      if (usd != null && usd > 0)
-                        Text(
-                          '≈ ${formatUsd(rate.price / usd)}',
-                          textDirection: TextDirection.ltr,
-                          style: TextStyle(fontSize: 11, color: pal.muted),
-                        ),
-                      const SizedBox(height: 4),
-                      ChangeChip(rate.change),
-                    ],
-                  ),
-                ),
-                ValueListenableBuilder<Set<String>>(
-                  valueListenable: favorites,
-                  builder: (context, set, _) {
-                    final on = set.contains(rate.id);
-                    return IconButton(
-                      visualDensity: VisualDensity.compact,
-                      onPressed: () => toggleFavorite(rate.id),
-                      icon: Icon(
-                        on ? Icons.star_rounded : Icons.star_outline_rounded,
-                        size: 22,
-                        color: on ? const Color(0xFFE0B13A) : pal.muted,
-                      ),
-                    );
-                  },
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}

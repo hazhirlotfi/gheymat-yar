@@ -12,6 +12,8 @@ and a themeable UI.
 - Search with filters across every category
 - Light and dark mode (or follow the phone), picked under *پروفایل ← ظاهر برنامه* and saved on the device
 - Cars: card grid with brand filter and a full details page (features, specs, price panel). Specs are sample data in `lib/features/cars/car_specs.dart`
+- Watchlist tab (علاقه‌مندی‌ها): every starred rate or car in one place with live prices; stars live on rate rows, the rate details page and the car details page
+- Settings (پروفایل ← تنظیمات): text size, reduce animation, auto refresh interval for prices, haptics, clear favourites and reset. Stored on the device in `lib/core/settings.dart`
 - Default orb avatar (`assets/images/avatar.jpg`)
 - Cards with layered shadows for a little depth
 - Light animations: soft page transitions, animated tabs, staggered home tiles

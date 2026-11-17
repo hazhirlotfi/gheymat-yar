@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'product.dart';
+import 'settings.dart';
 import 'theme.dart';
 
 /// Plain page background (white in light mode, black in dark mode).
@@ -237,7 +238,10 @@ class SegmentedTabs extends StatelessWidget {
                 borderRadius: BorderRadius.circular(18),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(18),
-                  onTap: () => onChanged(i),
+                  onTap: () {
+                    haptic();
+                    onChanged(i);
+                  },
                   child: Padding(
                     padding: EdgeInsets.symmetric(vertical: 10),
                     child: Text(
@@ -335,6 +339,60 @@ class ProductImage extends StatelessWidget {
       color: background,
       colorBlendMode: BlendMode.multiply,
       errorBuilder: (_, _, _) => fallback,
+    );
+  }
+}
+
+/// A row of small pills for choosing how a list is sorted.
+class SortPills extends StatelessWidget {
+  final List<String> labels;
+  final int index;
+  final ValueChanged<int> onChanged;
+
+  const SortPills({
+    super.key,
+    required this.labels,
+    required this.index,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final pal = context.colors;
+    return SizedBox(
+      height: 34,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        children: [
+          for (var i = 0; i < labels.length; i++)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8),
+              child: GestureDetector(
+                onTap: () {
+                  haptic();
+                  onChanged(i);
+                },
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: i == index ? pal.brand : pal.card,
+                    borderRadius: BorderRadius.circular(17),
+                  ),
+                  child: Text(
+                    labels[i],
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: i == index ? pal.onBrand : pal.muted,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

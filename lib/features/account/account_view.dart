@@ -10,6 +10,7 @@ import '../categories/categories_page.dart';
 import 'about_page.dart';
 import 'account_pages.dart';
 import 'profile.dart';
+import 'settings_page.dart';
 
 /// Neutral grey for settings rows that have no colour of their own.
 const _slate = (Color(0xFF475569), Color(0xFF64748B));
@@ -117,9 +118,9 @@ class AccountView extends StatelessWidget {
           ),
           _MenuItem(
             icon: Icons.settings_rounded,
-            title: 'تنظیمات عمومی',
+            title: 'تنظیمات',
             colors: _slate,
-            onTap: soon,
+            onTap: () => _open(context, (_) => const SettingsPage()),
           ),
         ],
       ),
