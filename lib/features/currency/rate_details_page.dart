@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/jalali.dart';
 import '../../core/product.dart';
+import '../../core/settings.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import 'favorites.dart';
@@ -45,7 +46,7 @@ class _RateDetailsPageState extends State<RateDetailsPage> {
   Future<void> _copyPrice() async {
     final usd = usdPrice;
     final lines = [
-      '${rate.name}: ${formatPrice(rate.price)} تومان',
+      '${rate.name}: ${formatPrice(rate.price)} $moneyUnit',
       if (rate.isCrypto && usd != null) '≈ ${formatUsd(rate.price / usd)}',
       'قیمت‌یار · ${jalaliDate(DateTime.now())}',
     ];
@@ -148,7 +149,7 @@ class _RateDetailsPageState extends State<RateDetailsPage> {
                               ),
                               const SizedBox(width: 6),
                               Text(
-                                'تومان',
+                                moneyUnit,
                                 style: TextStyle(fontSize: 12, color: pal.muted),
                               ),
                             ],
@@ -334,14 +335,15 @@ class _Converter extends StatelessWidget {
   Widget build(BuildContext context) {
     final pal = context.colors;
     final value = parseNumber(controller.text);
-    final inUnit = reversed ? 'تومان' : rate.unit;
-    final outUnit = reversed ? rate.unit : 'تومان';
+    final inUnit = reversed ? moneyUnit : rate.unit;
+    final outUnit = reversed ? rate.unit : moneyUnit;
 
     String result;
     if (value == null) {
       result = '—';
     } else if (reversed) {
-      result = trim(value / rate.price);
+      // The typed amount is in the display unit (toman or rial).
+      result = trim(value / (useRial.value ? 10 : 1) / rate.price);
     } else {
       result = formatPrice((value * rate.price).round());
     }

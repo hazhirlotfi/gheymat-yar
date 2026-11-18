@@ -13,6 +13,8 @@ and a themeable UI.
 - Light and dark mode (or follow the phone), picked under *پروفایل ← ظاهر برنامه* and saved on the device
 - Cars: card grid with brand filter and a full details page (features, specs, price panel). Specs are sample data in `lib/features/cars/car_specs.dart`
 - Watchlist tab (علاقه‌مندی‌ها): every starred rate or car in one place with live prices; stars live on rate rows, the rate details page and the car details page
+- Currency converter between any two currencies, gold items or toman/rial (button on the currency page)
+- Prices can be shown in toman or rial (settings); recent searches; stars also work on phones and laptops; rows flash green or red when a refreshed price changes; feedback sheet in the profile tab
 - Settings (پروفایل ← تنظیمات): text size, reduce animation, auto refresh interval for prices, haptics, clear favourites and reset. Stored on the device in `lib/core/settings.dart`
 - Default orb avatar (`assets/images/avatar.jpg`)
 - Cards with layered shadows for a little depth

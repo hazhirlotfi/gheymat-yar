@@ -130,6 +130,17 @@ class SettingsPage extends StatelessWidget {
                   onChanged: (i) => setRefreshSeconds(refreshOptions[i]),
                 ),
               ),
+              ValueListenableBuilder<bool>(
+                valueListenable: useRial,
+                builder: (context, on, _) => _SwitchRow(
+                  icon: Icons.payments_rounded,
+                  colors: categoryDecks[3],
+                  title: 'نمایش قیمت به ریال',
+                  subtitle: 'قیمت‌ها ده برابر و با واحد ریال نشان داده می‌شوند.',
+                  value: on,
+                  onChanged: setUseRial,
+                ),
+              ),
             ],
           ),
           _Group(
@@ -189,7 +200,7 @@ class SettingsPage extends StatelessWidget {
                   final ok = await _confirm(
                     context,
                     'بازنشانی تنظیمات',
-                    'اندازه متن، انیمیشن، به‌روزرسانی و لرزش به حالت اولیه برمی‌گردند. ظاهر برنامه تغییر نمی‌کند.',
+                    'اندازه متن، انیمیشن، به‌روزرسانی، واحد قیمت و لرزش به حالت اولیه برمی‌گردند. ظاهر برنامه تغییر نمی‌کند.',
                     'بازنشانی',
                   );
                   if (ok) {

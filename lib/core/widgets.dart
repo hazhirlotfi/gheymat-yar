@@ -396,3 +396,56 @@ class SortPills extends StatelessWidget {
     );
   }
 }
+
+/// Briefly tints its child green or red when [value] goes up or down.
+class FlashOnChange extends StatefulWidget {
+  final num value;
+  final Widget child;
+
+  const FlashOnChange({super.key, required this.value, required this.child});
+
+  @override
+  State<FlashOnChange> createState() => _FlashOnChangeState();
+}
+
+class _FlashOnChangeState extends State<FlashOnChange>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  );
+  Color _tint = Colors.transparent;
+
+  @override
+  void didUpdateWidget(FlashOnChange old) {
+    super.didUpdateWidget(old);
+    if (widget.value == old.value) return;
+    final pal = context.colors;
+    _tint = widget.value > old.value ? pal.profit : pal.loss;
+    _c.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _c,
+      child: widget.child,
+      builder: (context, child) {
+        final a = _c.isAnimating ? (1 - _c.value) * 0.22 : 0.0;
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            color: _tint.withValues(alpha: a),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: child,
+        );
+      },
+    );
+  }
+}

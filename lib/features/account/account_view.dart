@@ -8,6 +8,7 @@ import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import '../categories/categories_page.dart';
 import 'about_page.dart';
+import 'feedback_sheet.dart';
 import 'account_pages.dart';
 import 'profile.dart';
 import 'settings_page.dart';
@@ -132,6 +133,12 @@ class AccountView extends StatelessWidget {
             title: 'درباره قیمت‌یار',
             colors: categoryDecks[5],
             onTap: () => _open(context, (_) => const AboutPage()),
+          ),
+          _MenuItem(
+            icon: Icons.chat_bubble_rounded,
+            title: 'ارسال بازخورد',
+            colors: categoryDecks[3],
+            onTap: () => showFeedbackSheet(context),
           ),
           _MenuItem(
             icon: Icons.verified_user_rounded,

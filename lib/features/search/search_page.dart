@@ -12,6 +12,7 @@ import '../currency/currency_page.dart';
 import '../currency/rates.dart';
 import '../laptop/laptop_page.dart';
 import '../mobile/mobile_page.dart';
+import 'recents.dart';
 
 enum _Section { phone, laptop, car, rate }
 
@@ -134,6 +135,7 @@ class _SearchPageState extends State<SearchPage> {
 
   @override
   void dispose() {
+    addRecent(controller.text);
     controller.dispose();
     super.dispose();
   }
@@ -173,6 +175,7 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   void _openItem(_Item it) {
+    addRecent(controller.text);
     final Widget page = switch (it.section) {
       _Section.phone => const MobilePage(),
       _Section.laptop => const LaptopPage(),
@@ -396,6 +399,67 @@ class _SearchPageState extends State<SearchPage> {
               ),
             ),
           ),
+          if (controller.text.trim().isEmpty)
+            ValueListenableBuilder<List<String>>(
+              valueListenable: recentSearches,
+              builder: (context, recent, _) {
+                if (recent.isEmpty) return const SizedBox.shrink();
+                return Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Text(
+                            'جستجوهای اخیر',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: pal.muted,
+                            ),
+                          ),
+                          const Spacer(),
+                          GestureDetector(
+                            onTap: clearRecents,
+                            child: Text(
+                              'پاک‌کردن',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: pal.loss,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final q in recent)
+                            ActionChip(
+                              avatar: Icon(
+                                Icons.history_rounded,
+                                size: 16,
+                                color: pal.muted,
+                              ),
+                              label: Text(q),
+                              onPressed: () => setState(() {
+                                controller.text = q;
+                                controller.selection = TextSelection.collapsed(
+                                  offset: q.length,
+                                );
+                              }),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 12, 24, 4),
             child: Row(
@@ -517,7 +581,7 @@ class _ResultTile extends StatelessWidget {
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
-                                '${formatPrice(item.price)} تومان',
+                                '${formatPrice(item.price)} $moneyUnit',
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,

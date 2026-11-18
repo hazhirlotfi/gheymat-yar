@@ -473,7 +473,7 @@ class _PricePanel extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   alignment: AlignmentDirectional.centerStart,
                   child: Text(
-                    '${formatPrice(car.market)} تومان',
+                    '${formatPrice(car.market)} $moneyUnit',
                     style: TextStyle(
                       fontSize: 21,
                       fontWeight: FontWeight.w700,
@@ -486,7 +486,7 @@ class _PricePanel extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   alignment: AlignmentDirectional.centerStart,
                   child: Text(
-                    'کارخانه: ${formatPrice(car.factory)} تومان',
+                    'کارخانه: ${formatPrice(car.factory)} $moneyUnit',
                     style: TextStyle(
                       fontSize: 11.5,
                       color: pal.onBrand.withValues(alpha: 0.75),

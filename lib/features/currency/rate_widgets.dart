@@ -222,14 +222,17 @@ class RateRow extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          '${formatPrice(rate.price)} تومان',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: pal.ink,
+                      FlashOnChange(
+                        value: rate.price,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            '${formatPrice(rate.price)} $moneyUnit',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: pal.ink,
+                            ),
                           ),
                         ),
                       ),

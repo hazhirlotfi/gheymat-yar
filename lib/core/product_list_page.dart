@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../features/currency/favorites.dart';
 import 'product.dart';
 import 'search_text.dart';
 import 'theme.dart';
@@ -148,7 +149,7 @@ class _ProductCard extends StatelessWidget {
                 ),
                 SizedBox(height: 8),
                 Text(
-                  '${formatPrice(product.price)} تومان',
+                  '${formatPrice(product.price)} $moneyUnit',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -157,6 +158,21 @@ class _ProductCard extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+          ValueListenableBuilder<Set<String>>(
+            valueListenable: favorites,
+            builder: (context, set, _) {
+              final on = set.contains(productId(imageDir, product));
+              return IconButton(
+                visualDensity: VisualDensity.compact,
+                onPressed: () => toggleFavorite(productId(imageDir, product)),
+                icon: Icon(
+                  on ? Icons.star_rounded : Icons.star_outline_rounded,
+                  size: 22,
+                  color: on ? Color(0xFFE0B13A) : pal.muted,
+                ),
+              );
+            },
           ),
         ],
       ),

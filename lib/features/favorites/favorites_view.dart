@@ -13,6 +13,18 @@ import '../currency/live_rates.dart';
 import '../currency/rate_details_page.dart';
 import '../currency/rate_widgets.dart';
 import '../currency/rates.dart';
+import '../laptop/laptop_page.dart';
+import '../mobile/mobile_page.dart';
+
+({String dir, Product product})? _productById(String id) {
+  if (!id.startsWith('p:')) return null;
+  for (final (dir, list) in [('phones', phones), ('laptops', laptops)]) {
+    for (final p in list) {
+      if (productId(dir, p) == id) return (dir: dir, product: p);
+    }
+  }
+  return null;
+}
 
 /// Opens the watchlist as its own page (used from the home screen).
 class FavoritesPage extends StatelessWidget {
@@ -72,8 +84,13 @@ class _FavoritesViewState extends State<FavoritesView> {
           for (final id in set)
             if (carById(id) case final c?) c,
         ];
+        final products = [
+          for (final id in set)
+            if (_productById(id) case final p?) p,
+        ];
         final usd = fiatRates.first.applyLive(live?.rates).price.toDouble();
-        final empty = rates.isEmpty && saved.isEmpty;
+        final empty = rates.isEmpty && saved.isEmpty && products.isEmpty;
+        final total = rates.length + saved.length + products.length;
 
         return RefreshIndicator(
           onRefresh: _load,
@@ -106,7 +123,7 @@ class _FavoritesViewState extends State<FavoritesView> {
                         Text(
                           empty
                               ? 'آنچه ستاره‌دار کنی اینجا جمع می‌شود.'
-                              : '${faDigits('${rates.length + saved.length}')} مورد زیر نظر توست',
+                              : '${faDigits('$total')} مورد زیر نظر توست',
                           style: TextStyle(fontSize: 12, color: pal.muted),
                         ),
                       ],
@@ -149,6 +166,20 @@ class _FavoritesViewState extends State<FavoritesView> {
                         key: ValueKey('fav-${c.id}'),
                         delay: Duration(milliseconds: 35 * (i < 6 ? i : 6)),
                         child: _CarTile(car: c),
+                      ),
+                    ),
+                ],
+                if (products.isNotEmpty) ...[
+                  SizedBox(height: rates.isEmpty && saved.isEmpty ? 0 : 12),
+                  _Title('موبایل و لپ‌تاپ', icon: Icons.devices_rounded),
+                  const SizedBox(height: 10),
+                  for (final (i, p) in products.indexed)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Reveal(
+                        key: ValueKey('fav-${productId(p.dir, p.product)}'),
+                        delay: Duration(milliseconds: 35 * (i < 6 ? i : 6)),
+                        child: _ProductTile(dir: p.dir, product: p.product),
                       ),
                     ),
                 ],
@@ -238,7 +269,7 @@ class _CarTile extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '${car.brand} • ${formatShort(car.market)} تومان',
+                        '${car.brand} • ${formatShort(car.market)} $moneyUnit',
                         style: TextStyle(fontSize: 11.5, color: pal.muted),
                       ),
                     ],
@@ -247,6 +278,91 @@ class _CarTile extends StatelessWidget {
                 IconButton(
                   visualDensity: VisualDensity.compact,
                   onPressed: () => toggleFavorite(car.id),
+                  icon: const Icon(
+                    Icons.star_rounded,
+                    size: 22,
+                    color: Color(0xFFE0B13A),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ProductTile extends StatelessWidget {
+  final String dir;
+  final Product product;
+
+  const _ProductTile({required this.dir, required this.product});
+
+  @override
+  Widget build(BuildContext context) {
+    final pal = context.colors;
+    final id = productId(dir, product);
+    return Container(
+      decoration: BoxDecoration(
+        color: pal.card,
+        borderRadius: BorderRadius.circular(22),
+        boxShadow: pal.shadow,
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(22),
+          onTap: () => Navigator.push(
+            context,
+            softRoute(
+              (_) => dir == 'phones' ? const MobilePage() : const LaptopPage(),
+            ),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 10, 4, 10),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 56,
+                  height: 56,
+                  child: ProductImage(
+                    path: 'assets/images/$dir/${product.image}',
+                    background: pal.card,
+                    cacheWidth: 168,
+                    fallback: Icon(
+                      Icons.image_rounded,
+                      size: 32,
+                      color: pal.border,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        product.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: pal.ink,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        '${product.variant} • ${formatShort(product.price)} $moneyUnit',
+                        style: TextStyle(fontSize: 11.5, color: pal.muted),
+                      ),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () => toggleFavorite(id),
                   icon: const Icon(
                     Icons.star_rounded,
                     size: 22,
@@ -294,7 +410,7 @@ class _EmptyState extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'روی ستارهٔ هر ارز، سکه یا خودرو بزن تا قیمتش همین‌جا و روی صفحهٔ اصلی در دسترس باشد.',
+            'روی ستارهٔ هر ارز، سکه، خودرو، موبایل یا لپ‌تاپ بزن تا قیمتش همین‌جا و روی صفحهٔ اصلی در دسترس باشد.',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 12.5, height: 1.8, color: pal.muted),
           ),

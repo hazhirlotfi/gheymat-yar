@@ -10,6 +10,7 @@ import 'features/account/profile.dart';
 import 'features/categories/categories_page.dart';
 import 'features/currency/favorites.dart';
 import 'features/favorites/favorites_view.dart';
+import 'features/search/recents.dart';
 import 'features/home/home_view.dart';
 
 Future<void> main() async {
@@ -18,6 +19,7 @@ Future<void> main() async {
   await loadProfile();
   await loadFavorites();
   await loadSettings();
+  await loadRecents();
   runApp(const GheymatYarApp());
 }
 

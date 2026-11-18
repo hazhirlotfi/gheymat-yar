@@ -9,6 +9,7 @@ import '../../core/search_text.dart';
 import '../../core/settings.dart';
 import '../../core/theme.dart';
 import '../../core/widgets.dart';
+import 'converter_page.dart';
 import 'favorites.dart';
 import 'gold_bubble.dart';
 import 'live_rates.dart';
@@ -139,6 +140,14 @@ class _CurrencyPageState extends State<CurrencyPage> {
                         ),
                       ),
                     ),
+                    CircleIconButton(
+                      icon: Icons.currency_exchange_rounded,
+                      onTap: () => Navigator.push(
+                        context,
+                        softRoute((_) => ConverterPage(live: live)),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
                     CircleIconButton(
                       icon: searching
                           ? Icons.close_rounded
@@ -445,7 +454,7 @@ class _HeroCard extends StatelessWidget {
                             ),
                             const SizedBox(width: 6),
                             Text(
-                              'تومان',
+                              moneyUnit,
                               style: TextStyle(
                                 fontSize: 12,
                                 color: pal.onBrand.withValues(alpha: 0.8),

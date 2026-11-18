@@ -711,7 +711,7 @@ class _PickCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      'تومان',
+                      moneyUnit,
                       style: TextStyle(fontSize: 10, color: pal.muted),
                     ),
                   ],

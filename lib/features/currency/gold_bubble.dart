@@ -83,19 +83,19 @@ class GoldBubbleCard extends StatelessWidget {
           const SizedBox(height: 14),
           _Line(
             label: 'قیمت بازار',
-            value: '${formatPrice(coin.price)} تومان',
+            value: '${formatPrice(coin.price)} $moneyUnit',
           ),
           const SizedBox(height: 8),
           _Line(
             label: 'ارزش طلای داخل سکه',
-            value: '${formatPrice(b.intrinsic)} تومان',
+            value: '${formatPrice(b.intrinsic)} $moneyUnit',
           ),
           const SizedBox(height: 8),
           Divider(height: 1, color: pal.border),
           const SizedBox(height: 8),
           _Line(
             label: positive ? 'حباب' : 'حباب منفی',
-            value: '${formatPrice(b.bubble.abs())} تومان',
+            value: '${formatPrice(b.bubble.abs())} $moneyUnit',
             valueColor: color,
             bold: true,
           ),
