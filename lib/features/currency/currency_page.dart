@@ -11,7 +11,9 @@ import '../../core/theme.dart';
 import '../../core/widgets.dart';
 import 'converter_page.dart';
 import 'favorites.dart';
+import 'coin_badge.dart';
 import 'gold_bubble.dart';
+import 'gold_calculator_page.dart';
 import 'live_rates.dart';
 import 'rate_chart.dart';
 import 'rate_details_page.dart';
@@ -39,6 +41,11 @@ class _CurrencyPageState extends State<CurrencyPage> {
   @override
   void initState() {
     super.initState();
+    loadCachedRates().then((saved) {
+      if (mounted && live == null && saved != null) {
+        setState(() => live = saved);
+      }
+    });
     load();
     _applyInterval();
     refreshSeconds.addListener(_applyInterval);
@@ -73,7 +80,7 @@ class _CurrencyPageState extends State<CurrencyPage> {
     }
   }
 
-  bool get fresh => live != null && !live!.stale && !failed;
+  bool get fresh => live != null && !live!.stale && !live!.cached && !failed;
 
   String get status {
     final s = live;
@@ -84,6 +91,7 @@ class _CurrencyPageState extends State<CurrencyPage> {
     final today = at.year == now.year && at.month == now.month && at.day == now.day;
     final time = '${two(at.hour)}:${two(at.minute)}';
     final stamp = today ? time : '${jalaliShort(at)} $time';
+    if (s.cached) return 'ذخیره‌شده · $stamp';
     return fresh ? 'زنده · $stamp' : 'قدیمی · $stamp';
   }
 
@@ -249,6 +257,16 @@ class _CurrencyPageState extends State<CurrencyPage> {
                 if (tab == 2 && query.isEmpty) ...[
                   const SizedBox(height: 14),
                   GoldBubbleCard(coin: emami, gold18: gold18),
+                  const SizedBox(height: 12),
+                  _ToolCard(
+                    title: 'ماشین‌حساب طلا',
+                    subtitle: 'وزن، عیار، اجرت و مالیات را بزن و مبلغ را ببین',
+                    leading: const GoldBarBadge(size: 40),
+                    onTap: () => Navigator.push(
+                      context,
+                      softRoute((_) => GoldCalculatorPage(live: live)),
+                    ),
+                  ),
                 ],
                 const SizedBox(height: 14),
                 if (rates.isEmpty)
@@ -568,3 +586,66 @@ class _FavCard extends StatelessWidget {
 /// Full number for small prices, short form for the huge crypto ones.
 String formatShortPrice(int price) =>
     price >= 1000000000 ? formatShort(price) : formatPrice(price);
+
+class _ToolCard extends StatelessWidget {
+  final String title;
+  final String subtitle;
+  final Widget leading;
+  final VoidCallback onTap;
+
+  const _ToolCard({
+    required this.title,
+    required this.subtitle,
+    required this.leading,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final pal = context.colors;
+    return Container(
+      decoration: BoxDecoration(
+        color: pal.card,
+        borderRadius: BorderRadius.circular(22),
+        boxShadow: pal.shadow,
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(22),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              children: [
+                leading,
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: pal.ink,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        subtitle,
+                        style: TextStyle(fontSize: 11.5, color: pal.muted),
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(Icons.chevron_left_rounded, color: pal.muted),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

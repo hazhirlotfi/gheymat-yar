@@ -290,6 +290,11 @@ class _MarketCardState extends State<_MarketCard> {
   @override
   void initState() {
     super.initState();
+    loadCachedRates().then((saved) {
+      if (mounted && live == null && saved != null) {
+        setState(() => live = saved);
+      }
+    });
     _load();
   }
 
@@ -313,7 +318,7 @@ class _MarketCardState extends State<_MarketCard> {
 
   Widget _content(BuildContext context) {
     final pal = context.colors;
-    final isLive = live != null && !live!.stale;
+    final isLive = live != null && !live!.stale && !live!.cached;
     final favs = [
       for (final id in favorites.value)
         if (rateById(id) case final r?) r,
@@ -428,7 +433,7 @@ class _MarketCardState extends State<_MarketCard> {
                               ),
                               const SizedBox(width: 5),
                               Text(
-                                isLive ? 'زنده' : 'نمونه',
+                                isLive ? 'زنده' : (live?.cached == true ? 'ذخیره‌شده' : 'نمونه'),
                                 style: TextStyle(
                                   fontSize: 10.5,
                                   color: pal.onBrand,

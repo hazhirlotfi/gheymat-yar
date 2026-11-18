@@ -56,6 +56,11 @@ class _FavoritesViewState extends State<FavoritesView> {
   @override
   void initState() {
     super.initState();
+    loadCachedRates().then((saved) {
+      if (mounted && live == null && saved != null) {
+        setState(() => live = saved);
+      }
+    });
     _load();
   }
 

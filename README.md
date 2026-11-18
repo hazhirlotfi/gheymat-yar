@@ -15,6 +15,8 @@ and a themeable UI.
 - Watchlist tab (علاقه‌مندی‌ها): every starred rate or car in one place with live prices; stars live on rate rows, the rate details page and the car details page
 - Currency converter between any two currencies, gold items or toman/rial (button on the currency page)
 - Prices can be shown in toman or rial (settings); recent searches; stars also work on phones and laptops; rows flash green or red when a refreshed price changes; feedback sheet in the profile tab
+- Last known rates are saved on the phone and shown (marked ذخیره‌شده) when the server can't be reached
+- Gold calculator (gold tab): weight, purity, making charge, seller profit and tax from the day's 18-karat price
 - Settings (پروفایل ← تنظیمات): text size, reduce animation, auto refresh interval for prices, haptics, clear favourites and reset. Stored on the device in `lib/core/settings.dart`
 - Default orb avatar (`assets/images/avatar.jpg`)
 - Cards with layered shadows for a little depth
